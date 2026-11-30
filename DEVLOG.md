@@ -4,6 +4,18 @@
 
 ---
 
+## 2026-11-30 (Update 5 — สร้างโมเดล 3D Open GeoBIM `.ifc` + `.glb` + `.obj` และ Web 3D Viewer)
+- **พัฒนาและรัน `generate_road_3d.py` (หลังจากผู้ใช้ยืนยันสเปก Human-in-the-Loop):**
+  - สร้างโมเดลถนน 3 มิติจากพิกัดจริง `EPSG:32647` (จุดอ้างอิง UTM Origin: `East = 495,052.19 m, North = 2,078,662.61 m`) สำหรับสายถนนหลักใน มช. ทั้ง **16 สาย (36 เซกเมนต์, ยาวรวม 5,761.33 เมตร)**
+  - แยกโครงสร้างชั้นทาง 3D เป็น 4 ส่วน: ชั้นผิวทางแอสฟัลต์ (`Asphalt_Carriageway`), ชั้นพื้นทางหินคลุก (`Subbase_Course`), ทางเท้าและขอบคันหินซ้าย-ขวา (`Sidewalk_Curb`), และเส้นแบ่งช่องจราจร (`Lane_Marking`) รวม **6,440 Vertices / 12,160 Triangles**
+  - ส่งออกไฟล์ลงโฟลเดอร์ `output/models_3d/`:
+    - `output/models_3d/cmu_roads_bim.ifc` (344.7 KB) — ไฟล์ BIM มาตรฐาน IFC4 พร้อม `IfcTriangulatedFaceSet` และ Property Set `Pset_CMU_RoadGeoBIM` (ฝังพิกัด CRS, สเปกหน้าตัด และปริมาณวัสดุ BOQ รายสายทาง)
+    - `output/models_3d/cmu_roads_3d.glb` (218.7 KB) — ไฟล์ 3D มาตรฐาน glTF 2.0 Binary
+    - `output/models_3d/cmu_roads_3d.obj` (372.6 KB) — ไฟล์ 3D มาตรฐาน Wavefront OBJ
+    - `output/models_3d/viewer_3d.html` — หน้าเว็บ Interactive 3D GeoBIM Viewer หมุนดูโมเดล 3D ได้ 360° ทั้งมุมมองโครงข่ายทั้ง มช. และมุมมองเจาะโครงสร้างชั้นทาง พร้อมถอดปริมาณวัสดุ BOQ
+
+---
+
 ## 2026-11-30 (Update 4 — สร้างโมดูลวิเคราะห์แบบถนนก่อนปั้น 3D `analyze_road_plan.py`)
 - **พัฒนา `analyze_road_plan.py` (Human-in-the-Loop Pre-Modeling Inspector):**
   - ดึงเลเยอร์ `roads_named_main` จาก `qgis_workspace/cmu_geobim.gpkg` (พิกัด `EPSG:32647`) มาจัดกลุ่มตามชื่อสายถนน (Road Corridors) ได้ทั้งหมด **16 สาย (36 เซกเมนต์, ยาวรวม 5,761.33 เมตร)**
