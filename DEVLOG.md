@@ -4,6 +4,15 @@
 
 ---
 
+## 2026-11-30 (Update 3 — สร้างโฟลเดอร์ `qgis_workspace/` สำหรับนำเข้า QGIS)
+- **สร้างชุดไฟล์พร้อมใช้งานสำหรับ QGIS 3.44 (`qgis_workspace/`):**
+  - `qgis_workspace/cmu_geobim.gpkg`: ฐานข้อมูล GeoPackage ระบบพิกัด `EPSG:32647` (WGS 84 / UTM Zone 47N) ประกอบด้วย 4 เลเยอร์ (`campus_boundary` 1 ฟีเจอร์, `roads_named_main` 42 เซกเมนต์, `roads_vehicle_only` 366 เซกเมนต์, `roads_all` 520 เซกเมนต์)
+  - `qgis_workspace/cmu_roads_qgis.qgz` และ `.qgs`: สร้างไฟล์โปรเจกต์ QGIS อัตโนมัติด้วย PyQGIS โดยใช้ Relative Path (`./cmu_geobim.gpkg`), ตั้งสี Categorized ตาม `road_class`, เปิดป้ายชื่อถนน (`name:th` / `name`) และเชื่อมแผนที่พื้นหลังภาพดาวเทียม **Esri World Imagery** + **OpenStreetMap**
+  - `qgis_workspace/styles/*.qml`: ส่งออกไฟล์สไตล์ QGIS (`campus_boundary.qml`, `roads_by_class.qml`, `roads_named_main.qml`) สำหรับโหลดใส่เลเยอร์แยก
+  - `qgis_workspace/build_qgis_workspace.py` และ `qgis_workspace/README.md`
+
+---
+
 ## 2026-11-30 (Update 2 — ดึงข้อมูลถนน มช. จาก OpenStreetMap)
 - **สร้างสคริปต์ดึงข้อมูลตั้งต้น (`fetch_cmu_roads.py` และ `requirements.txt`):**
   - ใช้ `osmnx.geocode_to_gdf("Chiang Mai University, Chiang Mai, Thailand")` ดึง Polygon ขอบเขต มช. วิทยาเขตหลัก (Centroid: `18.80008, 98.95335`) พร้อม Fallback Bounding Box
