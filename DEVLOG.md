@@ -4,6 +4,15 @@
 
 ---
 
+## 2026-11-30 (Update 4 — สร้างโมดูลวิเคราะห์แบบถนนก่อนปั้น 3D `analyze_road_plan.py`)
+- **พัฒนา `analyze_road_plan.py` (Human-in-the-Loop Pre-Modeling Inspector):**
+  - ดึงเลเยอร์ `roads_named_main` จาก `qgis_workspace/cmu_geobim.gpkg` (พิกัด `EPSG:32647`) มาจัดกลุ่มตามชื่อสายถนน (Road Corridors) ได้ทั้งหมด **16 สาย (36 เซกเมนต์, ยาวรวม 5,761.33 เมตร)**
+  - ตรวจพบว่าทั้ง 16 สายขาดค่าความกว้างผิวจราจร (`width = MISSING`) และบางสายขาดจำนวนเลน (`lanes = MISSING`)
+  - คำนวณสเปกหน้าตัดถนน 3D มาตรฐานที่แนะนำ (ความกว้างช่องจราจร 3.50 ม./เลน, ความหนาชั้นผิวทางแอสฟัลต์ 0.15 ม., ชั้นพื้นทางหินคลุก 0.25 ม., ทางเท้าซ้าย-ขวากว้างข้างละ 1.50 ม. สูง 0.18 ม.) พร้อมถอดปริมาณวัสดุเบื้องต้น (Pre-BOQ)
+  - ส่งออกรายงาน `output/road_plan_analysis.json` และ `output/road_plan_analysis.csv` เพื่อรอการยืนยันจากผู้ใช้ก่อนสั่งปั้นโมเดล 3D (`.ifc` / `.glb`)
+
+---
+
 ## 2026-11-30 (Update 3 — สร้างโฟลเดอร์ `qgis_workspace/` สำหรับนำเข้า QGIS)
 - **สร้างชุดไฟล์พร้อมใช้งานสำหรับ QGIS 3.44 (`qgis_workspace/`):**
   - `qgis_workspace/cmu_geobim.gpkg`: ฐานข้อมูล GeoPackage ระบบพิกัด `EPSG:32647` (WGS 84 / UTM Zone 47N) ประกอบด้วย 4 เลเยอร์ (`campus_boundary` 1 ฟีเจอร์, `roads_named_main` 42 เซกเมนต์, `roads_vehicle_only` 366 เซกเมนต์, `roads_all` 520 เซกเมนต์)

@@ -4,3 +4,6 @@ shapely
 pyproj
 folium
 pandas
+trimesh
+ifcopenshell
+numpy

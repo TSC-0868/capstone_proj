@@ -1,0 +1,534 @@
+[
+  {
+    "corridor_name": "ถนน 4 เขลางค์",
+    "segment_count": 7,
+    "osmids": [
+      "189631723",
+      "1466700064",
+      "1466700065",
+      "1466707616",
+      "1466707617",
+      "1467241441",
+      "1468673204"
+    ],
+    "highway_types": "unclassified",
+    "total_length_m": 880.24,
+    "osm_lanes": 2,
+    "osm_width_m": null,
+    "osm_surface": "asphalt",
+    "missing_in_osm": "width",
+    "recommended_spec": {
+      "lanes": 2,
+      "lane_width_m": 3.5,
+      "carriageway_width_m": 7.0,
+      "sidewalk_width_each_side_m": 1.5,
+      "total_right_of_way_width_m": 10.0,
+      "asphalt_thickness_m": 0.15,
+      "base_thickness_m": 0.25,
+      "curb_height_m": 0.18,
+      "surface_material": "asphalt"
+    },
+    "estimated_boq": {
+      "carriageway_area_sqm": 6161.68,
+      "asphalt_volume_cum": 924.25,
+      "subbase_volume_cum": 1540.42,
+      "sidewalk_area_sqm": 2640.72,
+      "sidewalk_concrete_volume_cum": 475.33
+    },
+    "corridor_id": "CMU-RD-01"
+  },
+  {
+    "corridor_name": "ถนน ๖ พิษณุโลก",
+    "segment_count": 5,
+    "osmids": [
+      "24029107",
+      "66355338",
+      "763787962",
+      "763787963",
+      "764025786"
+    ],
+    "highway_types": "service, unclassified",
+    "total_length_m": 591.93,
+    "osm_lanes": 2,
+    "osm_width_m": null,
+    "osm_surface": "asphalt",
+    "missing_in_osm": "width",
+    "recommended_spec": {
+      "lanes": 2,
+      "lane_width_m": 3.5,
+      "carriageway_width_m": 7.0,
+      "sidewalk_width_each_side_m": 1.5,
+      "total_right_of_way_width_m": 10.0,
+      "asphalt_thickness_m": 0.15,
+      "base_thickness_m": 0.25,
+      "curb_height_m": 0.18,
+      "surface_material": "asphalt"
+    },
+    "estimated_boq": {
+      "carriageway_area_sqm": 4143.51,
+      "asphalt_volume_cum": 621.53,
+      "subbase_volume_cum": 1035.88,
+      "sidewalk_area_sqm": 1775.79,
+      "sidewalk_concrete_volume_cum": 319.64
+    },
+    "corridor_id": "CMU-RD-02"
+  },
+  {
+    "corridor_name": "ซอย 5 สุโขทัย",
+    "segment_count": 4,
+    "osmids": [
+      "189632297",
+      "543814504",
+      "699569902",
+      "699569903"
+    ],
+    "highway_types": "service, unclassified",
+    "total_length_m": 587.48,
+    "osm_lanes": 2,
+    "osm_width_m": null,
+    "osm_surface": "asphalt",
+    "missing_in_osm": "width",
+    "recommended_spec": {
+      "lanes": 2,
+      "lane_width_m": 3.5,
+      "carriageway_width_m": 7.0,
+      "sidewalk_width_each_side_m": 1.5,
+      "total_right_of_way_width_m": 10.0,
+      "asphalt_thickness_m": 0.15,
+      "base_thickness_m": 0.25,
+      "curb_height_m": 0.18,
+      "surface_material": "asphalt"
+    },
+    "estimated_boq": {
+      "carriageway_area_sqm": 4112.36,
+      "asphalt_volume_cum": 616.85,
+      "subbase_volume_cum": 1028.09,
+      "sidewalk_area_sqm": 1762.44,
+      "sidewalk_concrete_volume_cum": 317.24
+    },
+    "corridor_id": "CMU-RD-03"
+  },
+  {
+    "corridor_name": "ซอยเชียงราย 2",
+    "segment_count": 3,
+    "osmids": [
+      "24028719",
+      "1467241443",
+      "1467241445"
+    ],
+    "highway_types": "service, unclassified",
+    "total_length_m": 577.32,
+    "osm_lanes": 4,
+    "osm_width_m": null,
+    "osm_surface": "asphalt",
+    "missing_in_osm": "width",
+    "recommended_spec": {
+      "lanes": 4,
+      "lane_width_m": 3.5,
+      "carriageway_width_m": 14.0,
+      "sidewalk_width_each_side_m": 1.5,
+      "total_right_of_way_width_m": 17.0,
+      "asphalt_thickness_m": 0.15,
+      "base_thickness_m": 0.25,
+      "curb_height_m": 0.18,
+      "surface_material": "asphalt"
+    },
+    "estimated_boq": {
+      "carriageway_area_sqm": 8082.48,
+      "asphalt_volume_cum": 1212.37,
+      "subbase_volume_cum": 2020.62,
+      "sidewalk_area_sqm": 1731.96,
+      "sidewalk_concrete_volume_cum": 311.75
+    },
+    "corridor_id": "CMU-RD-04"
+  },
+  {
+    "corridor_name": "ซอย ๑๐ เชิงดอย",
+    "segment_count": 1,
+    "osmids": [
+      "22803047"
+    ],
+    "highway_types": "residential",
+    "total_length_m": 574.7,
+    "osm_lanes": 2,
+    "osm_width_m": null,
+    "osm_surface": "concrete",
+    "missing_in_osm": "width",
+    "recommended_spec": {
+      "lanes": 2,
+      "lane_width_m": 3.5,
+      "carriageway_width_m": 7.0,
+      "sidewalk_width_each_side_m": 1.5,
+      "total_right_of_way_width_m": 10.0,
+      "asphalt_thickness_m": 0.15,
+      "base_thickness_m": 0.25,
+      "curb_height_m": 0.18,
+      "surface_material": "concrete"
+    },
+    "estimated_boq": {
+      "carriageway_area_sqm": 4022.9,
+      "asphalt_volume_cum": 603.43,
+      "subbase_volume_cum": 1005.73,
+      "sidewalk_area_sqm": 1724.1,
+      "sidewalk_concrete_volume_cum": 310.34
+    },
+    "corridor_id": "CMU-RD-05"
+  },
+  {
+    "corridor_name": "ซอย ๔๐๑ วังเหนึอ",
+    "segment_count": 2,
+    "osmids": [
+      "24028907",
+      "24028915"
+    ],
+    "highway_types": "service",
+    "total_length_m": 529.87,
+    "osm_lanes": 2,
+    "osm_width_m": null,
+    "osm_surface": "asphalt, concrete",
+    "missing_in_osm": "width",
+    "recommended_spec": {
+      "lanes": 2,
+      "lane_width_m": 3.5,
+      "carriageway_width_m": 7.0,
+      "sidewalk_width_each_side_m": 1.5,
+      "total_right_of_way_width_m": 10.0,
+      "asphalt_thickness_m": 0.15,
+      "base_thickness_m": 0.25,
+      "curb_height_m": 0.18,
+      "surface_material": "asphalt, concrete"
+    },
+    "estimated_boq": {
+      "carriageway_area_sqm": 3709.09,
+      "asphalt_volume_cum": 556.36,
+      "subbase_volume_cum": 927.27,
+      "sidewalk_area_sqm": 1589.61,
+      "sidewalk_concrete_volume_cum": 286.13
+    },
+    "corridor_id": "CMU-RD-06"
+  },
+  {
+    "corridor_name": "ซอย ๑๐๘ สันป่ตอง",
+    "segment_count": 1,
+    "osmids": [
+      "24028930"
+    ],
+    "highway_types": "service",
+    "total_length_m": 370.09,
+    "osm_lanes": 2,
+    "osm_width_m": null,
+    "osm_surface": "asphalt",
+    "missing_in_osm": "width",
+    "recommended_spec": {
+      "lanes": 2,
+      "lane_width_m": 3.5,
+      "carriageway_width_m": 7.0,
+      "sidewalk_width_each_side_m": 1.5,
+      "total_right_of_way_width_m": 10.0,
+      "asphalt_thickness_m": 0.15,
+      "base_thickness_m": 0.25,
+      "curb_height_m": 0.18,
+      "surface_material": "asphalt"
+    },
+    "estimated_boq": {
+      "carriageway_area_sqm": 2590.63,
+      "asphalt_volume_cum": 388.59,
+      "subbase_volume_cum": 647.66,
+      "sidewalk_area_sqm": 1110.27,
+      "sidewalk_concrete_volume_cum": 199.85
+    },
+    "corridor_id": "CMU-RD-07"
+  },
+  {
+    "corridor_name": "ซอยนครพิงค์ 1",
+    "segment_count": 3,
+    "osmids": [
+      "22803070",
+      "1502795012",
+      "1502795013"
+    ],
+    "highway_types": "unclassified",
+    "total_length_m": 280.79,
+    "osm_lanes": 2,
+    "osm_width_m": null,
+    "osm_surface": "asphalt",
+    "missing_in_osm": "width",
+    "recommended_spec": {
+      "lanes": 2,
+      "lane_width_m": 3.5,
+      "carriageway_width_m": 7.0,
+      "sidewalk_width_each_side_m": 1.5,
+      "total_right_of_way_width_m": 10.0,
+      "asphalt_thickness_m": 0.15,
+      "base_thickness_m": 0.25,
+      "curb_height_m": 0.18,
+      "surface_material": "asphalt"
+    },
+    "estimated_boq": {
+      "carriageway_area_sqm": 1965.53,
+      "asphalt_volume_cum": 294.83,
+      "subbase_volume_cum": 491.38,
+      "sidewalk_area_sqm": 842.37,
+      "sidewalk_concrete_volume_cum": 151.63
+    },
+    "corridor_id": "CMU-RD-08"
+  },
+  {
+    "corridor_name": "ซอยแม่จัน 207",
+    "segment_count": 1,
+    "osmids": [
+      "154259069"
+    ],
+    "highway_types": "service",
+    "total_length_m": 263.84,
+    "osm_lanes": null,
+    "osm_width_m": null,
+    "osm_surface": "asphalt",
+    "missing_in_osm": "lanes, width",
+    "recommended_spec": {
+      "lanes": 2,
+      "lane_width_m": 3.5,
+      "carriageway_width_m": 7.0,
+      "sidewalk_width_each_side_m": 1.5,
+      "total_right_of_way_width_m": 10.0,
+      "asphalt_thickness_m": 0.15,
+      "base_thickness_m": 0.25,
+      "curb_height_m": 0.18,
+      "surface_material": "asphalt"
+    },
+    "estimated_boq": {
+      "carriageway_area_sqm": 1846.88,
+      "asphalt_volume_cum": 277.03,
+      "subbase_volume_cum": 461.72,
+      "sidewalk_area_sqm": 791.52,
+      "sidewalk_concrete_volume_cum": 142.47
+    },
+    "corridor_id": "CMU-RD-09"
+  },
+  {
+    "corridor_name": "ประตูไฟ",
+    "segment_count": 1,
+    "osmids": [
+      "200251776"
+    ],
+    "highway_types": "service",
+    "total_length_m": 234.32,
+    "osm_lanes": null,
+    "osm_width_m": null,
+    "osm_surface": null,
+    "missing_in_osm": "lanes, width, surface",
+    "recommended_spec": {
+      "lanes": 2,
+      "lane_width_m": 3.5,
+      "carriageway_width_m": 7.0,
+      "sidewalk_width_each_side_m": 1.5,
+      "total_right_of_way_width_m": 10.0,
+      "asphalt_thickness_m": 0.15,
+      "base_thickness_m": 0.25,
+      "curb_height_m": 0.18,
+      "surface_material": "asphalt"
+    },
+    "estimated_boq": {
+      "carriageway_area_sqm": 1640.24,
+      "asphalt_volume_cum": 246.04,
+      "subbase_volume_cum": 410.06,
+      "sidewalk_area_sqm": 702.96,
+      "sidewalk_concrete_volume_cum": 126.53
+    },
+    "corridor_id": "CMU-RD-10"
+  },
+  {
+    "corridor_name": "ถนนนครพิงค์ 1",
+    "segment_count": 1,
+    "osmids": [
+      "189631655"
+    ],
+    "highway_types": "unclassified",
+    "total_length_m": 219.82,
+    "osm_lanes": 2,
+    "osm_width_m": null,
+    "osm_surface": "asphalt",
+    "missing_in_osm": "width",
+    "recommended_spec": {
+      "lanes": 2,
+      "lane_width_m": 3.5,
+      "carriageway_width_m": 7.0,
+      "sidewalk_width_each_side_m": 1.5,
+      "total_right_of_way_width_m": 10.0,
+      "asphalt_thickness_m": 0.15,
+      "base_thickness_m": 0.25,
+      "curb_height_m": 0.18,
+      "surface_material": "asphalt"
+    },
+    "estimated_boq": {
+      "carriageway_area_sqm": 1538.74,
+      "asphalt_volume_cum": 230.81,
+      "subbase_volume_cum": 384.69,
+      "sidewalk_area_sqm": 659.46,
+      "sidewalk_concrete_volume_cum": 118.7
+    },
+    "corridor_id": "CMU-RD-11"
+  },
+  {
+    "corridor_name": "ถนน ๑ นครพิงค์",
+    "segment_count": 3,
+    "osmids": [
+      "1466707619",
+      "1502795007",
+      "1502795008"
+    ],
+    "highway_types": "unclassified",
+    "total_length_m": 202.73,
+    "osm_lanes": 2,
+    "osm_width_m": null,
+    "osm_surface": "asphalt",
+    "missing_in_osm": "width",
+    "recommended_spec": {
+      "lanes": 2,
+      "lane_width_m": 3.5,
+      "carriageway_width_m": 7.0,
+      "sidewalk_width_each_side_m": 1.5,
+      "total_right_of_way_width_m": 10.0,
+      "asphalt_thickness_m": 0.15,
+      "base_thickness_m": 0.25,
+      "curb_height_m": 0.18,
+      "surface_material": "asphalt"
+    },
+    "estimated_boq": {
+      "carriageway_area_sqm": 1419.11,
+      "asphalt_volume_cum": 212.87,
+      "subbase_volume_cum": 354.78,
+      "sidewalk_area_sqm": 608.19,
+      "sidewalk_concrete_volume_cum": 109.47
+    },
+    "corridor_id": "CMU-RD-12"
+  },
+  {
+    "corridor_name": "ซอย 208 ปาแดด",
+    "segment_count": 1,
+    "osmids": [
+      "189631724"
+    ],
+    "highway_types": "unclassified",
+    "total_length_m": 196.46,
+    "osm_lanes": 2,
+    "osm_width_m": null,
+    "osm_surface": "asphalt",
+    "missing_in_osm": "width",
+    "recommended_spec": {
+      "lanes": 2,
+      "lane_width_m": 3.5,
+      "carriageway_width_m": 7.0,
+      "sidewalk_width_each_side_m": 1.5,
+      "total_right_of_way_width_m": 10.0,
+      "asphalt_thickness_m": 0.15,
+      "base_thickness_m": 0.25,
+      "curb_height_m": 0.18,
+      "surface_material": "asphalt"
+    },
+    "estimated_boq": {
+      "carriageway_area_sqm": 1375.22,
+      "asphalt_volume_cum": 206.28,
+      "subbase_volume_cum": 343.81,
+      "sidewalk_area_sqm": 589.38,
+      "sidewalk_concrete_volume_cum": 106.09
+    },
+    "corridor_id": "CMU-RD-13"
+  },
+  {
+    "corridor_name": "ซอย ๕๐ต สรีนคร",
+    "segment_count": 1,
+    "osmids": [
+      "699569901"
+    ],
+    "highway_types": "service",
+    "total_length_m": 97.01,
+    "osm_lanes": null,
+    "osm_width_m": null,
+    "osm_surface": "asphalt",
+    "missing_in_osm": "lanes, width",
+    "recommended_spec": {
+      "lanes": 2,
+      "lane_width_m": 3.5,
+      "carriageway_width_m": 7.0,
+      "sidewalk_width_each_side_m": 1.5,
+      "total_right_of_way_width_m": 10.0,
+      "asphalt_thickness_m": 0.15,
+      "base_thickness_m": 0.25,
+      "curb_height_m": 0.18,
+      "surface_material": "asphalt"
+    },
+    "estimated_boq": {
+      "carriageway_area_sqm": 679.07,
+      "asphalt_volume_cum": 101.86,
+      "subbase_volume_cum": 169.77,
+      "sidewalk_area_sqm": 291.03,
+      "sidewalk_concrete_volume_cum": 52.39
+    },
+    "corridor_id": "CMU-RD-14"
+  },
+  {
+    "corridor_name": "ถนนเล็ก",
+    "segment_count": 1,
+    "osmids": [
+      "736403237"
+    ],
+    "highway_types": "service",
+    "total_length_m": 84.74,
+    "osm_lanes": 2,
+    "osm_width_m": null,
+    "osm_surface": "asphalt",
+    "missing_in_osm": "width",
+    "recommended_spec": {
+      "lanes": 2,
+      "lane_width_m": 3.5,
+      "carriageway_width_m": 7.0,
+      "sidewalk_width_each_side_m": 1.5,
+      "total_right_of_way_width_m": 10.0,
+      "asphalt_thickness_m": 0.15,
+      "base_thickness_m": 0.25,
+      "curb_height_m": 0.18,
+      "surface_material": "asphalt"
+    },
+    "estimated_boq": {
+      "carriageway_area_sqm": 593.18,
+      "asphalt_volume_cum": 88.98,
+      "subbase_volume_cum": 148.29,
+      "sidewalk_area_sqm": 254.22,
+      "sidewalk_concrete_volume_cum": 45.76
+    },
+    "corridor_id": "CMU-RD-15"
+  },
+  {
+    "corridor_name": "Soi 10/2 Songnang",
+    "segment_count": 1,
+    "osmids": [
+      "927277111"
+    ],
+    "highway_types": "residential",
+    "total_length_m": 69.99,
+    "osm_lanes": null,
+    "osm_width_m": null,
+    "osm_surface": null,
+    "missing_in_osm": "lanes, width, surface",
+    "recommended_spec": {
+      "lanes": 2,
+      "lane_width_m": 3.5,
+      "carriageway_width_m": 7.0,
+      "sidewalk_width_each_side_m": 1.5,
+      "total_right_of_way_width_m": 10.0,
+      "asphalt_thickness_m": 0.15,
+      "base_thickness_m": 0.25,
+      "curb_height_m": 0.18,
+      "surface_material": "asphalt"
+    },
+    "estimated_boq": {
+      "carriageway_area_sqm": 489.93,
+      "asphalt_volume_cum": 73.49,
+      "subbase_volume_cum": 122.48,
+      "sidewalk_area_sqm": 209.97,
+      "sidewalk_concrete_volume_cum": 37.79
+    },
+    "corridor_id": "CMU-RD-16"
+  }
+]
