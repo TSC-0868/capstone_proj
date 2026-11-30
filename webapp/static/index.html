@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMU Road GeoBIM 3D — GPU WebGL & MCP Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    body { margin: 0; overflow: hidden; background: #060a12; color: #f1f5f9; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    .label-3d {
+      position: absolute; pointer-events: none; transform: translate(-50%, -100%);
+      padding: 3px 8px; border-radius: 5px; font-size: 11px; font-weight: 700;
+      white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+      transition: opacity 0.15s;
+    }
+  </style>
+</head>
+<body class="h-screen w-screen flex flex-col select-none">
+  <!-- Top Navigation & Toolbar -->
+  <header class="h-13 px-4 py-2 bg-slate-900/95 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 z-20">
+    <div class="flex items-center gap-3">
+      <div class="px-2.5 py-1 rounded bg-sky-500/20 border border-sky-500/40 text-sky-400 font-mono text-xs font-bold">
+        WebGL GPU 3D • <span id="fps-counter">60 FPS</span>
+      </div>
+      <div>
+        <h1 class="text-sm font-bold text-white leading-tight">🛣️ CMU Road GeoBIM — 3D Infrastructure & MCP Automation</h1>
+        <p class="text-[11px] text-slate-400">พิกัดจริง EPSG:32647 (UTM Zone 47N) • คลิกซ้ายหมุน 3D • คลิกขวาเลื่อนแผนที่ • Scroll ซูม • คลิกที่ถนนเพื่อดูข้อมูล BIM</p>
+      </div>
+    </div>
+
+    <!-- Camera Mode & Environment Controls -->
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <button id="btn-campus" class="px-3 py-1.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-semibold shadow">
+        🏫 ภาพรวมทั้ง มช. (16 สายบนแผนที่ 3D)
+      </button>
+      <button id="btn-route" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold">
+        🛣️ ซูมทั้งเส้นทางที่เลือก (Full Route)
+      </button>
+      <button id="btn-drive" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 font-semibold">
+        ▶️ วิ่งสำรวจตามถนนจริง (Fly-Through)
+      </button>
+      <button id="btn-night" class="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium">
+        ☀️ กลางวัน
+      </button>
+      <div class="h-5 w-px bg-slate-700 mx-1"></div>
+      <a href="/download/ifc" class="px-2.5 py-1.5 rounded bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 font-mono">⬇️ .IFC (BIM)</a>
+      <a href="/download/glb" class="px-2.5 py-1.5 rounded bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/40 font-mono">⬇️ .GLB (3D)</a>
+      <a href="/download/gpkg" class="px-2.5 py-1.5 rounded bg-amber-600/20 hover:bg-amber-600/30 text-amber-300 border border-amber-500/40 font-mono">⬇️ .GPKG (QGIS)</a>
+    </div>
+  </header>
+
+  <!-- Main Workspace: 3D WebGL Viewport + Right GeoBIM & MCP Panel -->
+  <div class="flex-1 flex min-h-0 relative">
+    <!-- 3D WebGL Canvas Container -->
+    <div id="viewport-container" class="flex-1 relative overflow-hidden bg-slate-950">
+      <div id="labels-container" class="absolute inset-0 pointer-events-none overflow-hidden z-10"></div>
+
+      <!-- Floating Bottom-Left Layer & Scale Controls -->
+      <div class="absolute bottom-4 left-4 z-20 bg-slate-900/90 backdrop-blur border border-slate-800 rounded-lg p-3 space-y-2 text-xs shadow-xl max-w-md">
+        <div class="flex items-center justify-between gap-4">
+          <span class="font-semibold text-slate-200">ปรับการแสดงผลโครงสร้าง 3D (Real-time GPU)</span>
+          <span id="utm-status" class="font-mono text-[11px] text-sky-400">EPSG:32647 (UTM 47N)</span>
+        </div>
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <label class="space-y-1">
+            <div class="flex justify-between text-slate-400"><span>ขยายขนาดหน้าตัด 3D:</span><span id="val-exag" class="font-mono text-white">2.5x</span></div>
+            <input id="rng-exag" type="range" min="1" max="5" step="0.5" value="2.5" class="w-full accent-sky-500" />
+          </label>
+          <label class="space-y-1">
+            <div class="flex justify-between text-slate-400"><span>แยกชั้นทาง (Explode 4 ชั้น):</span><span id="val-explode" class="font-mono text-white">0%</span></div>
+            <input id="rng-explode" type="range" min="0" max="100" step="2" value="0" class="w-full accent-amber-500" />
+          </label>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 pt-1 border-t border-slate-800 text-[11px]">
+          <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-asphalt" checked class="accent-sky-500" /> ผิวแอสฟัลต์</label>
+          <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-sidewalk" checked class="accent-sky-500" /> ทางเท้า+คันหิน+รางน้ำ</label>
+          <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-base" checked class="accent-sky-500" /> ชั้นหินคลุก+คันทาง 1:1.5</label>
+          <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-env" checked class="accent-sky-500" /> เสาไฟ+ต้นไม้</label>
+          <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-bg" checked class="accent-sky-500" /> ถนนรอง มช. (366 เส้น)</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Sidebar: Corridor Selector, BIM Properties, BOQ & MCP Human-in-the-Loop -->
+    <aside class="w-96 bg-slate-900 border-l border-slate-800 flex flex-col overflow-y-auto z-20 p-3.5 space-y-3.5 text-xs">
+      <!-- 1. Corridor Selector -->
+      <div class="bg-slate-950/70 border border-slate-800 rounded-lg p-3 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-white">1. เลือกสายถนนหลักใน มช. (16 สาย)</span>
+          <span id="badge-id" class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-mono font-bold">CMU-RD-01</span>
+        </div>
+        <select id="sel-corridor" class="w-full bg-slate-900 border border-slate-700 rounded px-2.5 py-2 text-white font-medium"></select>
+        <div class="grid grid-cols-3 gap-2 pt-1 text-center font-mono">
+          <div class="bg-slate-900 p-1.5 rounded border border-slate-800">
+            <div class="text-[10px] text-slate-400">ความยาวจริง</div>
+            <div id="stat-len" class="text-sm font-bold text-white">-</div>
+          </div>
+          <div class="bg-slate-900 p-1.5 rounded border border-slate-800">
+            <div class="text-[10px] text-slate-400">จำนวนช่องจราจร</div>
+            <div id="stat-lanes" class="text-sm font-bold text-amber-400">-</div>
+          </div>
+          <div class="bg-slate-900 p-1.5 rounded border border-slate-800">
+            <div class="text-[10px] text-slate-400">ความกว้างรวม</div>
+            <div id="stat-row" class="text-sm font-bold text-emerald-400">-</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. MCP Human-in-the-Loop Workflow Box -->
+      <div class="bg-slate-950/70 border border-amber-500/40 rounded-lg p-3 space-y-2.5">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+          <span class="font-bold text-amber-400">🤖 2. MCP Human-in-the-Loop Gate</span>
+          <span id="mcp-status-badge" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[10px]">READY</span>
+        </div>
+        <p class="text-[11px] text-slate-400 leading-relaxed">
+          กติกา MCP: ต้องให้ระบบ <b>ศึกษาแบบถนน</b> เพื่อตรวจค่าที่ขาดใน OSM และออกรหัส <code>Approval Token</code> ให้คุณกดยืนยันก่อนสั่งปั้นโมเดล 3D
+        </p>
+        <div class="flex items-center justify-between gap-2">
+          <label class="text-slate-300">ความกว้างเลนมาตรฐาน (ม.):</label>
+          <input id="inp-lanew" type="number" step="0.25" min="2.5" max="5.0" value="3.50" class="w-20 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-right font-mono text-white" />
+        </div>
+        <div class="grid grid-cols-1 gap-2">
+          <button id="btn-mcp-analyze" class="w-full py-2 px-3 rounded bg-amber-600 hover:bg-amber-500 text-white font-semibold shadow">
+            🔍 ขั้นที่ 1: ให้ MCP ศึกษาแบบถนน (Analyze Plan)
+          </button>
+          <div id="mcp-report-box" class="hidden p-2.5 rounded bg-slate-900 border border-amber-500/50 space-y-1.5 font-mono text-[11px]">
+            <div class="text-amber-300 font-sans font-bold" id="mcp-report-title">-</div>
+            <div class="text-rose-400" id="mcp-report-missing">-</div>
+            <div class="text-emerald-300" id="mcp-report-spec">-</div>
+            <div class="text-slate-400">Token: <span id="mcp-token" class="text-white font-bold">-</span></div>
+          </div>
+          <button id="btn-mcp-approve" disabled class="w-full py-2 px-3 rounded bg-slate-800 text-slate-500 font-semibold cursor-not-allowed">
+            ✅ ขั้นที่ 2: อนุมัติสเปก & ปั้นโมเดล 3D (Approve & Build)
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. IFC4 BIM Property Set & 7-Layer BOQ -->
+      <div class="bg-slate-950/70 border border-slate-800 rounded-lg p-3 space-y-2 flex-1">
+        <div class="font-bold text-sky-400 border-b border-slate-800 pb-1.5">
+          📦 3. ข้อมูล BIM (Pset_CMU_RoadGeoBIM) & ถอดปริมาณ BOQ
+        </div>
+        <div class="space-y-1.5 font-mono text-[11px]">
+          <div class="flex justify-between"><span class="text-slate-400">ข้อมูลที่ขาดใน OSM:</span><span id="bim-missing" class="text-rose-400 font-semibold">-</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">ความลาดเอียงผิวจราจร:</span><span class="text-slate-200">Crown Camber 2.5%</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">รางระบายน้ำ ค.ส.ล.:</span><span class="text-slate-200">2 × 0.40 ม. (ซ้าย-ขวา)</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">ทางเท้า + ขอบคันหิน:</span><span id="bim-sw" class="text-slate-200">-</span></div>
+          <div class="hr border-t border-slate-800 my-1.5"></div>
+          <div class="flex justify-between"><span class="text-slate-400">พื้นที่ผิวจราจรรวม:</span><span id="boq-area" class="text-white font-bold">-</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">1. แอสฟัลต์ Wearing+Binder:</span><span id="boq-asp" class="text-sky-300 font-bold">-</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">2. หินคลุก+รองพื้นทาง:</span><span id="boq-sub" class="text-amber-300 font-bold">-</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">3. ค.ส.ล. ทางเท้า+คันหิน:</span><span id="boq-con" class="text-emerald-300 font-bold">-</span></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const container = document.getElementById('viewport-container');
+    const labelsContainer = document.getElementById('labels-container');
+
+    // 1. Setup Three.js WebGLRenderer (Hardware Accelerated GPU)
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x070c17);
+    scene.fog = new THREE.FogExp2(0x070c17, 0.00028);
+
+    // Note: In Three.js Y is vertical (Up), X is East, Z is -North
+    const camera = new THREE.PerspectiveCamera(48, container.clientWidth / container.clientHeight, 1.0, 12000);
+    camera.position.set(0, 1150, 1350);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.maxPolarAngle = Math.PI * 0.485;
+    controls.minDistance = 8;
+    controls.maxDistance = 4500;
+
+    // 2. Lighting (Sun Directional + Hemisphere Ambient)
+    const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 0.85);
+    scene.add(hemiLight);
+
+    const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.45);
+    sunLight.position.set(600, 1200, 800);
+    scene.add(sunLight);
+
+    // 3. Scene Layer Groups
+    const groundGroup = new THREE.Group();
+    const bgRoadsGroup = new THREE.Group();
+    const subbaseGroup = new THREE.Group();
+    const baseGroup = new THREE.Group();
+    const asphaltGroup = new THREE.Group();
+    const sidewalkGroup = new THREE.Group();
+    const markingGroup = new THREE.Group();
+    const envGroup = new THREE.Group();
+    scene.add(groundGroup, bgRoadsGroup, subbaseGroup, baseGroup, asphaltGroup, sidewalkGroup, markingGroup, envGroup);
+
+    // Subtle Ground Grid
+    const gridHelper = new THREE.GridHelper(3200, 64, 0x1e293b, 0x0f172a);
+    gridHelper.position.y = -0.6;
+    groundGroup.add(gridHelper);
+
+    let CAMPUS = null;
+    let selectedIdx = 0;
+    let widthExag = 2.5;
+    let explodeFactor = 0.0;
+    let isNight = false;
+    let isDriving = false;
+    let driveProgress = 0.0;
+    let currentApprovalToken = null;
+    let htmlLabels = [];
+    let cameraFlyAnim = null;
+
+    // Helper: Convert GIS Local (x_east, y_north, z_elev) -> Three.js (x, z_elev, -y_north)
+    function toVec3(x, y, z = 0) {
+      return new THREE.Vector3(x, z, -y);
+    }
+
+    function computeNormals(pts) {
+      const n = pts.length;
+      const out = [];
+      for (let i = 0; i < n; i++) {
+        let dx, dy;
+        if (i < n - 1) {
+          dx = pts[i + 1][0] - pts[i][0];
+          dy = pts[i + 1][1] - pts[i][1];
+        } else {
+          dx = pts[i][0] - pts[i - 1][0];
+          dy = pts[i][1] - pts[i - 1][1];
+        }
+        const len = Math.hypot(dx, dy) || 1;
+        out.push({ x: pts[i][0], y: pts[i][1], tx: dx / len, ty: dy / len, nx: -dy / len, ny: dx / len });
+      }
+      return out;
+    }
+
+    // Push a 3D extruded ribbon profile along stations into positions & indices arrays
+    function appendExtrudedProfile(stations, profile2D, positions, indices) {
+      if (stations.length < 2) return;
+      const m = profile2D.length;
+      const baseVertex = positions.length / 3;
+
+      for (let i = 0; i < stations.length; i++) {
+        const s = stations[i];
+        for (let j = 0; j < m; j++) {
+          const [off, z] = profile2D[j];
+          const wx = s.x + s.nx * off;
+          const wy = s.y + s.ny * off;
+          positions.push(wx, z, -wy);
+        }
+      }
+
+      for (let i = 0; i < stations.length - 1; i++) {
+        const b0 = baseVertex + i * m;
+        const b1 = baseVertex + (i + 1) * m;
+        for (let j = 0; j < m; j++) {
+          const jn = (j + 1) % m;
+          indices.push(b0 + j, b1 + j, b1 + jn);
+          indices.push(b0 + j, b1 + jn, b0 + jn);
+        }
+      }
+    }
+
+    function makeMeshFromArrays(positions, indices, material) {
+      const geom = new THREE.BufferGeometry();
+      geom.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geom.setIndex(indices);
+      geom.computeVertexNormals();
+      return new THREE.Mesh(geom, material);
+    }
+
+    // Shared GPU Materials
+    const matSubbase = new THREE.MeshLambertMaterial({ color: 0x925e30 });
+    const matBase = new THREE.MeshLambertMaterial({ color: 0x7d7870 });
+    const matAsphaltNormal = new THREE.MeshStandardMaterial({ color: 0x2b303c, roughness: 0.75, metalness: 0.1 });
+    const matAsphaltSelected = new THREE.MeshStandardMaterial({ color: 0x0284c7, emissive: 0x0369a1, emissiveIntensity: 0.35, roughness: 0.5 });
+    const matGutter = new THREE.MeshLambertMaterial({ color: 0x94a3b8 });
+    const matSidewalk = new THREE.MeshLambertMaterial({ color: 0xcbd5e1 });
+    const matCurbRed = new THREE.MeshLambertMaterial({ color: 0xdc2626 });
+    const matYellowLine = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+    const matWhiteLine = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
+    const matPole = new THREE.MeshLambertMaterial({ color: 0x94a3b8 });
+    const matLamp = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+    const matTrunk = new THREE.MeshLambertMaterial({ color: 0x6d4c41 });
+    const matLeaves = new THREE.MeshLambertMaterial({ color: 0x228b44 });
+
+    function clearGroup(grp) {
+      while (grp.children.length > 0) {
+        const obj = grp.children.pop();
+        if (obj.geometry) obj.geometry.dispose();
+      }
+    }
+
+    function buildCampusScene() {
+      if (!CAMPUS) return;
+      clearGroup(bgRoadsGroup);
+      clearGroup(subbaseGroup);
+      clearGroup(baseGroup);
+      clearGroup(asphaltGroup);
+      clearGroup(sidewalkGroup);
+      clearGroup(markingGroup);
+      clearGroup(envGroup);
+      labelsContainer.innerHTML = '';
+      htmlLabels = [];
+
+      // 1. Campus Boundary Line (Orange)
+      const bPts = CAMPUS.boundary.map(p => toVec3(p[0], p[1], 0.2));
+      const bGeom = new THREE.BufferGeometry().setFromPoints(bPts);
+      const bLine = new THREE.LineLoop(bGeom, new THREE.LineBasicMaterial({ color: 0xf59e0b }));
+      bgRoadsGroup.add(bLine);
+
+      // 2. All 366 CMU Background Vehicle Roads (Merged into 1 GPU LineSegments call!)
+      const bgPos = [];
+      CAMPUS.bg_roads.forEach(path => {
+        for (let i = 0; i < path.length - 1; i++) {
+          bgPos.push(path[i][0], 0.05, -path[i][1]);
+          bgPos.push(path[i + 1][0], 0.05, -path[i + 1][1]);
+        }
+      });
+      const bgGeom = new THREE.BufferGeometry();
+      bgGeom.setAttribute('position', new THREE.Float32BufferAttribute(bgPos, 3));
+      const bgLines = new THREE.LineSegments(bgGeom, new THREE.LineBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.75 }));
+      bgRoadsGroup.add(bgLines);
+
+      // 3. Build 3D LOD 350 Meshes for all 16 Main Road Corridors
+      const subPos = [], subIdx = [];
+      const basePos = [], baseIdx = [];
+      const gutPos = [], gutIdx = [];
+      const swPos = [], swIdx = [];
+      const curbPos = [], curbIdx = [];
+      const ylwPos = [], ylwIdx = [];
+      const whtPos = [], whtIdx = [];
+      const polePos = [], poleIdx = [];
+      const lampPos = [], lampIdx = [];
+      const treePos = [], treeIdx = [];
+      const trunkPos = [], trunkIdx = [];
+
+      const kW = widthExag;
+      const kH = Math.max(1.2, widthExag * 1.4);
+
+      CAMPUS.corridors.forEach((c, cIdx) => {
+        const halfW = (c.w / 2) * kW;
+        const gutW = 0.45 * kW;
+        const swW = (c.sw_w || 1.5) * kW;
+        const wGut = halfW + gutW;
+        const wSw = wGut + swW;
+        const wBase = wSw + 0.4 * kW;
+        const wSubTop = wBase + 0.3 * kW;
+        const wSubBot = wSubTop + 1.5 * kW;
+        const camber = halfW * 0.03;
+
+        const zSubB = 0.0, zSubT = 0.45 * kH;
+        const zBaseT = 0.85 * kH;
+        const zAspT = 1.25 * kH;
+        const zSwT = 1.70 * kH;
+
+        const profSub = [[-wSubBot, zSubB], [wSubBot, zSubB], [wSubTop, zSubT], [-wSubTop, zSubT]];
+        const profBase = [[-wBase, zSubT], [wBase, zSubT], [wBase, zBaseT], [-wBase, zBaseT]];
+        const profAsp = [
+          [-halfW, zBaseT], [0, zBaseT + camber], [halfW, zBaseT],
+          [halfW, zAspT], [0, zAspT + camber], [-halfW, zAspT]
+        ];
+        const profGutL = [[halfW, zBaseT], [wGut, zBaseT], [wGut, zAspT - 0.05 * kH], [halfW, zAspT - 0.05 * kH]];
+        const profGutR = [[-wGut, zBaseT], [-halfW, zBaseT], [-halfW, zAspT - 0.05 * kH], [-wGut, zAspT - 0.05 * kH]];
+        const profCurbL = [[wGut, zBaseT], [wGut + 0.25 * kW, zBaseT], [wGut + 0.25 * kW, zSwT + 0.04 * kH], [wGut, zSwT]];
+        const profCurbR = [[-(wGut + 0.25 * kW), zBaseT], [-wGut, zBaseT], [-wGut, zSwT], [-(wGut + 0.25 * kW), zSwT + 0.04 * kH]];
+        const profSwL = [[wGut + 0.25 * kW, zBaseT], [wSw, zBaseT], [wSw, zSwT], [wGut + 0.25 * kW, zSwT]];
+        const profSwR = [[-wSw, zBaseT], [-(wGut + 0.25 * kW), zBaseT], [-(wGut + 0.25 * kW), zSwT], [-wSw, zSwT]];
+
+        const zMk = zAspT + camber + 0.04 * kH;
+        const profYlw = [[-0.18 * kW, zAspT], [0.18 * kW, zAspT], [0.18 * kW, zMk], [-0.18 * kW, zMk]];
+        const profEdgeL = [[halfW - 0.32 * kW, zAspT], [halfW - 0.12 * kW, zAspT], [halfW - 0.12 * kW, zAspT + 0.04 * kH], [halfW - 0.32 * kW, zAspT + 0.04 * kH]];
+        const profEdgeR = [[-(halfW - 0.12 * kW), zAspT], [-(halfW - 0.32 * kW), zAspT], [-(halfW - 0.32 * kW), zAspT + 0.04 * kH], [-(halfW - 0.12 * kW), zAspT + 0.04 * kH]];
+        const profTactL = [[wGut + 0.75 * kW, zSwT], [wGut + 1.05 * kW, zSwT], [wGut + 1.05 * kW, zSwT + 0.04 * kH], [wGut + 0.75 * kW, zSwT + 0.04 * kH]];
+        const profTactR = [[-(wGut + 1.05 * kW), zSwT], [-(wGut + 0.75 * kW), zSwT], [-(wGut + 0.75 * kW), zSwT + 0.04 * kH], [-(wGut + 1.05 * kW), zSwT + 0.04 * kH]];
+
+        // Individual clickable Asphalt Mesh per corridor
+        const cAspPos = [], cAspIdx = [];
+
+        c.paths.forEach(rawPath => {
+          const stList = computeNormals(rawPath);
+          if (stList.length < 2) return;
+
+          appendExtrudedProfile(stList, profSub, subPos, subIdx);
+          appendExtrudedProfile(stList, profBase, basePos, baseIdx);
+          appendExtrudedProfile(stList, profAsp, cAspPos, cAspIdx);
+          appendExtrudedProfile(stList, profGutL, gutPos, gutIdx);
+          appendExtrudedProfile(stList, profGutR, gutPos, gutIdx);
+          appendExtrudedProfile(stList, profCurbL, curbPos, curbIdx);
+          appendExtrudedProfile(stList, profCurbR, curbPos, curbIdx);
+          appendExtrudedProfile(stList, profSwL, swPos, swIdx);
+          appendExtrudedProfile(stList, profSwR, swPos, swIdx);
+          appendExtrudedProfile(stList, profYlw, ylwPos, ylwIdx);
+          appendExtrudedProfile(stList, profTactL, ylwPos, ylwIdx);
+          appendExtrudedProfile(stList, profTactR, ylwPos, ylwIdx);
+          appendExtrudedProfile(stList, profEdgeL, whtPos, whtIdx);
+          appendExtrudedProfile(stList, profEdgeR, whtPos, whtIdx);
+
+          // Place 3D Streetlight Poles & Trees along the actual GIS route every ~30m
+          for (let i = 0; i < stList.length; i += 4) {
+            const s = stList[i];
+            const pOff = wSw - 0.25 * kW;
+            const px = s.x + s.nx * pOff, py = s.y + s.ny * pOff;
+            const hP = 5.5 * kH, rP = 0.16 * kW;
+            const poleSt = [
+              { x: px, y: py - rP, nx: 1, ny: 0 },
+              { x: px, y: py + rP, nx: 1, ny: 0 }
+            ];
+            appendExtrudedProfile(poleSt, [[-rP, zSwT], [rP, zSwT], [rP, zSwT + hP], [-rP, zSwT + hP]], polePos, poleIdx);
+            // Glowing LED lamp head extending over the road
+            const lx = px - s.nx * (1.6 * kW), ly = py - s.ny * (1.6 * kW);
+            const lampSt = [
+              { x: px, y: py, nx: -s.ty, ny: s.tx },
+              { x: lx, y: ly, nx: -s.ty, ny: s.tx }
+            ];
+            appendExtrudedProfile(lampSt, [[-0.22 * kW, zSwT + hP], [0.22 * kW, zSwT + hP], [0.22 * kW, zSwT + hP + 0.3 * kH], [-0.22 * kW, zSwT + hP + 0.3 * kH]], lampPos, lampIdx);
+
+            // Roadside Tree on opposite side
+            if (i % 8 === 0) {
+              const tOff = wSubBot + 1.4 * kW;
+              const tx = s.x - s.nx * tOff, ty = s.y - s.ny * tOff;
+              const rTr = 0.35 * kW, rCr = 1.4 * kW;
+              const trSt = [{ x: tx, y: ty - rTr, nx: 1, ny: 0 }, { x: tx, y: ty + rTr, nx: 1, ny: 0 }];
+              appendExtrudedProfile(trSt, [[-rTr, 0], [rTr, 0], [rTr, 1.8 * kH], [-rTr, 1.8 * kH]], trunkPos, trunkIdx);
+              const crSt = [{ x: tx, y: ty - rCr, nx: 1, ny: 0 }, { x: tx, y: ty + rCr, nx: 1, ny: 0 }];
+              appendExtrudedProfile(crSt, [[-rCr, 1.6 * kH], [rCr, 1.6 * kH], [0.0, 4.8 * kH]], treePos, treeIdx);
+            }
+          }
+        });
+
+        const aspMesh = makeMeshFromArrays(cAspPos, cAspIdx, cIdx === selectedIdx ? matAsphaltSelected : matAsphaltNormal);
+        aspMesh.userData = { corridorIndex: cIdx };
+        asphaltGroup.add(aspMesh);
+
+        // Floating HTML 3D Label for each road corridor
+        const el = document.createElement('div');
+        el.className = 'label-3d';
+        el.dataset.idx = cIdx;
+        labelsContainer.appendChild(el);
+        htmlLabels.push({ el, pos: toVec3(c.cx, c.cy, zSwT + 7 * kH), idx: cIdx });
+      });
+
+      subbaseGroup.add(makeMeshFromArrays(subPos, subIdx, matSubbase));
+      baseGroup.add(makeMeshFromArrays(basePos, baseIdx, matBase));
+      sidewalkGroup.add(makeMeshFromArrays(gutPos, gutIdx, matGutter));
+      sidewalkGroup.add(makeMeshFromArrays(swPos, swIdx, matSidewalk));
+      sidewalkGroup.add(makeMeshFromArrays(curbPos, curbIdx, matCurbRed));
+      markingGroup.add(makeMeshFromArrays(ylwPos, ylwIdx, matYellowLine));
+      markingGroup.add(makeMeshFromArrays(whtPos, whtIdx, matWhiteLine));
+      envGroup.add(makeMeshFromArrays(polePos, poleIdx, matPole));
+      envGroup.add(makeMeshFromArrays(lampPos, lampIdx, matLamp));
+      envGroup.add(makeMeshFromArrays(trunkPos, trunkIdx, matTrunk));
+      envGroup.add(makeMeshFromArrays(treePos, treeIdx, matLeaves));
+
+      updateCorridorHighlight();
+      applyExplodePositions();
+    }
+
+    function applyExplodePositions() {
+      subbaseGroup.position.y = -explodeFactor * 16.0;
+      baseGroup.position.y = -explodeFactor * 7.0;
+      asphaltGroup.position.y = explodeFactor * 6.0;
+      markingGroup.position.y = explodeFactor * 6.5;
+      sidewalkGroup.position.y = explodeFactor * 14.0;
+      envGroup.position.y = explodeFactor * 14.0;
+    }
+
+    function updateCorridorHighlight() {
+      if (!CAMPUS) return;
+      asphaltGroup.children.forEach((mesh, idx) => {
+        mesh.material = (idx === selectedIdx) ? matAsphaltSelected : matAsphaltNormal;
+      });
+
+      htmlLabels.forEach(item => {
+        const c = CAMPUS.corridors[item.idx];
+        const isSel = item.idx === selectedIdx;
+        item.el.textContent = isSel ? `⭐ ${c.id}: ${c.name} (${c.len} ม.)` : `${c.name}`;
+        item.el.style.background = isSel ? 'rgba(2, 132, 199, 0.95)' : 'rgba(15, 23, 42, 0.82)';
+        item.el.style.border = isSel ? '1.5px solid #fde047' : '1px solid #334155';
+        item.el.style.color = isSel ? '#ffffff' : '#cbd5e1';
+        item.el.style.zIndex = isSel ? '30' : '10';
+      });
+
+      const c = CAMPUS.corridors[selectedIdx];
+      document.getElementById('sel-corridor').value = selectedIdx;
+      document.getElementById('badge-id').textContent = c.id;
+      document.getElementById('stat-len').textContent = `${c.len.toLocaleString()} ม.`;
+      document.getElementById('stat-lanes').textContent = `${c.lanes} เลน`;
+      document.getElementById('stat-row').textContent = `${c.row_w} ม.`;
+      document.getElementById('bim-missing').textContent = c.missing_in_osm;
+      document.getElementById('bim-sw').textContent = `2 × ${c.sw_w} ม. (สูง 0.18 ม.)`;
+      document.getElementById('boq-area').textContent = `${c.boq.carriageway_area_sqm.toLocaleString()} ตร.ม.`;
+      document.getElementById('boq-asp').textContent = `${c.boq.asphalt_volume_cum.toLocaleString()} ลบ.ม.`;
+      document.getElementById('boq-sub').textContent = `${c.boq.subbase_volume_cum.toLocaleString()} ลบ.ม.`;
+      document.getElementById('boq-con').textContent = `${c.boq.sidewalk_concrete_volume_cum.toLocaleString()} ลบ.ม.`;
+    }
+
+    function flyCameraTo(targetVec, camPosVec) {
+      isDriving = false;
+      document.getElementById('btn-drive').textContent = '▶️ วิ่งสำรวจตามถนนจริง (Fly-Through)';
+      cameraFlyAnim = {
+        startPos: camera.position.clone(),
+        endPos: camPosVec.clone(),
+        startTarget: controls.target.clone(),
+        endTarget: targetVec.clone(),
+        t: 0.0
+      };
+    }
+
+    function focusCorridorRoute(idx) {
+      if (!CAMPUS) return;
+      selectedIdx = idx;
+      updateCorridorHighlight();
+      const c = CAMPUS.corridors[idx];
+      const tgt = toVec3(c.cx, c.cy, 0);
+      const dist = Math.max(140, c.span * 0.85);
+      const camPos = new THREE.Vector3(tgt.x - dist * 0.45, dist * 0.65, tgt.z + dist * 0.72);
+      flyCameraTo(tgt, camPos);
+    }
+
+    function focusFullCampus() {
+      flyCameraTo(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 1150, 1300));
+    }
+
+    // 4. Raycasting (Click on any 3D Road in the viewport to select & fly to it!)
+    const raycaster = new THREE.Raycaster();
+    const mouse = new THREE.Vector2();
+    let downX = 0, downY = 0;
+
+    renderer.domElement.addEventListener('pointerdown', e => {
+      downX = e.clientX; downY = e.clientY;
+    });
+    renderer.domElement.addEventListener('pointerup', e => {
+      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 5) return;
+      const rect = renderer.domElement.getBoundingClientRect();
+      mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(mouse, camera);
+      const hits = raycaster.intersectObjects(asphaltGroup.children, false);
+      if (hits.length > 0) {
+        const hitIdx = hits[0].object.userData.corridorIndex;
+        if (hitIdx !== undefined) focusCorridorRoute(hitIdx);
+      }
+    });
+
+    // 5. Load Campus Data from Backend API
+    async function loadCampusData() {
+      const resp = await fetch('/api/campus-data');
+      CAMPUS = await resp.json();
+      const sel = document.getElementById('sel-corridor');
+      sel.innerHTML = '';
+      CAMPUS.corridors.forEach((c, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `${c.id}: ${c.name} (${c.len} ม. | ${c.lanes} เลน)`;
+        sel.appendChild(opt);
+      });
+      buildCampusScene();
+    }
+
+    // 6. UI Event Listeners
+    document.getElementById('sel-corridor').addEventListener('change', e => {
+      focusCorridorRoute(parseInt(e.target.value, 10));
+    });
+    document.getElementById('btn-campus').addEventListener('click', focusFullCampus);
+    document.getElementById('btn-route').addEventListener('click', () => focusCorridorRoute(selectedIdx));
+
+    document.getElementById('btn-drive').addEventListener('click', e => {
+      isDriving = !isDriving;
+      cameraFlyAnim = null;
+      e.target.textContent = isDriving ? '⏸️ หยุดวิ่งสำรวจ' : '▶️ วิ่งสำรวจตามถนนจริง (Fly-Through)';
+    });
+
+    document.getElementById('btn-night').addEventListener('click', e => {
+      isNight = !isNight;
+      scene.background.setHex(isNight ? 0x020409 : 0x070c17);
+      scene.fog.color.setHex(isNight ? 0x020409 : 0x070c17);
+      sunLight.intensity = isNight ? 0.25 : 1.45;
+      hemiLight.intensity = isNight ? 0.35 : 0.85;
+      matLamp.color.setHex(isNight ? 0xfef08a : 0xcbd5e1);
+      e.target.textContent = isNight ? '🌙 กลางคืน (LED On)' : '☀️ กลางวัน';
+    });
+
+    document.getElementById('rng-exag').addEventListener('input', e => {
+      widthExag = parseFloat(e.target.value);
+      document.getElementById('val-exag').textContent = widthExag.toFixed(1) + 'x';
+      buildCampusScene();
+    });
+
+    document.getElementById('rng-explode').addEventListener('input', e => {
+      explodeFactor = parseFloat(e.target.value) / 100.0;
+      document.getElementById('val-explode').textContent = e.target.value + '%';
+      applyExplodePositions();
+    });
+
+    document.getElementById('chk-asphalt').addEventListener('change', e => {
+      asphaltGroup.visible = e.target.checked;
+      markingGroup.visible = e.target.checked;
+    });
+    document.getElementById('chk-sidewalk').addEventListener('change', e => sidewalkGroup.visible = e.target.checked);
+    document.getElementById('chk-base').addEventListener('change', e => {
+      baseGroup.visible = e.target.checked;
+      subbaseGroup.visible = e.target.checked;
+    });
+    document.getElementById('chk-env').addEventListener('change', e => envGroup.visible = e.target.checked);
+    document.getElementById('chk-bg').addEventListener('change', e => bgRoadsGroup.visible = e.target.checked);
+
+    // 7. MCP Human-in-the-Loop API Handlers
+    document.getElementById('btn-mcp-analyze').addEventListener('click', async () => {
+      const c = CAMPUS.corridors[selectedIdx];
+      const laneW = parseFloat(document.getElementById('inp-lanew').value) || 3.5;
+      document.getElementById('mcp-status-badge').textContent = 'ANALYZING...';
+      const resp = await fetch('/api/mcp/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ corridor_id: 'ALL', lane_width_m: laneW })
+      });
+      const data = await resp.json();
+      currentApprovalToken = data.approval_token;
+
+      const box = document.getElementById('mcp-report-box');
+      box.classList.remove('hidden');
+      document.getElementById('mcp-report-title').textContent = `ตรวจแบบเสร็จสิ้น (${data.analyzed_corridors_count} สายทาง, ${data.total_length_m} ม.)`;
+      document.getElementById('mcp-report-missing').textContent = `⚠️ OSM ขาดข้อมูล: ${c.missing_in_osm}`;
+      document.getElementById('mcp-report-spec').textContent = `✅ สเปกแนะนำ: ${c.lanes} เลน × ${laneW}ม. = กว้าง ${(c.lanes * laneW).toFixed(1)}ม. + ทางเท้า 2×1.5ม.`;
+      document.getElementById('mcp-token').textContent = currentApprovalToken;
+      document.getElementById('mcp-status-badge').textContent = 'WAITING APPROVAL';
+
+      const btnApprove = document.getElementById('btn-mcp-approve');
+      btnApprove.disabled = false;
+      btnApprove.className = 'w-full py-2 px-3 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-semibold shadow cursor-pointer';
+    });
+
+    document.getElementById('btn-mcp-approve').addEventListener('click', async () => {
+      if (!currentApprovalToken) return;
+      const btnApprove = document.getElementById('btn-mcp-approve');
+      btnApprove.textContent = '⏳ กำลังปั้นโมเดล .IFC / .GLB ใหม่...';
+      document.getElementById('mcp-status-badge').textContent = 'BUILDING 3D...';
+      const resp = await fetch('/api/mcp/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ approval_token: currentApprovalToken, user_confirmed: true })
+      });
+      const data = await resp.json();
+      if (data.status === 'SUCCESS_3D_GENERATED') {
+        await loadCampusData();
+        document.getElementById('mcp-status-badge').textContent = '3D UPDATED ✅';
+        btnApprove.textContent = '✅ อัปเดตโมเดล 3D & IFC4 สำเร็จ!';
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+
+    // 8. 60+ FPS WebGL Render Loop
+    let frames = 0, lastFpsTime = performance.now(), lastTime = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min(0.1, (now - lastTime) / 1000.0);
+      lastTime = now;
+
+      frames++;
+      if (now - lastFpsTime >= 500) {
+        const fps = Math.round((frames * 1000) / (now - lastFpsTime));
+        document.getElementById('fps-counter').textContent = `${fps} FPS`;
+        frames = 0; lastFpsTime = now;
+      }
+
+      if (cameraFlyAnim) {
+        cameraFlyAnim.t = Math.min(1.0, cameraFlyAnim.t + dt * 2.2);
+        const s = cameraFlyAnim.t * cameraFlyAnim.t * (3 - 2 * cameraFlyAnim.t);
+        camera.position.lerpVectors(cameraFlyAnim.startPos, cameraFlyAnim.endPos, s);
+        controls.target.lerpVectors(cameraFlyAnim.startTarget, cameraFlyAnim.endTarget, s);
+        if (cameraFlyAnim.t >= 1.0) cameraFlyAnim = null;
+      } else if (isDriving && CAMPUS) {
+        const c = CAMPUS.corridors[selectedIdx];
+        const path = c.paths[0];
+        if (path && path.length >= 2) {
+          driveProgress = (driveProgress + dt * (22.0 / Math.max(80, c.len))) % 1.0;
+          const fIdx = driveProgress * (path.length - 1);
+          const i0 = Math.floor(fIdx), i1 = Math.min(path.length - 1, i0 + 1);
+          const alpha = fIdx - i0;
+          const px = path[i0][0] * (1 - alpha) + path[i1][0] * alpha;
+          const py = path[i0][1] * (1 - alpha) + path[i1][1] * alpha;
+          const dx = path[i1][0] - path[i0][0], dy = path[i1][1] - path[i0][1];
+          const len = Math.hypot(dx, dy) || 1;
+          const tx = dx / len, ty = dy / len;
+          camera.position.set(px - tx * 28, 14 * widthExag, -(py - ty * 28));
+          controls.target.set(px + tx * 25, 2 * widthExag, -(py + ty * 25));
+        }
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+
+      // Update 3D HTML Labels screen projection
+      const w = container.clientWidth, h = container.clientHeight;
+      htmlLabels.forEach(item => {
+        const v = item.pos.clone().project(camera);
+        if (v.z > 1.0 || v.z < -1.0) {
+          item.el.style.opacity = '0';
+        } else {
+          item.el.style.opacity = '1';
+          item.el.style.left = `${(v.x * 0.5 + 0.5) * w}px`;
+          item.el.style.top = `${(-v.y * 0.5 + 0.5) * h}px`;
+        }
+      });
+    }
+
+    loadCampusData().then(() => {
+      requestAnimationFrame(animate);
+    });
+  </script>
+</body>
+</html>

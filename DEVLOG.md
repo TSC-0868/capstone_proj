@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-11-30 (Update 8 — สร้าง Full-Stack 3D Web Application `webapp/` ด้วย Three.js GPU WebGL 60+ FPS)
+- **สร้างโฟลเดอร์ `webapp/` สำหรับรัน Web App แสดงผลโมเดลถนน 3D แบบ Hardware-Accelerated GPU (แก้ปัญหาความหน่วงในแชท Preview):**
+  - `webapp/app.py`: Backend REST API Server (`http://localhost:8000`) เชื่อมต่อกับระบบ MCP (`POST /api/mcp/analyze`, `POST /api/mcp/generate`), ส่งข้อมูลพิกัดถนน 3D (`GET /api/campus-data`), และมีปุ่มดาวน์โหลดไฟล์ `.ifc`, `.glb`, `.obj`, `.gpkg`
+  - `webapp/static/index.html`: หน้าเว็บ **Three.js WebGL 3D Engine (GPU BufferGeometry + OrbitControls + 3D Raycasting)** ความลื่นระดับ 60–120 FPS แสดงภาพรวมทั้งมหาวิทยาลัยเชียงใหม่ (ถนนรอง 366 เส้น + ขอบเขต มช. + โมเดลถนน 3D LOD 350 ทั้ง 16 สายหลัก) พร้อมระบบคลิกเลือกถนนบนจอ 3D, บินกล้องอัตโนมัติ (`Fly-To` / `Auto-Drive Fly-Through`), แยกชั้นโครงสร้างทาง 4 ชั้น (`Explode`), และแผงควบคุม **MCP Human-in-the-Loop Gate**
+  - `webapp/static/campus_3d_data.json`: ชุดข้อมูลพิกัด `EPSG:32647` สำหรับเรนเดอร์บน GPU
+
+---
+
 ## 2026-11-30 (Update 7 — สร้าง MCP Server `mcp_road_geobim_server.py` และระบบ 3D Real-Route Fly-Through ตามแนวถนนจริง)
 - **สร้าง `mcp_road_geobim_server.py` (Model Context Protocol Server มาตรฐาน JSON-RPC 2.0):**
   - รองรับ 3 Tools หลัก: `list_cmu_corridors`, `analyze_road_plan` (ออกรหัส `approval_token` และสรุปสเปกถามผู้ใช้), และ `generate_road_3d` (มีระบบล็อก **Human-in-the-Loop Gate** บล็อกการสร้างโมเดลทันทีหาก `user_confirmed=False`)
