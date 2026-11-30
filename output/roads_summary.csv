@@ -1,0 +1,11 @@
+﻿road_class,highway,segment_count,total_length_m,total_length_km
+non_motor,footway,103,11950.01,11.95
+non_motor,track,2,775.63,0.776
+non_motor,path,16,445.78,0.446
+non_motor,cycleway,1,351.8,0.352
+non_motor,steps,5,77.97,0.078
+other,busway,27,7953.91,7.954
+vehicle_local,service,274,26674.42,26.674
+vehicle_local,unclassified,75,8389.84,8.39
+vehicle_local,residential,16,2121.75,2.122
+vehicle_main,primary_link,1,44.78,0.045
