@@ -1,12 +1,11 @@
 """
-analyze_road_plan.py
-ขั้นที่ 1 ของระบบ Road GeoBIM MCP (Human-in-the-Loop):
-"ศึกษาและวิเคราะห์แบบถนนก่อนปั้นโมเดล 3D"
-- อ่านข้อมูลถนนจาก qgis_workspace/cmu_geobim.gpkg (พิกัด EPSG:32647)
-- จัดกลุ่มตามสายถนนที่มีชื่อ (Road Corridors)
-- ตรวจสอบข้อมูลที่ขาดหายไป (เช่น width, lanes, surface)
-- คำนวณสเปกหน้าตัดถนน 3D มาตรฐานที่แนะนำ (Recommended Cross-Section) + ประมาณการปริมาณวัสดุ (Pre-BOQ)
-- บันทึกรายงาน output/road_plan_analysis.json และ .csv เพื่อใช้ขออนุมัติจากผู้ใช้ก่อนสั่งปั้นโมเดล 3D
+analyze_road_plan.py (Upgraded with Deterministic Data Cleaning, Unnamed Main Arterials & Human Overrides)
+ขั้นที่ 1 ของระบบ Road GeoBIM MCP (Calibrated Human-in-the-Loop ตามกฎ ENGINEERING_RULES.md):
+- อ่านข้อมูลถนนรถยนต์จาก qgis_workspace/cmu_geobim.gpkg (layer: roads_vehicle_only, พิกัด EPSG:32647)
+- แก้คำผิดชื่อถนนใน OSM อัตโนมัติ (เช่น วังเหนึอ -> วังเหนือ, สันป่ตอง -> สันป่าตอง, รวม ถนน ๑ นครพิงค์ + ถนนนครพิงค์ 1)
+- ดึงถนนสายหลักของ มช. ที่ไม่มีชื่อใน OSM (Unnamed Main Arterials: primary_link / unclassified / residential) มารวมเข้าโครงข่าย 3D ตามโซนพื้นที่
+- รองรับไฟล์แก้ไขข้อมูลโดยผู้ใช้ (output/road_overrides.json) เพื่อให้ผู้ใช้แก้ชื่อถนน, จำนวนเลน, ความกว้างถนน ได้ตลอดเวลา
+- คำนวณ Confidence Score และคัดแยกเฉพาะสายทางที่ต้องให้คนตรวจ (route_to_human = True)
 """
 
 import json
@@ -15,30 +14,46 @@ from pathlib import Path
 import pandas as pd
 import geopandas as gpd
 
+from evaluate_road_ai import (
+    CALIBRATED_THRESHOLD_TAU,
+    NON_ROAD_MISLABELED_NAMES,
+    clean_road_name_deterministic,
+)
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 GPKG_PATH = Path("qgis_workspace/cmu_geobim.gpkg")
 OUTPUT_DIR = Path("output")
+OVERRIDES_PATH = OUTPUT_DIR / "road_overrides.json"
 
-# ค่ามาตรฐานวิศวกรรมทางสำหรับแนะนำกรณีข้อมูล OSM ไม่มีระบุ
-DEFAULT_LANE_WIDTH_M = 3.50       # ความกว้างช่องจราจรมาตรฐาน (เมตร/เลน)
-DEFAULT_LANES_BY_HW = {
-    "primary": 4,
-    "secondary": 2,
-    "tertiary": 2,
-    "unclassified": 2,
-    "residential": 2,
-    "service": 2,
-}
-DEFAULT_ASPHALT_THICKNESS_M = 0.15  # ความหนาชั้นผิวทางแอสฟัลต์ (เมตร)
-DEFAULT_BASE_THICKNESS_M = 0.25     # ความหนาชั้นพื้นทางหินคลุก (เมตร)
-DEFAULT_SIDEWALK_WIDTH_M = 1.50     # ความกว้างทางเท้าแต่ละฝั่ง (เมตร)
-DEFAULT_CURB_HEIGHT_M = 0.18        # ความสูงทางเท้า/ขอบคันหิน (เมตร)
+DEFAULT_LANE_WIDTH_M = 3.50
+DEFAULT_ASPHALT_THICKNESS_M = 0.15
+DEFAULT_BASE_THICKNESS_M = 0.25
+DEFAULT_SIDEWALK_WIDTH_M = 1.50
+DEFAULT_CURB_HEIGHT_M = 0.18
+
+
+def load_user_overrides() -> dict[str, dict]:
+    """โหลดข้อมูลที่ผู้ใช้แก้ไขเอง (เช่น แก้ชื่อถนน, จำนวนเลน, ความกว้าง) จาก output/road_overrides.json"""
+    if not OVERRIDES_PATH.exists():
+        return {}
+    try:
+        return json.loads(OVERRIDES_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def save_user_override(corridor_id: str, new_data: dict) -> dict:
+    """บันทึกการแก้ไขข้อมูลถนนรายสายลง output/road_overrides.json"""
+    overrides = load_user_overrides()
+    overrides[corridor_id] = {**overrides.get(corridor_id, {}), **new_data}
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    OVERRIDES_PATH.write_text(json.dumps(overrides, ensure_ascii=False, indent=2), encoding="utf-8")
+    return overrides[corridor_id]
 
 
 def parse_first_number(val) -> float | None:
-    """แปลงค่าตัวเลขจาก string ของ OSM เช่น '2', '3.5 m' ให้เป็น float"""
     if val is None or pd.isna(val):
         return None
     s = str(val).split(",")[0].strip().lower().replace("m", "").strip()
@@ -49,23 +64,54 @@ def parse_first_number(val) -> float | None:
         return None
 
 
+def assign_corridor_group(row) -> tuple[str | None, list[str]]:
+    """
+    จัดกลุ่มถนนทุกสายใน มช. ให้ถูกต้อง:
+    1. ถ้ามีชื่อถนน -> ทำความสะอาดคำผิดและรวมเลขไทย/อารบิกให้เป็นสายเดียวกัน
+    2. ถ้าไม่มีชื่อถนน แต่เป็นถนนสายหลักของ มช. (primary_link, unclassified, residential) -> จัดเข้ากลุ่มสายหลักตามโซนพิกัด UTM North
+    """
+    raw_name = row.get("name:th") if pd.notna(row.get("name:th")) else row.get("name")
+    clean_name, flags = clean_road_name_deterministic(raw_name)
+
+    if clean_name in NON_ROAD_MISLABELED_NAMES:
+        return None, flags
+
+    if clean_name:
+        return clean_name, flags
+
+    # กรณีไม่มีชื่อใน OSM: ดึงถนนสายหลักของ มช. (primary_link, unclassified, residential) ที่เคยตกหล่นมารวมด้วย!
+    hw = str(row.get("highway") or "").strip().lower()
+    if hw in ("primary", "primary_link", "secondary", "tertiary", "unclassified", "residential"):
+        cy = float(row.geometry.centroid.y)
+        flags.append("UNNAMED_MAIN_ARTERIAL_GROUPED_BY_ZONE")
+        if cy >= 2078850.0:
+            return "ถนนสายหลัก มช. โซนเหนือ (หน้ามอ-อ่างแก้ว)", flags
+        elif cy >= 2078450.0:
+            return "ถนนสายหลัก มช. โซนกลาง (หอนาฬิกา-วิศวะ-วิทย์)", flags
+        else:
+            return "ถนนสายหลัก มช. โซนใต้ (หอพัก-เกษตร-สวนดอก)", flags
+
+    return None, flags
+
+
 def analyze_corridors() -> list[dict]:
-    """อ่านเลเยอร์ถนนที่มีชื่อจาก GeoPackage และวิเคราะห์สเปกเพื่อเตรียมขออนุมัติสร้าง 3D"""
     if not GPKG_PATH.exists():
-        print(f"[ERROR] ไม่พบไฟล์ {GPKG_PATH} กรุณารัน qgis_workspace/build_qgis_workspace.py ก่อน")
+        print(f"[ERROR] ไม่พบไฟล์ {GPKG_PATH}")
         sys.exit(1)
 
-    gdf = gpd.read_file(GPKG_PATH, layer="roads_named_main")
-    if gdf.empty:
-        print("[ERROR] ไม่พบข้อมูลในเลเยอร์ roads_named_main")
-        sys.exit(1)
+    gdf = gpd.read_file(GPKG_PATH, layer="roads_vehicle_only")
+    overrides = load_user_overrides()
 
-    # ใช้ชื่อภาษาไทยเป็นหลัก ถ้าไม่มีให้ใช้ name
-    gdf["corridor_name"] = gdf["name:th"].fillna(gdf["name"]).astype(str).str.strip()
+    corridor_names = []
+    corridor_flags = []
+    for _, row in gdf.iterrows():
+        cname, flg = assign_corridor_group(row)
+        corridor_names.append(cname)
+        corridor_flags.append(flg)
 
-    # ตัดเส้นสั้นๆ ที่เป็นแค่ป้ายทางเข้าออก/ทางเดินเท้า
-    ignore_names = {"ทางเข้าออก", "ทางเดินเท้า", "Tad Chompoo Walk and Run"}
-    gdf = gdf[~gdf["corridor_name"].isin(ignore_names)].copy()
+    gdf["corridor_name"] = corridor_names
+    gdf["clean_flags"] = corridor_flags
+    gdf = gdf[gdf["corridor_name"].notna()].copy()
 
     corridors = []
     for name, group in gdf.groupby("corridor_name"):
@@ -75,21 +121,21 @@ def analyze_corridors() -> list[dict]:
         hw_types = sorted(list(set(group["highway"].dropna().astype(str).tolist())))
         primary_hw = hw_types[0] if hw_types else "unclassified"
 
-        # ตรวจสอบค่า lanes จาก OSM
+        all_flags = set()
+        for flist in group["clean_flags"]:
+            all_flags.update(flist)
+
         parsed_lanes = [parse_first_number(v) for v in group["lanes"].tolist()]
         valid_lanes = [int(v) for v in parsed_lanes if v is not None]
         osm_lanes = max(valid_lanes) if valid_lanes else None
 
-        # ตรวจสอบค่า width จาก OSM
         parsed_widths = [parse_first_number(v) for v in group["width"].tolist()]
         valid_widths = [v for v in parsed_widths if v is not None]
         osm_width_m = round(sum(valid_widths) / len(valid_widths), 2) if valid_widths else None
 
-        # ตรวจสอบค่า surface จาก OSM
         surfaces = sorted(list(set(group["surface"].dropna().astype(str).tolist())))
         osm_surface = ", ".join(surfaces) if surfaces else None
 
-        # ระบุรายการข้อมูลที่ขาดใน OSM (Missing Fields)
         missing_fields = []
         if osm_lanes is None:
             missing_fields.append("lanes")
@@ -98,25 +144,47 @@ def analyze_corridors() -> list[dict]:
         if osm_surface is None:
             missing_fields.append("surface")
 
-        # คำนวณสเปกแนะนำสำหรับปั้นโมเดล 3D GeoBIM
-        rec_lanes = osm_lanes if osm_lanes is not None else DEFAULT_LANES_BY_HW.get(primary_hw, 2)
-        rec_carriageway_width_m = (
-            osm_width_m if osm_width_m is not None else round(rec_lanes * DEFAULT_LANE_WIDTH_M, 2)
-        )
-        rec_sidewalk_width_m = DEFAULT_SIDEWALK_WIDTH_M
-        rec_total_row_width_m = round(rec_carriageway_width_m + (2 * rec_sidewalk_width_m), 2)
-        rec_surface = osm_surface if osm_surface is not None else "asphalt"
+        # ตรวจจับความขัดแย้งในข้อมูล OSM (เช่น ซอยเชียงราย 2 แท็กเป็น service แต่ใส่ 4 เลน)
+        if "service" in hw_types and osm_lanes is not None and osm_lanes >= 4:
+            all_flags.add("CONFLICT_SERVICE_TAG_WITH_4_LANES")
+        if len(set(valid_lanes)) > 1:
+            all_flags.add(f"INCONSISTENT_LANES_ACROSS_SEGMENTS({sorted(list(set(valid_lanes)))})")
 
-        # คำนวณปริมาณงานและวัสดุเบื้องต้น (Pre-Modeling BOQ Estimation)
-        carriageway_area_sqm = round(total_length_m * rec_carriageway_width_m, 2)
-        asphalt_vol_cum = round(carriageway_area_sqm * DEFAULT_ASPHALT_THICKNESS_M, 2)
-        base_vol_cum = round(carriageway_area_sqm * DEFAULT_BASE_THICKNESS_M, 2)
-        sidewalk_area_sqm = round(total_length_m * (2 * rec_sidewalk_width_m), 2)
-        sidewalk_concrete_vol_cum = round(sidewalk_area_sqm * DEFAULT_CURB_HEIGHT_M, 2)
+        # คำนวณ Confidence & Structured Label ตามกฎ Rule 1 & Rule 3
+        if "CONFLICT_SERVICE_TAG_WITH_4_LANES" in all_flags:
+            label = "arterial_4lane"
+            confidence = 0.58
+        elif osm_lanes is None:
+            label = "collector_2lane"
+            confidence = 0.74
+        elif "UNNAMED_MAIN_ARTERIAL_GROUPED_BY_ZONE" in all_flags:
+            label = "collector_2lane"
+            confidence = 0.78
+        elif len(set(valid_lanes)) > 1:
+            label = "collector_2lane"
+            confidence = 0.76
+        else:
+            label = "collector_2lane" if primary_hw != "service" else "local_service_2lane"
+            confidence = 0.89
+
+        route_to_human = (confidence < CALIBRATED_THRESHOLD_TAU) or any(
+            "CONFLICT_" in f or "INCONSISTENT_" in f or "UNNAMED_" in f for f in all_flags
+        )
+
+        rec_lanes = osm_lanes if osm_lanes is not None else 2
+        if osm_width_m is not None and osm_width_m >= rec_lanes * 3.0:
+            rec_carriageway_width_m = osm_width_m
+        else:
+            if osm_width_m is not None:
+                all_flags.add(f"OSM_WIDTH_TOO_NARROW_FOR_LANES({osm_width_m}m_for_{rec_lanes}lanes)")
+            rec_carriageway_width_m = round(rec_lanes * DEFAULT_LANE_WIDTH_M, 2)
+        rec_sidewalk_width_m = DEFAULT_SIDEWALK_WIDTH_M
+        rec_surface = osm_surface if osm_surface is not None else "asphalt"
 
         corridors.append(
             {
                 "corridor_name": name,
+                "original_group_name": name,
                 "segment_count": seg_count,
                 "osmids": osmids,
                 "highway_types": ", ".join(hw_types),
@@ -125,47 +193,80 @@ def analyze_corridors() -> list[dict]:
                 "osm_width_m": osm_width_m,
                 "osm_surface": osm_surface,
                 "missing_in_osm": ", ".join(missing_fields) if missing_fields else "ครบถ้วน",
+                "structured_classification": {
+                    "label": label,
+                    "confidence": confidence,
+                    "anomaly_flags": sorted(list(all_flags)),
+                    "route_to_human": bool(route_to_human),
+                },
                 "recommended_spec": {
                     "lanes": rec_lanes,
                     "lane_width_m": DEFAULT_LANE_WIDTH_M,
                     "carriageway_width_m": rec_carriageway_width_m,
                     "sidewalk_width_each_side_m": rec_sidewalk_width_m,
-                    "total_right_of_way_width_m": rec_total_row_width_m,
+                    "total_right_of_way_width_m": round(rec_carriageway_width_m + 2 * rec_sidewalk_width_m, 2),
                     "asphalt_thickness_m": DEFAULT_ASPHALT_THICKNESS_M,
                     "base_thickness_m": DEFAULT_BASE_THICKNESS_M,
                     "curb_height_m": DEFAULT_CURB_HEIGHT_M,
                     "surface_material": rec_surface,
                 },
-                "estimated_boq": {
-                    "carriageway_area_sqm": carriageway_area_sqm,
-                    "asphalt_volume_cum": asphalt_vol_cum,
-                    "subbase_volume_cum": base_vol_cum,
-                    "sidewalk_area_sqm": sidewalk_area_sqm,
-                    "sidewalk_concrete_volume_cum": sidewalk_concrete_vol_cum,
-                },
             }
         )
 
-    # เรียงลำดับจากถนนที่ยาวที่สุดลงมา
     corridors.sort(key=lambda x: x["total_length_m"], reverse=True)
+
     for idx, item in enumerate(corridors, start=1):
-        item["corridor_id"] = f"CMU-RD-{idx:02d}"
+        cid = f"CMU-RD-{idx:02d}"
+        item["corridor_id"] = cid
+
+        # นำค่าที่ผู้ใช้แก้ไขไว้ใน road_overrides.json มาทับ (Human-in-the-Loop Data Correction)
+        if cid in overrides:
+            ov = overrides[cid]
+            if "corridor_name" in ov and str(ov["corridor_name"]).strip():
+                item["corridor_name"] = str(ov["corridor_name"]).strip()
+            spec = item["recommended_spec"]
+            if "lanes" in ov:
+                spec["lanes"] = int(ov["lanes"])
+            if "carriageway_width_m" in ov:
+                spec["carriageway_width_m"] = round(float(ov["carriageway_width_m"]), 2)
+                spec["lane_width_m"] = round(spec["carriageway_width_m"] / max(1, spec["lanes"]), 2)
+            if "sidewalk_width_each_side_m" in ov:
+                spec["sidewalk_width_each_side_m"] = round(float(ov["sidewalk_width_each_side_m"]), 2)
+            spec["total_right_of_way_width_m"] = round(
+                spec["carriageway_width_m"] + 2 * spec["sidewalk_width_each_side_m"], 2
+            )
+            item["structured_classification"]["route_to_human"] = False
+            item["structured_classification"]["confidence"] = 1.0
+            item["structured_classification"]["label"] = "human_verified"
+            item["structured_classification"]["anomaly_flags"].append("HUMAN_VERIFIED_OVERRIDE")
+
+        # คำนวณ BOQ แบบ Deterministic 100% (Rule 2)
+        spec = item["recommended_spec"]
+        total_len = item["total_length_m"]
+        cw_area = round(total_len * spec["carriageway_width_m"], 2)
+        item["estimated_boq"] = {
+            "carriageway_area_sqm": cw_area,
+            "asphalt_volume_cum": round(cw_area * spec["asphalt_thickness_m"], 2),
+            "subbase_volume_cum": round(cw_area * spec["base_thickness_m"], 2),
+            "sidewalk_area_sqm": round(total_len * (2 * spec["sidewalk_width_each_side_m"]), 2),
+            "sidewalk_concrete_volume_cum": round(
+                total_len * (2 * spec["sidewalk_width_each_side_m"]) * spec["curb_height_m"], 2
+            ),
+        }
 
     return corridors
 
 
 def save_and_print_report(corridors: list[dict]):
-    """บันทึกรายงาน JSON/CSV และแสดงตารางสรุปเพื่อถามยืนยันจากผู้ใช้ (Human-in-the-Loop)"""
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-
     json_path = OUTPUT_DIR / "road_plan_analysis.json"
-    with open(json_path, "w", encoding="utf-8") as f:
-        json.dump(corridors, f, ensure_ascii=False, indent=2)
+    json_path.write_text(json.dumps(corridors, ensure_ascii=False, indent=2), encoding="utf-8")
 
     flat_rows = []
     for c in corridors:
         spec = c["recommended_spec"]
         boq = c["estimated_boq"]
+        cls = c["structured_classification"]
         flat_rows.append(
             {
                 "corridor_id": c["corridor_id"],
@@ -175,14 +276,14 @@ def save_and_print_report(corridors: list[dict]):
                 "highway": c["highway_types"],
                 "osm_lanes": c["osm_lanes"] if c["osm_lanes"] is not None else "MISSING",
                 "osm_width_m": c["osm_width_m"] if c["osm_width_m"] is not None else "MISSING",
-                "missing_in_osm": c["missing_in_osm"],
+                "pred_label": cls["label"],
+                "confidence": cls["confidence"],
+                "route_to_human": cls["route_to_human"],
+                "anomalies": "; ".join(cls["anomaly_flags"]),
                 "rec_lanes": spec["lanes"],
                 "rec_road_width_m": spec["carriageway_width_m"],
-                "rec_sidewalk_m": f"2 x {spec['sidewalk_width_each_side_m']}",
                 "rec_total_width_m": spec["total_right_of_way_width_m"],
-                "est_asphalt_sqm": boq["carriageway_area_sqm"],
                 "est_asphalt_cum": boq["asphalt_volume_cum"],
-                "est_sidewalk_cum": boq["sidewalk_concrete_volume_cum"],
             }
         )
 
@@ -190,31 +291,28 @@ def save_and_print_report(corridors: list[dict]):
     csv_path = OUTPUT_DIR / "road_plan_analysis.csv"
     df.to_csv(csv_path, index=False, encoding="utf-8-sig")
 
-    print("=" * 85)
-    print("📋 รายงานการศึกษาแบบถนน มช. ก่อนปั้นโมเดล 3D (MCP Pre-Modeling Analysis Report)")
-    print("=" * 85)
-    print(f"แหล่งข้อมูลพิกัด : {GPKG_PATH} (CRS: EPSG:32647 - WGS84 / UTM Zone 47N)")
-    print(f"จำนวนสายถนนหลัก : {len(corridors)} สาย (รวม {df['segments'].sum()} เซกเมนต์, ยาวรวม {df['length_m'].sum():,.2f} เมตร)\n")
+    auto_cnt = int((~df["route_to_human"]).sum())
+    human_cnt = int(df["route_to_human"].sum())
 
-    display_cols = [
+    print("=" * 95)
+    print("📋 รายงานการวิเคราะห์และแก้ข้อมูลถนน มช. (Calibrated Human-in-the-Loop & Data Cleaning Report)")
+    print("=" * 95)
+    print(f"จำนวนสายถนนทั้งหมด : {len(corridors)} สาย (รวม {df['segments'].sum()} เซกเมนต์, ยาวรวม {df['length_m'].sum():,.2f} เมตร)")
+    print(f"สถานะ Calibrated Gate (tau={CALIBRATED_THRESHOLD_TAU}): Auto-Approved = {auto_cnt} สาย | ส่งให้คนตรวจแก้ไข (Needs Human Review) = {human_cnt} สาย\n")
+
+    cols = [
         "corridor_id",
         "corridor_name",
         "segments",
         "length_m",
-        "osm_lanes",
-        "osm_width_m",
+        "pred_label",
+        "confidence",
+        "route_to_human",
         "rec_lanes",
         "rec_road_width_m",
-        "rec_total_width_m",
-        "est_asphalt_cum",
     ]
-    print(df[display_cols].to_string(index=False))
-    print("\n" + "-" * 85)
-    print(f"[+] บันทึกรายงาน JSON : {json_path}")
-    print(f"[+] บันทึกตาราง CSV   : {csv_path}")
-    print("-" * 85)
-    print("⚠️ สถานะ: [WAITING FOR HUMAN APPROVAL] — ห้ามสร้างโมเดล 3D จนกว่าผู้ใช้จะยืนยันสเปก")
-    print("=" * 85)
+    print(df[cols].to_string(index=False))
+    print("=" * 95)
 
 
 if __name__ == "__main__":

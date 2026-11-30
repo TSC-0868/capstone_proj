@@ -1,0 +1,123 @@
+{
+  "metadata": {
+    "model_version": "CMU-RoadClass-Calibrated-v1.0.0",
+    "fixed_seed": 42,
+    "temperature": 0.0,
+    "calibrated_threshold_tau": 0.8,
+    "spatial_split_boundary_utm_north_m": 2078585.91
+  },
+  "dataset_summary": {
+    "total_vehicle_segments": 366,
+    "total_length_m": 37230.79,
+    "ground_truth_labeled_segments": 133,
+    "unlabeled_osm_segments": 233,
+    "anomalous_or_failure_cases_detected": 57
+  },
+  "spatial_split_evaluation": {
+    "ALL_LABELED": {
+      "labeled_segments": 133,
+      "non_ai_baseline_accuracy_pct": 75.94,
+      "structured_classifier_accuracy_pct": 85.71,
+      "accuracy_gain_pct": 9.77
+    },
+    "NORTH_ZONE (Train/Calibrate)": {
+      "labeled_segments": 81,
+      "non_ai_baseline_accuracy_pct": 70.37,
+      "structured_classifier_accuracy_pct": 85.19,
+      "accuracy_gain_pct": 14.82
+    },
+    "SOUTH_ZONE (Held-out Spatial Test)": {
+      "labeled_segments": 52,
+      "non_ai_baseline_accuracy_pct": 84.62,
+      "structured_classifier_accuracy_pct": 86.54,
+      "accuracy_gain_pct": 1.92
+    }
+  },
+  "coverage_vs_error_tradeoff": [
+    {
+      "threshold_tau": 0.6,
+      "auto_approved_coverage_pct": 96.17,
+      "routed_to_human_pct": 3.83,
+      "auto_approved_segments": 352,
+      "human_review_segments": 14,
+      "empirical_error_rate_on_auto_pct": 14.5
+    },
+    {
+      "threshold_tau": 0.7,
+      "auto_approved_coverage_pct": 96.17,
+      "routed_to_human_pct": 3.83,
+      "auto_approved_segments": 352,
+      "human_review_segments": 14,
+      "empirical_error_rate_on_auto_pct": 14.5
+    },
+    {
+      "threshold_tau": 0.75,
+      "auto_approved_coverage_pct": 82.24,
+      "routed_to_human_pct": 17.76,
+      "auto_approved_segments": 301,
+      "human_review_segments": 65,
+      "empirical_error_rate_on_auto_pct": 12.71
+    },
+    {
+      "threshold_tau": 0.8,
+      "auto_approved_coverage_pct": 82.24,
+      "routed_to_human_pct": 17.76,
+      "auto_approved_segments": 301,
+      "human_review_segments": 65,
+      "empirical_error_rate_on_auto_pct": 12.71
+    },
+    {
+      "threshold_tau": 0.85,
+      "auto_approved_coverage_pct": 54.92,
+      "routed_to_human_pct": 45.08,
+      "auto_approved_segments": 201,
+      "human_review_segments": 165,
+      "empirical_error_rate_on_auto_pct": 12.04
+    },
+    {
+      "threshold_tau": 0.9,
+      "auto_approved_coverage_pct": 18.03,
+      "routed_to_human_pct": 81.97,
+      "auto_approved_segments": 66,
+      "human_review_segments": 300,
+      "empirical_error_rate_on_auto_pct": 15.69
+    }
+  ],
+  "confusion_matrix": {
+    "arterial_4lane": {
+      "arterial_4lane": 2,
+      "collector_2lane": 0,
+      "local_service_2lane": 0,
+      "oneway_1lane": 0,
+      "All": 2
+    },
+    "collector_2lane": {
+      "arterial_4lane": 1,
+      "collector_2lane": 43,
+      "local_service_2lane": 0,
+      "oneway_1lane": 8,
+      "All": 52
+    },
+    "local_service_2lane": {
+      "arterial_4lane": 0,
+      "collector_2lane": 0,
+      "local_service_2lane": 55,
+      "oneway_1lane": 7,
+      "All": 62
+    },
+    "oneway_1lane": {
+      "arterial_4lane": 0,
+      "collector_2lane": 1,
+      "local_service_2lane": 2,
+      "oneway_1lane": 14,
+      "All": 17
+    },
+    "All": {
+      "arterial_4lane": 3,
+      "collector_2lane": 44,
+      "local_service_2lane": 57,
+      "oneway_1lane": 29,
+      "All": 133
+    }
+  }
+}

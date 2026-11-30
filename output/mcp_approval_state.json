@@ -1,5 +1,5 @@
 {
-  "status": "COMPLETED_3D_GENERATION",
+  "status": "WAITING_FOR_USER_APPROVAL",
   "approval_token": "APPROVE-CMU-8E29DAEB0B",
   "target_corridors": [
     "CMU-RD-01",

@@ -4,6 +4,25 @@
 
 ---
 
+## 2026-11-30 (Update 9 — บังคับใช้กฎเหล็ก Engineering & Anti-Slop Rules 1–8 + แก้ไขข้อมูลถนน OSM ที่ผิดพลาด & เพิ่มระบบแก้ไขข้อมูลถนนบน Web App)
+- **บันทึกกฎ `ENGINEERING_RULES.md` และสร้างสคริปต์ประเมินผล `evaluate_road_ai.py` (ปฏิบัติตามกฎ 8 ข้อครบถ้วน):**
+  1. **Narrow Structured Classification Schema (Rule 1 & 7):** ล็อก Output เป็น `{osmid, label, confidence, anomaly_flags, route_to_human}` ด้วย `SEED=42, temperature=0.0`
+  2. **Deterministic Data Cleaning & Pre-Filtering (Rule 2):**
+     - แก้คำผิดชื่อถนนใน OSM อัตโนมัติ (`ซอย ๔๐๑ วังเหนึอ` -> `ซอย 401 วังเหนือ`, `ซอย ๑๐๘ สันป่ตอง` -> `ซอย 108 สันป่าตอง`, `ซอย 208 ปาแดด` -> `ซอย 208 ป่าแดด`, `ซอย ๕๐ต สรีนคร` -> `ซอย 503 ศรีนคร`, และรวม `ถนน ๑ นครพิงค์` + `ถนนนครพิงค์ 1` -> `ถนน 1 นครพิงค์`)
+     - ตัดเส้นทางวิ่งออกกำลังกาย/ทางเดินเท้าที่แท็กผิดเป็น `highway=service` (`Tad Chompoo Walk and Run`, `ทางเดินเท้า`, `ทางเข้าออก`)
+     - **ดึงถนนสายหลักของ มช. ที่ไม่มีชื่อใน OSM (Unnamed Main Arterials: `unclassified`, `residential`, `primary_link`)** มารวมตามโซนพื้นที่ (`โซนเหนือ หน้ามอ-อ่างแก้ว`, `โซนกลาง หอนาฬิกา-วิศวะ-วิทย์`, `โซนใต้ หอพัก-เกษตร-สวนดอก`) ทำให้โมเดล 3D ครอบคลุมถนนหลักเพิ่มขึ้นจาก 5.76 กม. เป็น **13,208.46 เมตร (18 สายทาง, 104 เซกเมนต์, 154,964 Vertices / 302,100 Triangles)**
+  3. **Spatial Split Evaluation & Non-AI Baseline Comparison (Rule 5 & 6):**
+     - แบ่งโซนพื้นที่จริงที่พิกัด `UTM North = 2,078,585.91 m` (`NORTH_ZONE` vs `SOUTH_ZONE`) โดยไม่มีการรั่วของเซกเมนต์ติดกัน
+     - ความแม่นยำเทียบกับ Ground Truth (133 เซกเมนต์): **Structured Classifier ได้ `85.71%`** ชนะ **Non-AI Baseline (`75.94%`) อยู่ `+9.77%`** (`NORTH_ZONE`: `85.19%` vs `70.37%`, `SOUTH_ZONE`: `86.54%` vs `84.62%`)
+  4. **Calibrated Human-in-the-Loop Gate & Workload Reduction (Rule 3 & 4):**
+     - ที่จุดตัดความมั่นใจ $\tau = 0.80$ ระบบสามารถ **Auto-Approve ได้ `82.24%` (301/366 เซกเมนต์)** และส่งให้คนตรวจเฉพาะเคสที่มีความขัดแย้งหรือความมั่นใจต่ำ **`17.76%` (65/366 เซกเมนต์)**
+  5. **Mandatory Failure & Error Analysis (Rule 8):**
+     - บันทึก Confusion Matrix และรายงานเคสที่ข้อมูล OSM ขัดแย้ง/ทายผิดทั้ง 57 เคส พร้อมระบุ Root Cause ลง `output/evaluation_report.json` และ `output/failure_cases.csv`
+- **เพิ่มระบบแก้ไขข้อมูลถนนแบบ Interactive บน Web App (`http://localhost:8000`):**
+  - เพิ่มแผง **"✏️ แก้ไขข้อมูลถนน & สเปก 3D (Human Override)"** บนหน้าเว็บ ให้ผู้ใช้แก้ชื่อถนน, จำนวนเลน, ความกว้างผิวจราจร, และความกว้างทางเท้าของถนนเส้นที่ข้อมูล OSM ผิด แล้วกดบันทึกเพื่ออัปเดตลง `output/road_overrides.json` และปั้นโมเดล 3D ใหม่ได้ทันที
+
+---
+
 ## 2026-11-30 (Update 8 — สร้าง Full-Stack 3D Web Application `webapp/` ด้วย Three.js GPU WebGL 60+ FPS)
 - **สร้างโฟลเดอร์ `webapp/` สำหรับรัน Web App แสดงผลโมเดลถนน 3D แบบ Hardware-Accelerated GPU (แก้ปัญหาความหน่วงในแชท Preview):**
   - `webapp/app.py`: Backend REST API Server (`http://localhost:8000`) เชื่อมต่อกับระบบ MCP (`POST /api/mcp/analyze`, `POST /api/mcp/generate`), ส่งข้อมูลพิกัดถนน 3D (`GET /api/campus-data`), และมีปุ่มดาวน์โหลดไฟล์ `.ifc`, `.glb`, `.obj`, `.gpkg`

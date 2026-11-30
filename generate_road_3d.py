@@ -193,7 +193,7 @@ def build_streetlight_pole_mesh(x: float, y: float, nx: float, ny: float, z_base
 
 def build_corridor_meshes(gdf: gpd.GeoDataFrame, corridors_spec: list[dict]):
     """สร้างโมเดล 3D ความละเอียดสูง 7 ชั้นโครงสร้างวิศวกรรมทางสำหรับทุกสายถนน"""
-    gdf["corridor_name"] = gdf["name:th"].fillna(gdf["name"]).astype(str).str.strip()
+    gdf["osmid_str"] = gdf["osmid"].astype(str)
 
     bounds = gdf.total_bounds
     origin_x = round(float((bounds[0] + bounds[2]) / 2.0), 2)
@@ -206,6 +206,7 @@ def build_corridor_meshes(gdf: gpd.GeoDataFrame, corridors_spec: list[dict]):
         c_id = c_info["corridor_id"]
         spec = c_info["recommended_spec"]
         boq = c_info["estimated_boq"]
+        target_osmids = set(str(x) for x in c_info.get("osmids", []))
 
         half_road = float(spec["carriageway_width_m"]) / 2.0
         gutter_w = 0.40  # รางระบายน้ำ ค.ส.ล. กว้างข้างละ 0.40 ม.
@@ -217,7 +218,7 @@ def build_corridor_meshes(gdf: gpd.GeoDataFrame, corridors_spec: list[dict]):
         h_curb = float(spec["curb_height_m"])
         camber = round(half_road * 0.025, 3)  # ความลาดเอียงผิวจราจร 2.5%
 
-        sub_gdf = gdf[gdf["corridor_name"] == c_name]
+        sub_gdf = gdf[gdf["osmid_str"].isin(target_osmids)]
         components = {
             "Asphalt_Wearing_Course": {"verts": [], "tris": [], "color": (0.18, 0.20, 0.23)},
             "Asphalt_Binder_Course": {"verts": [], "tris": [], "color": (0.28, 0.30, 0.34)},
@@ -645,7 +646,7 @@ def export_glb_and_obj(corridor_models: list[dict], out_glb: Path, out_obj: Path
 
 def main():
     print("[1/3] กำลังโหลดข้อมูลพิกัดถนน EPSG:32647 และสเปก LOD 350 ...")
-    gdf = gpd.read_file(GPKG_PATH, layer="roads_named_main")
+    gdf = gpd.read_file(GPKG_PATH, layer="roads_vehicle_only")
     with open(ANALYSIS_JSON_PATH, encoding="utf-8") as f:
         corridors_spec = json.load(f)
 

@@ -27,6 +27,7 @@ if str(ROOT_DIR) not in sys.path:
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
+from analyze_road_plan import analyze_corridors, save_and_print_report, save_user_override
 import mcp_road_geobim_server as mcp_srv
 from generate_road_3d import chaikin_smooth_coords, extract_lines
 
@@ -44,8 +45,7 @@ def build_campus_3d_json() -> dict:
 
     gdf_b = gpd.read_file(gpkg, layer="campus_boundary")
     gdf_v = gpd.read_file(gpkg, layer="roads_vehicle_only")
-    gdf_n = gpd.read_file(gpkg, layer="roads_named_main")
-    gdf_n["corridor_name"] = gdf_n["name:th"].fillna(gdf_n["name"]).astype(str).str.strip()
+    gdf_v["osmid_str"] = gdf_v["osmid"].astype(str)
 
     with open(analysis_json, encoding="utf-8") as f:
         specs = json.load(f)
@@ -67,7 +67,8 @@ def build_campus_3d_json() -> dict:
 
     corridors = []
     for c in specs:
-        sub = gdf_n[gdf_n["corridor_name"] == c["corridor_name"]]
+        target_ids = set(str(x) for x in c.get("osmids", []))
+        sub = gdf_v[gdf_v["osmid_str"].isin(target_ids)]
         merged = linemerge(list(sub.geometry))
         raw_lines = extract_lines(merged)
         seg_paths = []
@@ -98,6 +99,7 @@ def build_campus_3d_json() -> dict:
         cy = round(sum(all_y) / len(all_y), 2) if all_y else 0.0
         span = round(max(max(all_x) - min(all_x), max(all_y) - min(all_y), 120.0), 2) if all_x else 200.0
 
+        cls_info = c.get("structured_classification", {})
         corridors.append(
             {
                 "id": c["corridor_id"],
@@ -108,6 +110,10 @@ def build_campus_3d_json() -> dict:
                 "osm_lanes": c["osm_lanes"],
                 "osm_width_m": c["osm_width_m"],
                 "missing_in_osm": c["missing_in_osm"],
+                "label": cls_info.get("label", "collector_2lane"),
+                "confidence": cls_info.get("confidence", 0.85),
+                "route_to_human": cls_info.get("route_to_human", False),
+                "anomaly_flags": cls_info.get("anomaly_flags", []),
                 "lanes": c["recommended_spec"]["lanes"],
                 "lane_width_m": c["recommended_spec"]["lane_width_m"],
                 "w": c["recommended_spec"]["carriageway_width_m"],
@@ -171,6 +177,8 @@ class GeoBIMRequestHandler(BaseHTTPRequestHandler):
             if not CAMPUS_DATA_JSON.exists():
                 build_campus_3d_json()
             self._send_file(CAMPUS_DATA_JSON)
+        elif route == "/api/evaluation-report":
+            self._send_file(ROOT_DIR / "output/evaluation_report.json")
         elif route == "/download/ifc":
             self._send_file(ROOT_DIR / "output/models_3d/cmu_roads_bim.ifc", "cmu_roads_bim.ifc")
         elif route == "/download/glb":
@@ -207,6 +215,26 @@ class GeoBIMRequestHandler(BaseHTTPRequestHandler):
             if res.get("status") == "SUCCESS_3D_GENERATED":
                 build_campus_3d_json()
             self._send_json(res)
+        elif parsed.path == "/api/corridors/override":
+            cid = str(body.get("corridor_id", "")).strip()
+            if not cid:
+                self._send_json({"error": "Missing corridor_id"}, 400)
+                return
+            override_fields = {}
+            if "corridor_name" in body:
+                override_fields["corridor_name"] = str(body["corridor_name"]).strip()
+            if "lanes" in body:
+                override_fields["lanes"] = int(body["lanes"])
+            if "carriageway_width_m" in body:
+                override_fields["carriageway_width_m"] = float(body["carriageway_width_m"])
+            if "sidewalk_width_each_side_m" in body:
+                override_fields["sidewalk_width_each_side_m"] = float(body["sidewalk_width_each_side_m"])
+
+            saved = save_user_override(cid, override_fields)
+            corridors = analyze_corridors()
+            save_and_print_report(corridors)
+            build_campus_3d_json()
+            self._send_json({"status": "OVERRIDE_SAVED_AND_3D_UPDATED", "corridor_id": cid, "saved": saved})
         else:
             self._send_json({"error": "Unknown endpoint"}, 404)
 

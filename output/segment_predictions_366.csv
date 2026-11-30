@@ -1,0 +1,367 @@
+﻿osmid,spatial_zone,centroid_e,centroid_n,raw_name,clean_name,highway,oneway,length_m,ground_truth_label,baseline_label,pred_label,confidence,route_to_human,anomaly_flags
+22803047,SOUTH_ZONE,494542.52,2078368.23,ซอย ๑๐ เชิงดอย,ซอย 10 เชิงดอย,residential,nan,574.7,collector_2lane,collector_2lane,collector_2lane,0.91,False,THAI_NUMERAL_NORMALIZED(ซอย ๑๐ เชิงดอย->ซอย 10 เชิงดอย); MISSING_WIDTH_IN_OSM
+22803055,NORTH_ZONE,495208.42,2079276.34,,,unclassified,yes,19.69,,collector_2lane,oneway_1lane,0.88,False,MISSING_LANES_IN_OSM
+22803070,NORTH_ZONE,495193.13,2079003.45,ซอยนครพิงค์ 1,ซอยนครพิงค์ 1,unclassified,nan,237.66,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM
+22803081,NORTH_ZONE,495139.93,2078781.11,,,unclassified,nan,338.69,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; UNNAMED_MAIN_CAMPUS_ARTERIAL
+24028719,SOUTH_ZONE,495326.22,2078274.78,ซอยเชียงราย 2,ซอยเชียงราย 2,service,nan,340.02,arterial_4lane,local_service_2lane,arterial_4lane,0.58,True,MISSING_WIDTH_IN_OSM; CONFLICT_SERVICE_TAG_WITH_4_LANES
+24028751,SOUTH_ZONE,494915.72,2078341.23,,,unclassified,nan,303.45,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; UNNAMED_MAIN_CAMPUS_ARTERIAL
+24028764,SOUTH_ZONE,494760.46,2078289.0,,,service,nan,155.27,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+24028807,SOUTH_ZONE,494656.6,2078347.99,,,service,nan,126.41,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+24028825,NORTH_ZONE,494452.36,2078654.68,,,service,nan,24.94,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+24028907,SOUTH_ZONE,495284.93,2078533.13,ซอย ๔๐๑ วังเหนึอ,ซอย 401 วังเหนือ,service,nan,228.36,local_service_2lane,local_service_2lane,local_service_2lane,0.86,True,THAI_NUMERAL_NORMALIZED(ซอย ๔๐๑ วังเหนึอ->ซอย 401 วังเหนึอ); OSM_TYPO_FIXED(ซอย 401 วังเหนึอ->ซอย 401 วังเหนือ); MISSING_WIDTH_IN_OSM
+24028915,SOUTH_ZONE,495304.17,2078383.02,ซอย ๔๐๑ วังเหนึอ,ซอย 401 วังเหนือ,service,nan,301.51,local_service_2lane,local_service_2lane,local_service_2lane,0.86,True,THAI_NUMERAL_NORMALIZED(ซอย ๔๐๑ วังเหนึอ->ซอย 401 วังเหนึอ); OSM_TYPO_FIXED(ซอย 401 วังเหนึอ->ซอย 401 วังเหนือ); MISSING_WIDTH_IN_OSM
+24028930,SOUTH_ZONE,495172.66,2078464.33,ซอย ๑๐๘ สันป่ตอง,ซอย 108 สันป่าตอง,service,nan,370.09,local_service_2lane,local_service_2lane,local_service_2lane,0.86,True,THAI_NUMERAL_NORMALIZED(ซอย ๑๐๘ สันป่ตอง->ซอย 108 สันป่ตอง); OSM_TYPO_FIXED(ซอย 108 สันป่ตอง->ซอย 108 สันป่าตอง); MISSING_WIDTH_IN_OSM
+24029003,NORTH_ZONE,495151.66,2079456.6,,,service,yes,242.3,local_service_2lane,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM
+24029107,NORTH_ZONE,494934.82,2079079.37,ถนน ๖ พิษณุโลก,ถนน 6 พิษณุโลก,service,nan,190.49,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,THAI_NUMERAL_NORMALIZED(ถนน ๖ พิษณุโลก->ถนน 6 พิษณุโลก); MISSING_WIDTH_IN_OSM
+58566628,SOUTH_ZONE,495963.05,2078213.06,,,primary_link,yes,44.78,collector_2lane,collector_2lane,collector_2lane,0.94,False,MISSING_WIDTH_IN_OSM
+66355338,NORTH_ZONE,494881.06,2078811.06,ถนน ๖ พิษณุโลก,ถนน 6 พิษณุโลก,unclassified,nan,342.86,collector_2lane,collector_2lane,collector_2lane,0.91,False,THAI_NUMERAL_NORMALIZED(ถนน ๖ พิษณุโลก->ถนน 6 พิษณุโลก); MISSING_WIDTH_IN_OSM
+77768472,SOUTH_ZONE,495501.94,2078420.64,,,service,no,279.51,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+88191934,NORTH_ZONE,494612.33,2079799.95,,,service,nan,16.59,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+88191935,NORTH_ZONE,494553.47,2079645.06,,,service,nan,292.03,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+91933271,SOUTH_ZONE,495177.56,2078139.72,,,service,nan,326.9,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+91933291,SOUTH_ZONE,495894.89,2078050.09,,,service,nan,54.37,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+91933305,SOUTH_ZONE,495662.68,2078046.4,,,service,nan,396.83,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+91933366,SOUTH_ZONE,495492.5,2078046.26,,,service,nan,218.24,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+91933368,NORTH_ZONE,495147.25,2079492.02,,,service,yes,301.47,local_service_2lane,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM
+135991780,SOUTH_ZONE,495803.27,2078158.32,,,service,nan,161.53,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+135991781,SOUTH_ZONE,495896.89,2078140.55,,,service,nan,126.67,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+138507891,SOUTH_ZONE,495759.09,2078494.18,,,service,nan,607.4,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+154258600,SOUTH_ZONE,494937.76,2078170.35,,,service,nan,331.5,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+154258601,SOUTH_ZONE,494898.15,2078060.5,,,service,nan,175.68,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+154258747,SOUTH_ZONE,494966.64,2078154.11,,,service,nan,59.06,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+154258751,SOUTH_ZONE,494868.79,2078450.03,,,service,nan,203.81,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+154259068,SOUTH_ZONE,494990.38,2078060.91,,,service,nan,12.19,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+154259069,SOUTH_ZONE,494997.34,2078196.78,ซอยแม่จัน 207,ซอยแม่จัน 207,service,nan,263.84,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+154259070,SOUTH_ZONE,494796.26,2078153.75,,,service,nan,199.19,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+189618501,SOUTH_ZONE,495850.99,2078205.92,,,service,nan,95.13,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+189618503,SOUTH_ZONE,495732.83,2078078.0,,,service,nan,138.98,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+189631653,NORTH_ZONE,494687.83,2079235.51,,,unclassified,nan,217.79,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; UNNAMED_MAIN_CAMPUS_ARTERIAL
+189631655,NORTH_ZONE,494879.35,2079213.77,ถนนนครพิงค์ 1,ถนน 1 นครพิงค์,unclassified,nan,219.82,collector_2lane,collector_2lane,collector_2lane,0.91,True,OSM_TYPO_FIXED(ถนนนครพิงค์ 1->ถนน 1 นครพิงค์); MISSING_WIDTH_IN_OSM
+189631656,NORTH_ZONE,494687.12,2078873.32,,,service,nan,99.04,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+189631657,NORTH_ZONE,494701.97,2078842.72,,,service,nan,41.83,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+189631659,NORTH_ZONE,494805.71,2078708.18,,,service,nan,89.26,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+189631723,NORTH_ZONE,494666.68,2078624.04,ถนน 4 เขลางค์,ถนน 4 เขลางค์,unclassified,nan,241.04,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM
+189631724,SOUTH_ZONE,494765.73,2078464.63,ซอย 208 ปาแดด,ซอย 208 ป่าแดด,unclassified,nan,196.46,collector_2lane,collector_2lane,collector_2lane,0.91,True,OSM_TYPO_FIXED(ซอย 208 ปาแดด->ซอย 208 ป่าแดด); MISSING_WIDTH_IN_OSM
+189631799,NORTH_ZONE,494534.09,2078907.01,,,service,nan,250.32,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+189631886,NORTH_ZONE,495061.65,2079311.97,,,service,yes,211.31,local_service_2lane,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM
+189631888,NORTH_ZONE,495162.13,2079193.72,,,unclassified,nan,71.41,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM
+189631890,NORTH_ZONE,495111.14,2079403.65,,,service,nan,20.45,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+189631894,NORTH_ZONE,495006.2,2079394.4,,,unclassified,nan,155.65,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; UNNAMED_MAIN_CAMPUS_ARTERIAL
+189632185,NORTH_ZONE,495235.08,2079042.05,,,service,nan,159.81,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+189632186,NORTH_ZONE,495409.5,2079052.88,,,service,nan,145.47,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+189632188,NORTH_ZONE,495206.39,2079028.08,,,service,nan,42.28,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+189632189,NORTH_ZONE,495386.36,2078930.69,,,unclassified,nan,195.93,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; UNNAMED_MAIN_CAMPUS_ARTERIAL
+189632274,NORTH_ZONE,494560.27,2079184.89,,,service,nan,90.51,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+189632276,NORTH_ZONE,494429.99,2079271.68,,,residential,nan,86.23,,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+189632297,NORTH_ZONE,494565.96,2078956.48,ซอย 5 สุโขทัย,ซอย 5 สุโขทัย,service,nan,39.63,local_service_2lane,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM
+189633580,SOUTH_ZONE,495711.39,2078306.92,,,service,nan,61.96,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+190030831,SOUTH_ZONE,495079.33,2078312.3,,,unclassified,yes,94.69,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM
+190030832,SOUTH_ZONE,495072.29,2078130.76,,,unclassified,yes,335.37,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; UNNAMED_MAIN_CAMPUS_ARTERIAL
+199306239,SOUTH_ZONE,495034.16,2078145.33,,,service,yes,76.2,,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+199309657,SOUTH_ZONE,495026.81,2078355.31,,,service,nan,94.06,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+200246745,SOUTH_ZONE,494796.85,2078328.69,,,service,yes,103.91,,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+200251776,SOUTH_ZONE,494862.52,2078231.16,ประตูไฟ,ประตูไฟ,service,nan,234.32,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+200252190,SOUTH_ZONE,494898.61,2078339.31,ทางเข้าออก,ทางเข้าออก,service,nan,6.6,,local_service_2lane,uncertain,0.25,True,NON_VEHICLE_PATH_MISLABELED_AS_SERVICE(ทางเข้าออก); MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+200252191,SOUTH_ZONE,494898.45,2078334.49,ทางเข้าออก,ทางเข้าออก,service,nan,3.04,,local_service_2lane,uncertain,0.25,True,NON_VEHICLE_PATH_MISLABELED_AS_SERVICE(ทางเข้าออก); MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+200256856,SOUTH_ZONE,494898.71,2078204.96,ทางเดินเท้า,ทางเดินเท้า,service,nan,79.47,,local_service_2lane,uncertain,0.25,True,NON_VEHICLE_PATH_MISLABELED_AS_SERVICE(ทางเดินเท้า); MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+200257337,SOUTH_ZONE,495023.66,2078190.16,,,service,nan,52.63,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+200554783,SOUTH_ZONE,495006.42,2078254.56,,,service,nan,14.49,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+200619453,NORTH_ZONE,495029.73,2078789.57,,,service,nan,312.49,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+200619456,NORTH_ZONE,494808.77,2078955.34,,,unclassified,yes,171.94,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; UNNAMED_MAIN_CAMPUS_ARTERIAL
+200619457,NORTH_ZONE,495309.01,2079425.78,,,service,nan,411.3,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+200619459,NORTH_ZONE,494612.59,2078664.02,,,service,nan,81.55,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+200619460,NORTH_ZONE,494990.31,2078923.4,,,service,nan,20.32,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+235417315,SOUTH_ZONE,495305.77,2077971.16,,,service,yes,235.93,local_service_2lane,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM
+235417365,SOUTH_ZONE,494578.09,2078476.33,,,service,nan,124.32,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+311212166,SOUTH_ZONE,494973.3,2078409.56,,,service,nan,107.1,oneway_1lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+311212209,NORTH_ZONE,494963.15,2078670.18,,,service,nan,65.68,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+313745366,NORTH_ZONE,494797.23,2079046.55,,,service,yes,61.5,,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+320656519,SOUTH_ZONE,494387.57,2078333.39,,,residential,nan,341.79,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; UNNAMED_MAIN_CAMPUS_ARTERIAL
+320664134,NORTH_ZONE,494860.02,2079343.07,,,unclassified,nan,231.43,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; UNNAMED_MAIN_CAMPUS_ARTERIAL
+325679543,NORTH_ZONE,495022.24,2079482.27,,,service,nan,171.4,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+325679544,NORTH_ZONE,495065.63,2079556.63,,,service,nan,184.58,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+325679545,NORTH_ZONE,494973.37,2079563.54,,,service,nan,282.11,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+325681553,NORTH_ZONE,495077.12,2079424.43,,,service,nan,117.55,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+381426349,NORTH_ZONE,495089.01,2079339.25,,,service,nan,23.8,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+381426350,NORTH_ZONE,495070.21,2079349.12,,,service,nan,23.24,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+381426351,NORTH_ZONE,495145.07,2079323.52,,,unclassified,nan,156.23,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; UNNAMED_MAIN_CAMPUS_ARTERIAL
+381426352,NORTH_ZONE,495284.9,2079254.94,,,service,yes,173.93,,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+388683006,NORTH_ZONE,495428.4,2078762.75,,,service,nan,173.48,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+388683007,NORTH_ZONE,495461.56,2078674.63,,,service,nan,76.93,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+388683008,NORTH_ZONE,495467.37,2078731.76,,,service,nan,114.63,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+388683009,NORTH_ZONE,495423.44,2078734.39,,,service,nan,155.05,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+388683010,NORTH_ZONE,495436.93,2078790.99,,,service,nan,129.2,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+442882597,SOUTH_ZONE,495082.74,2078128.49,,,unclassified,yes,337.79,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; UNNAMED_MAIN_CAMPUS_ARTERIAL
+474149931,NORTH_ZONE,494888.28,2078984.14,,,service,yes,67.68,local_service_2lane,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM
+535153597,NORTH_ZONE,494469.97,2079305.93,,,service,nan,238.67,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+535153600,NORTH_ZONE,494603.33,2079785.29,,,service,nan,17.95,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+535153603,NORTH_ZONE,494471.57,2079618.12,,,residential,nan,272.83,,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM; UNNAMED_MAIN_CAMPUS_ARTERIAL
+543812090,NORTH_ZONE,494560.03,2078771.39,,,unclassified,no,240.33,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; UNNAMED_MAIN_CAMPUS_ARTERIAL
+543814504,NORTH_ZONE,494593.68,2079019.48,ซอย 5 สุโขทัย,ซอย 5 สุโขทัย,unclassified,no,169.15,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM
+543818603,NORTH_ZONE,495033.37,2078913.37,,,service,nan,83.33,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+543818604,NORTH_ZONE,494994.14,2078978.45,,,service,nan,83.54,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+543824460,NORTH_ZONE,495194.64,2078869.87,,,service,yes,86.93,local_service_2lane,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM
+543824461,NORTH_ZONE,495111.07,2078884.24,,,service,nan,87.44,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+543824462,NORTH_ZONE,495281.28,2078901.75,,,service,nan,92.8,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+543824463,NORTH_ZONE,495087.92,2078967.01,,,service,nan,266.39,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+543826318,NORTH_ZONE,494440.96,2079229.49,,,residential,nan,86.66,,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+543826319,NORTH_ZONE,494359.6,2079278.08,,,residential,nan,51.68,,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+543826320,NORTH_ZONE,494363.33,2079251.98,,,residential,nan,54.0,,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+543846367,SOUTH_ZONE,495405.7,2077882.44,,,service,yes,124.33,local_service_2lane,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM
+543848187,NORTH_ZONE,494898.77,2079189.68,,,service,nan,28.78,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+544061233,NORTH_ZONE,494953.9,2079053.65,,,service,nan,57.32,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+544102361,NORTH_ZONE,494562.62,2078890.28,,,service,nan,26.61,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+544120192,SOUTH_ZONE,495886.16,2077972.76,,,service,nan,105.19,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+544120193,SOUTH_ZONE,495827.58,2077812.3,,,service,no,94.86,oneway_1lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+544120194,SOUTH_ZONE,495787.22,2077765.3,,,service,nan,70.38,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+544120195,SOUTH_ZONE,495734.47,2077829.34,,,service,nan,153.69,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+544968261,SOUTH_ZONE,494729.0,2078117.95,,,service,nan,196.52,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+544968262,SOUTH_ZONE,494747.52,2078149.43,,,service,nan,18.26,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+544968263,SOUTH_ZONE,494588.55,2078330.18,,,service,nan,221.42,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+556202458,SOUTH_ZONE,495625.74,2078401.61,,,service,nan,313.86,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+557105484,SOUTH_ZONE,494456.2,2078513.07,,,residential,nan,202.36,,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM; UNNAMED_MAIN_CAMPUS_ARTERIAL
+557105485,SOUTH_ZONE,495910.95,2078237.6,,,service,yes,192.94,,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+557105487,SOUTH_ZONE,495701.31,2078010.67,,,service,nan,150.19,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+557105489,SOUTH_ZONE,495418.17,2077982.12,,,service,nan,143.46,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+641124167,SOUTH_ZONE,495010.88,2078372.78,,,service,nan,93.26,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+641124168,SOUTH_ZONE,494975.38,2078355.75,,,service,nan,13.74,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+641124169,SOUTH_ZONE,494967.51,2078344.07,,,service,nan,24.4,oneway_1lane,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM
+641451987,SOUTH_ZONE,495235.1,2078315.09,,,service,nan,52.59,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+641452000,SOUTH_ZONE,495783.53,2078275.63,,,service,nan,145.45,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+641452002,SOUTH_ZONE,495778.72,2078335.86,,,service,nan,136.29,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+642047534,NORTH_ZONE,494753.79,2078941.19,,,service,nan,99.25,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+642047536,NORTH_ZONE,494504.45,2078709.95,,,service,nan,124.63,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+642047539,SOUTH_ZONE,494895.11,2078480.49,,,service,nan,48.16,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+642047544,NORTH_ZONE,494640.3,2078716.97,,,service,nan,63.9,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+642047545,NORTH_ZONE,494590.38,2078723.31,,,service,nan,73.78,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+642047546,NORTH_ZONE,494717.7,2078806.51,,,service,nan,42.54,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+642047548,NORTH_ZONE,494733.43,2078775.16,,,service,nan,107.79,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+642047554,NORTH_ZONE,494827.86,2078881.35,,,service,nan,74.74,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+642047555,NORTH_ZONE,494691.65,2079214.01,,,service,nan,70.86,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+642047557,NORTH_ZONE,494795.9,2078641.6,,,service,nan,247.95,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+642047558,NORTH_ZONE,495064.43,2079480.7,,,service,nan,77.23,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+642047562,NORTH_ZONE,495209.62,2079165.82,,,service,nan,112.02,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+642047563,NORTH_ZONE,494394.72,2079237.35,,,residential,nan,79.65,,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+642047564,NORTH_ZONE,494502.98,2079286.13,,,service,nan,69.23,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+642068063,SOUTH_ZONE,495488.88,2078495.82,,,service,nan,35.8,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+642068065,NORTH_ZONE,495414.32,2078987.5,,,service,nan,84.95,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+642068067,NORTH_ZONE,495431.37,2079056.69,,,service,nan,490.32,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+643257647,NORTH_ZONE,495746.45,2078622.9,,,service,nan,152.51,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+647334872,SOUTH_ZONE,495278.52,2078296.2,,,service,nan,93.74,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+689217746,SOUTH_ZONE,494639.01,2078434.47,,,service,nan,52.01,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+689688963,NORTH_ZONE,495211.17,2079562.3,,,service,nan,5.11,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+689688964,NORTH_ZONE,495210.59,2079566.6,,,service,yes,7.28,local_service_2lane,local_service_2lane,oneway_1lane,0.74,True,MISSING_WIDTH_IN_OSM
+689688965,NORTH_ZONE,495224.46,2079592.35,,,service,yes,51.21,local_service_2lane,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM
+689693738,NORTH_ZONE,495183.64,2079228.57,,,unclassified,nan,10.63,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM
+689693739,NORTH_ZONE,495198.19,2079250.09,,,unclassified,nan,41.4,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM
+689693740,NORTH_ZONE,495222.37,2079273.2,,,unclassified,yes,46.27,,collector_2lane,collector_2lane,0.72,True,MISSING_LANES_IN_OSM
+689696056,SOUTH_ZONE,495076.26,2078576.35,,,unclassified,nan,11.93,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM
+689696057,SOUTH_ZONE,495077.29,2078449.0,,,unclassified,nan,242.79,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; UNNAMED_MAIN_CAMPUS_ARTERIAL
+689988808,SOUTH_ZONE,495623.92,2078084.95,,,service,no,239.78,oneway_1lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+690585900,NORTH_ZONE,494946.88,2078954.8,,,service,nan,108.92,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+692291877,NORTH_ZONE,495454.36,2078633.47,,,unclassified,nan,268.24,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; UNNAMED_MAIN_CAMPUS_ARTERIAL
+697821527,SOUTH_ZONE,495848.33,2078077.42,,,service,nan,92.03,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+697836653,SOUTH_ZONE,495507.74,2077881.22,,,service,yes,73.61,local_service_2lane,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM
+697836654,SOUTH_ZONE,495483.32,2077899.31,,,service,nan,84.02,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+699569901,NORTH_ZONE,494615.55,2078920.09,ซอย ๕๐ต สรีนคร,ซอย 503 ศรีนคร,service,nan,97.01,,local_service_2lane,local_service_2lane,0.86,True,THAI_NUMERAL_NORMALIZED(ซอย ๕๐ต สรีนคร->ซอย 50ต สรีนคร); OSM_TYPO_FIXED(ซอย 50ต สรีนคร->ซอย 503 ศรีนคร); MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+699569902,NORTH_ZONE,494723.68,2078826.04,ซอย 5 สุโขทัย,ซอย 5 สุโขทัย,service,nan,329.62,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+699569903,NORTH_ZONE,494576.55,2078914.52,ซอย 5 สุโขทัย,ซอย 5 สุโขทัย,unclassified,nan,49.08,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM
+712508609,SOUTH_ZONE,495200.8,2078200.97,,,service,nan,61.43,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+712508610,SOUTH_ZONE,495239.66,2078259.42,,,service,nan,60.58,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+722092127,SOUTH_ZONE,495329.72,2077943.47,,,service,yes,95.17,,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+722092128,SOUTH_ZONE,495461.68,2077911.99,,,service,no,103.76,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+722092129,SOUTH_ZONE,495474.06,2077860.65,,,service,nan,21.12,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+722092130,SOUTH_ZONE,495577.09,2077829.24,,,service,yes,135.01,,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+722092131,SOUTH_ZONE,495646.81,2077830.33,,,service,yes,48.25,,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+722092132,SOUTH_ZONE,495511.03,2077839.79,,,service,yes,22.8,local_service_2lane,local_service_2lane,oneway_1lane,0.74,True,MISSING_WIDTH_IN_OSM
+722092133,SOUTH_ZONE,495587.66,2077890.39,,,service,nan,145.47,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+736401092,NORTH_ZONE,494652.39,2078823.88,,,service,nan,36.7,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+736403237,SOUTH_ZONE,495670.49,2078332.97,ถนนเล็ก,ถนนเล็ก,service,nan,84.74,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+746356608,SOUTH_ZONE,495780.38,2078319.1,,,service,nan,146.87,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+761661513,NORTH_ZONE,495168.54,2079509.17,,,service,no,21.13,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+761661518,NORTH_ZONE,494778.32,2079227.7,,,service,yes,61.39,,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+761661522,NORTH_ZONE,494539.75,2079620.75,,,residential,nan,27.53,,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+761661523,NORTH_ZONE,494490.5,2079515.19,,,service,nan,72.49,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+761661528,NORTH_ZONE,494431.52,2079330.95,,,service,nan,57.12,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+761661531,NORTH_ZONE,494623.75,2079114.22,,,unclassified,yes,33.49,oneway_1lane,collector_2lane,oneway_1lane,0.88,False,MISSING_WIDTH_IN_OSM
+761661532,NORTH_ZONE,494611.74,2079149.91,,,unclassified,yes,42.92,,collector_2lane,collector_2lane,0.72,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+761661533,NORTH_ZONE,494628.17,2079154.76,,,unclassified,yes,24.17,oneway_1lane,collector_2lane,oneway_1lane,0.88,False,MISSING_WIDTH_IN_OSM
+761661534,NORTH_ZONE,494534.95,2079195.13,,,service,nan,45.32,oneway_1lane,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM
+761661536,NORTH_ZONE,494628.73,2079133.44,,,unclassified,nan,51.56,oneway_1lane,collector_2lane,collector_2lane,0.72,True,MISSING_WIDTH_IN_OSM
+761661537,NORTH_ZONE,494746.91,2079048.71,,,unclassified,nan,293.86,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; UNNAMED_MAIN_CAMPUS_ARTERIAL
+761687927,NORTH_ZONE,495156.4,2079515.01,,,service,nan,5.81,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+761692057,NORTH_ZONE,495151.68,2079517.28,,,service,nan,4.66,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+762191065,NORTH_ZONE,495484.59,2078862.0,,,service,nan,56.13,local_service_2lane,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM
+762191066,NORTH_ZONE,495364.63,2078766.96,,,unclassified,nan,211.37,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; UNNAMED_MAIN_CAMPUS_ARTERIAL
+762191068,NORTH_ZONE,494499.41,2079265.93,,,service,nan,39.18,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+762191071,NORTH_ZONE,494559.93,2079250.83,,,service,nan,36.63,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+762191072,NORTH_ZONE,494574.51,2079194.89,,,service,nan,42.15,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+762191073,NORTH_ZONE,494409.41,2079193.25,,,service,nan,14.36,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+762191074,NORTH_ZONE,494400.39,2079165.53,Tad Chompoo Walk and Run,Tad Chompoo Walk and Run,service,nan,20.28,,local_service_2lane,uncertain,0.25,True,NON_VEHICLE_PATH_MISLABELED_AS_SERVICE(Tad Chompoo Walk and Run); MISSING_LANES_IN_OSM
+762191075,NORTH_ZONE,494394.75,2079175.79,Tad Chompoo Walk and Run,Tad Chompoo Walk and Run,service,nan,9.27,,local_service_2lane,uncertain,0.25,True,NON_VEHICLE_PATH_MISLABELED_AS_SERVICE(Tad Chompoo Walk and Run); MISSING_LANES_IN_OSM
+762191076,NORTH_ZONE,494411.79,2079184.45,Tad Chompoo Walk and Run,Tad Chompoo Walk and Run,service,nan,33.29,,local_service_2lane,uncertain,0.25,True,NON_VEHICLE_PATH_MISLABELED_AS_SERVICE(Tad Chompoo Walk and Run); MISSING_LANES_IN_OSM
+762279496,NORTH_ZONE,495311.53,2078651.34,,,service,nan,51.38,oneway_1lane,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM
+762279498,NORTH_ZONE,495229.61,2078687.22,,,service,nan,66.4,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+762279499,NORTH_ZONE,494545.91,2079271.18,,,service,nan,22.3,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+762279500,NORTH_ZONE,494459.61,2079429.38,,,service,nan,14.62,local_service_2lane,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM
+762279501,NORTH_ZONE,494490.65,2079501.54,,,service,nan,68.87,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+763491596,NORTH_ZONE,495275.58,2078987.76,,,unclassified,nan,174.58,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; UNNAMED_MAIN_CAMPUS_ARTERIAL
+763491597,NORTH_ZONE,495113.82,2078732.53,,,service,yes,174.91,,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+763787946,SOUTH_ZONE,495917.63,2078202.99,,,unclassified,yes,126.84,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; UNNAMED_MAIN_CAMPUS_ARTERIAL
+763787952,SOUTH_ZONE,495703.33,2078553.04,,,service,nan,23.82,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+763787953,SOUTH_ZONE,495771.32,2078558.77,,,service,nan,23.81,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+763787954,SOUTH_ZONE,495725.46,2078544.54,,,service,nan,182.64,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+763787956,NORTH_ZONE,495500.23,2079045.9,,,service,nan,23.17,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+763787962,NORTH_ZONE,494937.05,2078647.7,ถนน ๖ พิษณุโลก,ถนน 6 พิษณุโลก,unclassified,yes,23.19,oneway_1lane,collector_2lane,oneway_1lane,0.88,False,THAI_NUMERAL_NORMALIZED(ถนน ๖ พิษณุโลก->ถนน 6 พิษณุโลก); MISSING_WIDTH_IN_OSM
+763787963,NORTH_ZONE,494934.23,2078646.94,ถนน ๖ พิษณุโลก,ถนน 6 พิษณุโลก,unclassified,yes,24.56,oneway_1lane,collector_2lane,oneway_1lane,0.88,False,THAI_NUMERAL_NORMALIZED(ถนน ๖ พิษณุโลก->ถนน 6 พิษณุโลก); MISSING_WIDTH_IN_OSM
+763787965,NORTH_ZONE,495466.62,2078838.98,,,service,nan,96.9,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+764025786,NORTH_ZONE,494940.36,2078639.18,ถนน ๖ พิษณุโลก,ถนน 6 พิษณุโลก,unclassified,yes,10.83,oneway_1lane,collector_2lane,oneway_1lane,0.88,False,THAI_NUMERAL_NORMALIZED(ถนน ๖ พิษณุโลก->ถนน 6 พิษณุโลก); MISSING_WIDTH_IN_OSM
+765417354,SOUTH_ZONE,495609.68,2078476.45,,,service,nan,37.53,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+765931166,NORTH_ZONE,495214.35,2079285.13,,,unclassified,yes,4.09,collector_2lane,collector_2lane,oneway_1lane,0.88,False,MISSING_WIDTH_IN_OSM
+765931167,NORTH_ZONE,495343.92,2079521.11,,,service,yes,15.21,,local_service_2lane,oneway_1lane,0.74,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+765931168,NORTH_ZONE,495292.27,2079548.41,,,service,yes,229.04,,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+765931170,NORTH_ZONE,495267.2,2079298.56,,,service,nan,87.05,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+765931172,NORTH_ZONE,495353.27,2079521.63,,,service,nan,51.31,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+771780482,SOUTH_ZONE,495654.1,2078203.85,,,service,yes,50.82,,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+771780483,SOUTH_ZONE,495594.83,2078210.64,,,service,nan,127.28,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+810358541,SOUTH_ZONE,495213.66,2078157.29,,,service,nan,161.45,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+810391117,SOUTH_ZONE,495500.58,2077952.99,,,service,nan,61.0,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+810391118,SOUTH_ZONE,495501.06,2078133.83,,,service,nan,34.58,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+810391119,SOUTH_ZONE,495539.27,2078152.85,,,service,nan,94.16,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+810638937,SOUTH_ZONE,495688.83,2077956.16,,,service,yes,57.93,,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+810638938,SOUTH_ZONE,495633.5,2077862.07,,,service,nan,14.84,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+810638939,SOUTH_ZONE,495635.22,2077861.88,,,service,nan,65.57,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+810638953,SOUTH_ZONE,495497.14,2077911.47,,,service,nan,35.43,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+810638958,SOUTH_ZONE,495380.11,2077938.14,,,service,nan,23.19,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+810638982,SOUTH_ZONE,495317.66,2077912.78,,,service,nan,46.12,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+812712947,SOUTH_ZONE,494472.3,2078447.41,,,service,nan,112.87,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+812718083,SOUTH_ZONE,495845.25,2077914.24,,,service,nan,28.09,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+812718110,SOUTH_ZONE,495875.12,2078143.07,,,service,nan,143.36,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+813103432,SOUTH_ZONE,495776.41,2078371.01,,,service,yes,304.73,,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+813378419,NORTH_ZONE,494701.22,2078633.83,,,service,nan,62.9,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+852015148,SOUTH_ZONE,495040.4,2078554.17,,,service,nan,71.67,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+858181030,SOUTH_ZONE,495542.29,2078277.72,,,service,nan,55.05,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+858181031,SOUTH_ZONE,495505.55,2078274.64,,,service,nan,71.26,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+858181037,SOUTH_ZONE,495145.58,2078062.97,,,service,nan,35.97,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+858181038,SOUTH_ZONE,495170.05,2078062.01,,,service,nan,71.88,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+858181039,SOUTH_ZONE,495176.78,2078015.04,,,service,nan,33.54,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+858181040,SOUTH_ZONE,495156.26,2078011.8,,,service,nan,29.7,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+858181041,SOUTH_ZONE,495159.14,2078016.13,,,service,nan,80.86,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927106722,SOUTH_ZONE,495726.94,2078021.39,,,service,nan,71.11,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927106723,SOUTH_ZONE,495734.01,2077984.57,,,service,nan,52.03,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927106724,SOUTH_ZONE,495730.28,2077972.93,,,service,nan,42.0,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927137693,NORTH_ZONE,494470.14,2079691.27,,,residential,nan,56.53,,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927147873,SOUTH_ZONE,495775.33,2078425.83,,,service,nan,64.44,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927147874,SOUTH_ZONE,495753.61,2078436.75,,,service,nan,47.2,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927147875,SOUTH_ZONE,495735.83,2078430.69,,,service,nan,268.41,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927166386,SOUTH_ZONE,495808.26,2077763.88,,,service,nan,13.31,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927166387,SOUTH_ZONE,495811.02,2077769.99,,,service,nan,48.54,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927174783,SOUTH_ZONE,495735.03,2077788.46,,,service,nan,27.11,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927174784,SOUTH_ZONE,495753.03,2077801.17,,,service,nan,70.85,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927266839,SOUTH_ZONE,494794.78,2078581.97,,,service,nan,86.24,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927268040,SOUTH_ZONE,494807.01,2078232.16,,,service,nan,117.42,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927268041,SOUTH_ZONE,494777.91,2078280.59,,,service,nan,37.81,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927268686,SOUTH_ZONE,494889.31,2078391.07,,,service,nan,48.13,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927269827,NORTH_ZONE,494986.93,2078697.52,,,service,nan,126.73,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927271876,SOUTH_ZONE,495549.66,2078581.78,,,service,nan,71.46,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927274186,SOUTH_ZONE,495647.47,2077930.9,,,service,nan,87.26,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927276105,NORTH_ZONE,494808.0,2078762.46,,,service,nan,46.27,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927276106,NORTH_ZONE,494835.79,2078756.05,,,service,nan,42.99,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927277109,SOUTH_ZONE,494469.39,2078553.88,,,residential,nan,47.83,,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927277110,NORTH_ZONE,494455.31,2078589.85,,,residential,nan,106.04,,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927277111,SOUTH_ZONE,494479.3,2078530.49,Soi 10/2 Songnang,Soi 10/2 Songnang,residential,nan,69.99,,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927452349,NORTH_ZONE,494816.98,2079204.38,,,service,yes,97.38,,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927456967,NORTH_ZONE,495189.95,2078936.31,,,service,yes,32.7,,local_service_2lane,oneway_1lane,0.74,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927459199,NORTH_ZONE,494416.14,2079395.28,,,service,nan,155.29,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927555416,SOUTH_ZONE,494425.85,2078547.66,,,residential,nan,41.57,,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927556323,SOUTH_ZONE,495298.37,2078556.84,,,service,nan,26.32,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927566345,NORTH_ZONE,495307.6,2078688.5,,,service,nan,36.8,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+927566863,SOUTH_ZONE,495203.75,2078553.35,,,service,nan,27.57,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+961233713,SOUTH_ZONE,494472.91,2078482.37,,,residential,nan,22.36,,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+964520079,NORTH_ZONE,495071.11,2078911.14,,,service,nan,19.59,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+964542943,NORTH_ZONE,494461.74,2079184.52,,,service,nan,75.27,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1139241867,NORTH_ZONE,495083.86,2079089.24,,,service,nan,53.37,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1139241870,NORTH_ZONE,495052.14,2079117.5,,,service,nan,55.42,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1144278049,SOUTH_ZONE,494818.41,2078481.13,,,service,nan,105.24,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1206056014,SOUTH_ZONE,495941.24,2078256.75,,,service,yes,43.22,,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1206056015,SOUTH_ZONE,495866.71,2078265.15,,,service,nan,20.77,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1236013652,NORTH_ZONE,494458.64,2079466.64,,,service,nan,60.0,local_service_2lane,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM
+1236013653,NORTH_ZONE,494552.84,2079509.81,,,service,nan,56.85,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1253822285,SOUTH_ZONE,495854.45,2077889.0,,,service,no,91.32,oneway_1lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+1306122581,SOUTH_ZONE,494797.28,2078076.3,,,service,yes,29.6,,local_service_2lane,oneway_1lane,0.74,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1306122582,SOUTH_ZONE,494756.53,2078086.51,,,service,nan,8.04,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1306122583,SOUTH_ZONE,494775.15,2078086.64,,,service,yes,66.52,,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1306122584,SOUTH_ZONE,494773.82,2078065.96,,,service,yes,29.15,,local_service_2lane,oneway_1lane,0.74,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1306122585,SOUTH_ZONE,494761.39,2078068.68,,,service,yes,28.56,,local_service_2lane,oneway_1lane,0.74,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1307630770,SOUTH_ZONE,495929.66,2078294.64,,,service,yes,76.92,,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1307630771,SOUTH_ZONE,495887.51,2078305.63,,,service,yes,68.67,,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1307630772,SOUTH_ZONE,495902.24,2078335.75,,,service,yes,124.36,,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1307630773,SOUTH_ZONE,495906.39,2078319.04,,,service,nan,15.68,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1311665574,SOUTH_ZONE,495767.83,2078239.55,,,unclassified,yes,185.29,,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM; UNNAMED_MAIN_CAMPUS_ARTERIAL
+1311665575,SOUTH_ZONE,495847.28,2078225.56,,,unclassified,yes,289.16,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; UNNAMED_MAIN_CAMPUS_ARTERIAL
+1311665576,SOUTH_ZONE,495686.83,2078245.66,,,unclassified,yes,37.13,,collector_2lane,collector_2lane,0.72,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1311665577,SOUTH_ZONE,495671.96,2078244.49,,,unclassified,yes,6.86,,collector_2lane,oneway_1lane,0.88,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1311665578,SOUTH_ZONE,495667.63,2078244.68,,,unclassified,nan,1.82,,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1326444388,NORTH_ZONE,495162.24,2078887.98,,,service,yes,38.97,,local_service_2lane,oneway_1lane,0.74,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1326444389,NORTH_ZONE,495176.71,2078913.6,,,service,yes,19.88,,local_service_2lane,oneway_1lane,0.74,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1327908566,NORTH_ZONE,495264.61,2079138.16,,,service,nan,11.11,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1327908567,NORTH_ZONE,495331.74,2079099.45,,,service,nan,143.88,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1362897319,SOUTH_ZONE,495662.25,2077930.41,,,service,yes,2.89,,local_service_2lane,oneway_1lane,0.74,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1362897320,SOUTH_ZONE,495665.66,2077933.71,,,service,yes,6.59,,local_service_2lane,oneway_1lane,0.74,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1370805330,SOUTH_ZONE,495656.5,2078572.44,,,service,yes,51.05,,local_service_2lane,local_service_2lane,0.73,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1375028015,NORTH_ZONE,495322.28,2078645.55,,,unclassified,nan,21.81,oneway_1lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM
+1375028016,NORTH_ZONE,495325.38,2078651.57,,,unclassified,nan,15.03,oneway_1lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM
+1375028017,NORTH_ZONE,495299.9,2078644.81,,,unclassified,nan,23.84,oneway_1lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM
+1375028018,NORTH_ZONE,495293.77,2078650.21,,,unclassified,nan,22.28,oneway_1lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM
+1375028019,NORTH_ZONE,495312.5,2078665.3,,,unclassified,nan,19.99,oneway_1lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM
+1375028020,NORTH_ZONE,495318.6,2078664.08,,,unclassified,nan,17.94,oneway_1lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM
+1388829616,SOUTH_ZONE,494874.99,2078571.39,,,service,nan,14.24,local_service_2lane,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM
+1388829617,SOUTH_ZONE,494874.47,2078558.03,,,unclassified,nan,12.5,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM
+1388829632,NORTH_ZONE,494955.85,2078937.11,,,service,nan,25.81,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1388829726,SOUTH_ZONE,494650.26,2078137.7,,,service,nan,32.67,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1388829730,SOUTH_ZONE,495031.18,2078031.75,,,service,nan,56.4,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1388829731,SOUTH_ZONE,494946.34,2078038.1,,,service,nan,20.75,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1388829732,SOUTH_ZONE,495002.88,2078007.07,,,service,nan,133.95,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1388829733,SOUTH_ZONE,495011.92,2078032.19,,,service,nan,257.48,,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1389237261,SOUTH_ZONE,495315.83,2078145.85,,,unclassified,nan,271.61,,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM; UNNAMED_MAIN_CAMPUS_ARTERIAL
+1389237270,NORTH_ZONE,494636.99,2079148.12,,,unclassified,nan,23.84,oneway_1lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM
+1389237271,NORTH_ZONE,494633.12,2079148.0,,,unclassified,yes,15.01,oneway_1lane,collector_2lane,oneway_1lane,0.88,False,MISSING_WIDTH_IN_OSM
+1389237272,NORTH_ZONE,494622.0,2079147.89,,,unclassified,yes,16.69,oneway_1lane,collector_2lane,oneway_1lane,0.88,False,MISSING_WIDTH_IN_OSM
+1389237273,NORTH_ZONE,494629.13,2079112.59,,,unclassified,yes,31.23,oneway_1lane,collector_2lane,oneway_1lane,0.88,False,MISSING_WIDTH_IN_OSM
+1389237274,NORTH_ZONE,494635.25,2079103.46,,,unclassified,yes,26.68,oneway_1lane,collector_2lane,oneway_1lane,0.88,False,MISSING_WIDTH_IN_OSM
+1389237277,NORTH_ZONE,494846.28,2078736.76,,,service,nan,66.79,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+1464976530,SOUTH_ZONE,495770.95,2078371.33,,,service,yes,23.44,,local_service_2lane,oneway_1lane,0.74,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1464976531,SOUTH_ZONE,495711.73,2078349.86,,,service,yes,23.93,,local_service_2lane,oneway_1lane,0.74,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1464976532,SOUTH_ZONE,495839.72,2078336.73,,,service,nan,22.22,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1464976537,SOUTH_ZONE,495831.19,2078368.51,,,service,yes,9.9,,local_service_2lane,oneway_1lane,0.74,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1466700064,NORTH_ZONE,494509.2,2078649.58,ถนน 4 เขลางค์,ถนน 4 เขลางค์,unclassified,nan,93.41,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM
+1466700065,NORTH_ZONE,495179.72,2078650.42,ถนน 4 เขลางค์,ถนน 4 เขลางค์,unclassified,nan,209.15,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM
+1466700066,SOUTH_ZONE,494748.06,2078581.94,,,service,nan,18.26,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1466700067,SOUTH_ZONE,494840.71,2078572.65,,,service,nan,13.14,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1466700068,NORTH_ZONE,494506.57,2079189.94,,,service,nan,18.73,local_service_2lane,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM
+1466700069,NORTH_ZONE,494608.33,2079160.9,,,unclassified,yes,21.38,oneway_1lane,collector_2lane,oneway_1lane,0.88,False,MISSING_WIDTH_IN_OSM
+1466707616,NORTH_ZONE,494976.73,2078637.82,ถนน 4 เขลางค์,ถนน 4 เขลางค์,unclassified,nan,86.79,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM
+1466707617,NORTH_ZONE,495047.82,2078641.28,ถนน 4 เขลางค์,ถนน 4 เขลางค์,unclassified,nan,55.59,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM
+1466707618,NORTH_ZONE,495075.81,2078612.61,,,unclassified,nan,60.6,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM
+1466707619,NORTH_ZONE,495043.64,2079134.25,ถนน ๑ นครพิงค์,ถนน 1 นครพิงค์,unclassified,nan,146.33,collector_2lane,collector_2lane,collector_2lane,0.91,False,THAI_NUMERAL_NORMALIZED(ถนน ๑ นครพิงค์->ถนน 1 นครพิงค์); MISSING_WIDTH_IN_OSM
+1467241441,NORTH_ZONE,494892.77,2078595.0,ถนน 4 เขลางค์,ถนน 4 เขลางค์,unclassified,nan,115.72,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM
+1467241442,SOUTH_ZONE,494643.25,2078411.97,,,unclassified,nan,262.21,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM; UNNAMED_MAIN_CAMPUS_ARTERIAL
+1467241443,SOUTH_ZONE,495126.51,2078307.53,ซอยเชียงราย 2,ซอยเชียงราย 2,unclassified,nan,64.84,arterial_4lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM
+1467241444,SOUTH_ZONE,495200.89,2077950.35,,,service,nan,55.03,local_service_2lane,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM
+1467241445,SOUTH_ZONE,495580.52,2078246.39,ซอยเชียงราย 2,ซอยเชียงราย 2,service,nan,172.46,arterial_4lane,local_service_2lane,arterial_4lane,0.58,True,MISSING_WIDTH_IN_OSM; CONFLICT_SERVICE_TAG_WITH_4_LANES
+1467241447,SOUTH_ZONE,495706.94,2078260.74,,,service,nan,31.59,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1467241448,SOUTH_ZONE,495858.32,2078252.93,,,service,nan,41.52,local_service_2lane,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM
+1468664023,SOUTH_ZONE,495493.65,2078200.53,,,service,nan,99.12,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+1468664024,SOUTH_ZONE,495638.11,2077795.66,,,service,yes,24.58,,local_service_2lane,oneway_1lane,0.74,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1468664025,SOUTH_ZONE,495659.21,2077811.91,,,service,nan,72.3,local_service_2lane,local_service_2lane,local_service_2lane,0.86,False,MISSING_WIDTH_IN_OSM
+1468673204,SOUTH_ZONE,494804.7,2078563.32,ถนน 4 เขลางค์,ถนน 4 เขลางค์,unclassified,nan,78.54,collector_2lane,collector_2lane,collector_2lane,0.91,False,MISSING_WIDTH_IN_OSM
+1481007736,SOUTH_ZONE,495705.36,2078244.19,,,service,nan,1.93,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1502795007,NORTH_ZONE,495123.9,2079127.12,ถนน ๑ นครพิงค์,ถนน 1 นครพิงค์,unclassified,yes,28.07,oneway_1lane,collector_2lane,oneway_1lane,0.88,False,THAI_NUMERAL_NORMALIZED(ถนน ๑ นครพิงค์->ถนน 1 นครพิงค์); MISSING_WIDTH_IN_OSM
+1502795008,NORTH_ZONE,495125.67,2079123.69,ถนน ๑ นครพิงค์,ถนน 1 นครพิงค์,unclassified,yes,28.33,oneway_1lane,collector_2lane,oneway_1lane,0.88,False,THAI_NUMERAL_NORMALIZED(ถนน ๑ นครพิงค์->ถนน 1 นครพิงค์); MISSING_WIDTH_IN_OSM
+1502795009,NORTH_ZONE,495140.25,2079133.73,,,unclassified,yes,37.0,,collector_2lane,collector_2lane,0.72,True,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1502795010,NORTH_ZONE,495142.19,2079150.29,,,unclassified,yes,24.87,,collector_2lane,oneway_1lane,0.88,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1502795011,NORTH_ZONE,495145.52,2079149.04,,,unclassified,yes,25.99,,collector_2lane,oneway_1lane,0.88,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1502795012,NORTH_ZONE,495149.24,2079120.53,ซอยนครพิงค์ 1,ซอยนครพิงค์ 1,unclassified,yes,21.22,oneway_1lane,collector_2lane,oneway_1lane,0.88,False,MISSING_WIDTH_IN_OSM
+1502795013,NORTH_ZONE,495151.46,2079122.72,ซอยนครพิงค์ 1,ซอยนครพิงค์ 1,unclassified,yes,21.91,oneway_1lane,collector_2lane,oneway_1lane,0.88,False,MISSING_WIDTH_IN_OSM
+1502799243,SOUTH_ZONE,495632.12,2078567.97,,,service,nan,30.85,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
+1502799244,SOUTH_ZONE,495682.61,2078572.02,,,service,nan,33.46,,local_service_2lane,local_service_2lane,0.82,False,MISSING_WIDTH_IN_OSM; MISSING_LANES_IN_OSM
