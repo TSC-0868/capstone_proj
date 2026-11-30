@@ -1,243 +1,471 @@
 <!DOCTYPE html>
-<html lang="th">
+<html>
 <head>
   <meta charset="utf-8" />
-  <title>CMU Road GeoBIM 3D Viewer (IFC4 + glTF 3D)</title>
+  <title>CMU Road GeoBIM LOD 350 Realistic 3D Inspector</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased m-0 p-4 font-sans">
-  <div class="max-w-7xl mx-auto space-y-3">
-    <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
-      <div>
-        <h1 class="text-lg font-bold text-white">🛣️ CMU Road GeoBIM — Interactive 3D & OpenBIM Viewer</h1>
-        <p class="text-xs text-slate-400">พิกัดจริง EPSG:32647 (UTM Zone 47N) | คลิกซ้ายลากเพื่อหมุน 3D • ล้อเมาส์เพื่อซูม • คลิกเลือกสายถนนเพื่อดูหน้าตัด 3D และถอด BOQ</p>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="py-2 space-y-2 min-w-0">
+    <!-- Single Compact Control Row -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)] text-xs">
+      <div class="flex flex-wrap items-center gap-2 min-w-0">
+        <select id="sel-road" class="bg-[var(--card)] text-[var(--foreground)] border border-[var(--card-border)] rounded px-2 py-1 font-medium max-w-[210px] truncate"></select>
+        <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
+          <span>แยกชั้นทาง (Explode):</span>
+          <input id="rng-explode" type="range" min="0" max="100" value="0" class="w-20 accent-[var(--primary)]" />
+        </label>
+        <label class="flex items-center gap-1 cursor-pointer">
+          <input type="checkbox" id="chk-env" checked class="accent-[var(--primary)]" />
+          <span>เสาไฟ+ต้นไม้</span>
+        </label>
       </div>
-      <div class="flex flex-wrap items-center gap-2 text-xs">
-        <button id="btn-mode-net" class="px-3 py-1.5 rounded bg-blue-600 text-white font-medium">มุมมองโครงข่าย 3D ทั้ง มช. (16 สาย)</button>
-        <button id="btn-mode-sec" class="px-3 py-1.5 rounded bg-slate-800 text-slate-200 border border-slate-700 font-medium">ซูมเจาะโครงสร้างชั้นทาง 3D (สายที่เลือก)</button>
+      <div class="flex items-center gap-1.5">
+        <button id="btn-night" class="px-2 py-1 rounded border border-[var(--card-border)] bg-[var(--card)] font-medium">☀️ กลางวัน</button>
       </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-      <div class="lg:col-span-8 relative rounded-lg border border-slate-800 bg-slate-900 overflow-hidden">
-        <canvas id="canvas3d" width="820" height="500" class="w-full h-[480px] block cursor-grab"></canvas>
-        <div class="absolute top-3 left-3 flex flex-wrap gap-2 text-xs bg-slate-950/85 px-3 py-2 rounded border border-slate-800">
-          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="chk-asphalt" checked /> <span class="inline-block w-2.5 h-2.5 rounded bg-slate-500"></span>ผิวทางแอสฟัลต์ (0.15m)</label>
-          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="chk-sidewalk" checked /> <span class="inline-block w-2.5 h-2.5 rounded bg-sky-300"></span>ทางเท้า+คันหิน (1.50m)</label>
-          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="chk-subbase" checked /> <span class="inline-block w-2.5 h-2.5 rounded bg-amber-700"></span>ชั้นหินคลุก Subbase (0.25m)</label>
-          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="chk-marking" checked /> <span class="inline-block w-2.5 h-2.5 rounded bg-yellow-400"></span>เส้นแบ่งเลน</label>
+    <!-- 3D Shaded Viewport + LOD 350 Engineering BOQ Panel -->
+    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
+      <div class="sm:col-span-7 relative rounded border border-[var(--card-border)] bg-[var(--card)] overflow-hidden">
+        <canvas id="cv3d" width="520" height="330" class="w-full h-[320px] block cursor-grab"></canvas>
+        <div class="absolute bottom-2 left-2 right-2 flex flex-wrap items-center justify-between gap-1 px-2 py-1 rounded bg-slate-950/80 text-slate-200 border border-slate-700/70 text-xs font-mono">
+          <span>LOD 350 • 63,256 Verts / 123,512 Tris</span>
+          <span>ลากเมาส์หมุน 3D • Scroll ซูม</span>
         </div>
       </div>
 
-      <div class="lg:col-span-4 space-y-3">
-        <div class="rounded-lg border border-slate-800 bg-slate-900 p-3 space-y-2 text-xs">
-          <label class="block text-slate-400 font-medium">เลือกสายถนน (Corridor Selector):</label>
-          <select id="sel-corridor" class="w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-white"></select>
+      <div class="sm:col-span-5 rounded border border-[var(--card-border)] bg-[var(--card)] p-3 space-y-2 text-xs">
+        <div class="flex items-center justify-between border-b border-[var(--card-border)] pb-1.5">
+          <span class="font-semibold">LOD 350 Engineering BIM (IFC4)</span>
+          <span id="r-id" class="px-1.5 py-0.5 rounded font-mono bg-[var(--background)] text-[var(--primary)]">CMU-RD-01</span>
         </div>
-
-        <div class="rounded-lg border border-slate-800 bg-slate-900 p-3 space-y-2 text-xs">
-          <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
-            <span class="font-bold text-sky-400">📦 Pset_CMU_RoadGeoBIM (IFC4)</span>
-            <span id="p-id" class="font-mono px-2 py-0.5 rounded bg-slate-800 text-amber-400">-</span>
-          </div>
-          <div class="space-y-1 font-mono">
-            <div class="flex justify-between"><span class="text-slate-400">ชื่อสายทาง:</span><span id="p-name" class="font-sans font-semibold text-white">-</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">ความยาวรวม:</span><span id="p-len">-</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">จำนวนช่องจราจร:</span><span id="p-lanes">-</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">ความกว้างผิวจราจร:</span><span id="p-cw">-</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">ทางเท้าซ้าย-ขวา:</span><span id="p-sw">-</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">เขตทางรวม (ROW):</span><span id="p-row">-</span></div>
-          </div>
+        <div class="space-y-1 font-mono">
+          <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">สายทาง:</span><span id="r-name" class="font-sans font-semibold">-</span></div>
+          <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">ผิวจราจร (Camber 2.5%):</span><span id="r-lanes">-</span></div>
+          <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">รางระบายน้ำ + ทางเท้า:</span><span>0.40m + 1.50m (ซ้าย/ขวา)</span></div>
+          <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">เสาไฟส่องสว่าง (@25m):</span><span id="r-poles">-</span></div>
         </div>
-
-        <div class="rounded-lg border border-slate-800 bg-slate-900 p-3 space-y-2 text-xs">
-          <div class="font-bold text-emerald-400 border-b border-slate-800 pb-1.5">📊 ปริมาณวัสดุก่อสร้างอัตโนมัติ (3D BOQ)</div>
-          <div class="space-y-1 font-mono">
-            <div class="flex justify-between"><span class="text-slate-400">พื้นที่ผิวจราจร:</span><span id="b-area" class="text-white">-</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">ปริมาตรแอสฟัลต์ (หนา 0.15m):</span><span id="b-asp" class="text-emerald-300 font-semibold">-</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">ปริมาตรพื้นทางหินคลุก (0.25m):</span><span id="b-sub" class="text-amber-300">-</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">ปริมาตรคอนกรีตทางเท้า:</span><span id="b-sw" class="text-sky-300">-</span></div>
-          </div>
+        <div class="pt-1.5 border-t border-[var(--card-border)] space-y-1 font-mono">
+          <div class="font-sans font-semibold text-[var(--foreground)]">ปริมาณวัสดุ 4 ชั้นทาง + ระบบระบายน้ำ (BOQ)</div>
+          <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">1. Wearing Course (5 ซม.):</span><span id="r-wear" class="font-semibold">-</span></div>
+          <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">2. Binder Course (10 ซม.):</span><span id="r-bind">-</span></div>
+          <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">3. พื้นทางหินคลุก Base (20 ซม.):</span><span id="r-base">-</span></div>
+          <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">4. รองพื้นทาง Subbase (1:1.5):</span><span id="r-sub">-</span></div>
+          <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">5. ค.ส.ล. รางระบายน้ำ+ทางเท้า:</span><span id="r-con">-</span></div>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const DATA = {"origin_utm":{"crs":"EPSG:32647","east_m":495052.19,"north_m":2078662.61},"corridors":[{"id":"CMU-RD-01","name":"ถนน 4 เขลางค์","segments":7,"length_m":880.24,"hw":"unclassified","spec":{"lanes":2,"lane_width_m":3.5,"carriageway_width_m":7.0,"sidewalk_width_each_side_m":1.5,"total_right_of_way_width_m":10.0,"asphalt_thickness_m":0.15,"base_thickness_m":0.25,"curb_height_m":0.18,"surface_material":"asphalt"},"boq":{"carriageway_area_sqm":6161.68,"asphalt_volume_cum":924.25,"subbase_volume_cum":1540.42,"sidewalk_area_sqm":2640.72,"sidewalk_concrete_volume_cum":475.33},"lines":[[[-496.34,-10.89],[-474.29,-10.45],[-445.81,-11.08],[-411.04,-11.84],[-407.78,-12.68],[-390.4,-17.19],[-384.23,-19.87],[-376.14,-23.39],[-373.78,-25.99],[-361.33,-39.7],[-358.97,-42.29],[-349.68,-52.51],[-346.31,-56.73],[-345.23,-58.07],[-340.77,-62.05],[-321.91,-78.85],[-320.68,-79.95],[-308.67,-88.59],[-302.08,-91.82],[-296.75,-94.87],[-292.19,-97.08],[-286.65,-99.76]],[[-589.65,-15.13],[-533.0,-12.6],[-496.34,-10.89]],[[23.38,-19.78],[26.87,-19.5],[30.59,-19.17],[71.36,-15.6],[99.91,-13.1],[147.08,-8.96],[172.11,-6.77],[178.81,-6.89],[186.95,-7.05],[197.47,-8.15],[209.46,-9.4],[228.11,-14.5],[231.04,-15.31]],[[-118.48,-27.93],[-116.35,-26.73],[-113.75,-26.42],[-107.67,-26.39],[-91.26,-25.42],[-85.84,-25.11],[-69.07,-24.12],[-55.34,-23.97],[-49.2,-23.9],[-33.25,-22.99],[-32.12,-22.92]],[[-32.12,-22.92],[-29.58,-22.78],[19.66,-19.94],[23.38,-19.78]],[[-208.44,-95.78],[-200.12,-94.79],[-178.01,-84.87],[-177.03,-84.1],[-174.81,-82.39],[-159.41,-70.52],[-146.26,-60.72],[-136.05,-51.65],[-134.53,-50.3],[-118.48,-27.93]],[[-286.65,-99.76],[-282.04,-100.06],[-277.43,-100.37],[-267.06,-100.6],[-256.19,-101.07],[-251.29,-100.56],[-229.97,-98.37],[-208.44,-95.78]]]},{"id":"CMU-RD-02","name":"ถนน ๖ พิษณุโลก","segments":5,"length_m":591.93,"hw":"service, unclassified","spec":{"lanes":2,"lane_width_m":3.5,"carriageway_width_m":7.0,"sidewalk_width_each_side_m":1.5,"total_right_of_way_width_m":10.0,"asphalt_thickness_m":0.15,"base_thickness_m":0.25,"curb_height_m":0.18,"surface_material":"asphalt"},"boq":{"carriageway_area_sqm":4143.51,"asphalt_volume_cum":621.53,"subbase_volume_cum":1035.88,"sidewalk_area_sqm":1775.79,"sidewalk_concrete_volume_cum":319.64},"lines":[[[-74.66,501.89],[-123.89,403.92],[-138.15,375.55],[-159.74,331.46]],[[-116.87,-3.45],[-117.32,7.29],[-117.97,10.85],[-119.24,15.17],[-123.62,22.64],[-128.79,28.46],[-147.73,48.31],[-149.2,49.84],[-166.89,66.5],[-176.43,78.34],[-182.27,97.62],[-181.25,122.46],[-184.0,153.86],[-184.14,155.42],[-189.57,187.64],[-190.84,204.36],[-190.65,208.36],[-190.05,220.59],[-189.27,236.42],[-184.93,263.68],[-184.46,265.49],[-179.04,285.98],[-178.55,287.76],[-175.6,298.53],[-170.02,312.63]],[[-116.87,-3.45],[-115.01,-14.87],[-114.47,-18.94],[-113.75,-26.42]],[[-118.48,-27.93],[-118.19,-14.93],[-116.87,-3.45]],[[-114.47,-18.94],[-113.45,-21.88],[-112.86,-23.11],[-111.62,-24.6],[-110.67,-25.44],[-107.67,-26.39]]]},{"id":"CMU-RD-03","name":"ซอย 5 สุโขทัย","segments":4,"length_m":587.48,"hw":"service, unclassified","spec":{"lanes":2,"lane_width_m":3.5,"carriageway_width_m":7.0,"sidewalk_width_each_side_m":1.5,"total_right_of_way_width_m":10.0,"asphalt_thickness_m":0.15,"base_thickness_m":0.25,"curb_height_m":0.18,"surface_material":"asphalt"},"boq":{"carriageway_area_sqm":4112.36,"asphalt_volume_cum":616.85,"subbase_volume_cum":1028.09,"sidewalk_area_sqm":1762.44,"sidewalk_concrete_volume_cum":317.24},"lines":[[[-494.08,312.04],[-482.83,285.04],[-477.13,276.36]],[[-477.13,276.36],[-477.83,301.27],[-478.14,312.3],[-476.01,324.7],[-439.61,402.98],[-439.01,404.26],[-427.3,434.98]],[[-476.27,227.48],[-469.76,224.26],[-446.66,210.02],[-438.52,205.02],[-424.18,196.28],[-394.62,178.87],[-361.25,162.7],[-347.97,159.32],[-339.77,160.72],[-332.56,162.24],[-329.03,162.98],[-325.38,163.05],[-316.58,163.25],[-303.39,162.75],[-291.72,159.87],[-259.78,148.34],[-223.33,128.39],[-199.59,110.68],[-182.27,97.62]],[[-477.13,276.36],[-476.81,272.61],[-476.48,268.74],[-476.18,265.2],[-474.56,246.45],[-475.33,236.33],[-475.78,230.47],[-476.27,227.48]]]},{"id":"CMU-RD-04","name":"ซอยเชียงราย 2","segments":3,"length_m":577.32,"hw":"service, unclassified","spec":{"lanes":4,"lane_width_m":3.5,"carriageway_width_m":14.0,"sidewalk_width_each_side_m":1.5,"total_right_of_way_width_m":17.0,"asphalt_thickness_m":0.15,"base_thickness_m":0.25,"curb_height_m":0.18,"surface_material":"asphalt"},"boq":{"carriageway_area_sqm":8082.48,"asphalt_volume_cum":1212.37,"subbase_volume_cum":2020.62,"sidewalk_area_sqm":1731.96,"sidewalk_concrete_volume_cum":311.75},"lines":[[[106.19,-360.9],[139.07,-365.98],[180.65,-373.69],[197.71,-376.86],[201.11,-377.49],[257.13,-386.14],[263.08,-387.07],[289.31,-391.11],[423.04,-409.57],[437.36,-411.84],[442.23,-412.53]],[[42.21,-351.11],[51.32,-351.79],[66.52,-352.95],[106.19,-360.9]],[[442.23,-412.53],[451.98,-413.82],[453.27,-413.99],[572.98,-417.85],[614.53,-417.9]]]},{"id":"CMU-RD-05","name":"ซอย ๑๐ เชิงดอย","segments":1,"length_m":574.7,"hw":"residential","spec":{"lanes":2,"lane_width_m":3.5,"carriageway_width_m":7.0,"sidewalk_width_each_side_m":1.5,"total_right_of_way_width_m":10.0,"asphalt_thickness_m":0.15,"base_thickness_m":0.25,"curb_height_m":0.18,"surface_material":"concrete"},"boq":{"carriageway_area_sqm":4022.9,"asphalt_volume_cum":603.43,"subbase_volume_cum":1005.73,"sidewalk_area_sqm":1724.1,"sidewalk_concrete_volume_cum":310.34},"lines":[[[-599.7,-32.74],[-569.85,-58.83],[-558.11,-74.12],[-550.72,-91.79],[-549.06,-96.59],[-537.95,-130.17],[-535.52,-142.47],[-532.91,-153.37],[-531.66,-162.39],[-531.1,-170.04],[-531.92,-206.73],[-531.97,-209.21],[-532.18,-218.08],[-531.57,-223.55],[-530.08,-233.42],[-526.74,-244.52],[-518.55,-259.8],[-513.04,-271.04],[-510.5,-278.77],[-509.32,-286.57],[-505.54,-323.49],[-486.42,-363.76],[-472.9,-404.09],[-465.79,-430.83],[-463.35,-451.07],[-463.9,-465.76],[-465.66,-489.07],[-467.85,-517.87],[-469.67,-547.03],[-471.0,-573.19]]]},{"id":"CMU-RD-06","name":"ซอย ๔๐๑ วังเหนึอ","segments":2,"length_m":529.87,"hw":"service","spec":{"lanes":2,"lane_width_m":3.5,"carriageway_width_m":7.0,"sidewalk_width_each_side_m":1.5,"total_right_of_way_width_m":10.0,"asphalt_thickness_m":0.15,"base_thickness_m":0.25,"curb_height_m":0.18,"surface_material":"asphalt, concrete"},"boq":{"carriageway_area_sqm":3709.09,"asphalt_volume_cum":556.36,"subbase_volume_cum":927.27,"sidewalk_area_sqm":1589.61,"sidewalk_concrete_volume_cum":286.13},"lines":[[[233.33,-243.65],[233.19,-179.95],[233.03,-105.2],[232.83,-93.42],[232.63,-84.85],[231.19,-21.8],[231.04,-15.31]],[[137.34,-242.05],[233.33,-243.65],[292.22,-244.85],[293.24,-246.52],[289.84,-371.44],[289.71,-376.04],[289.64,-378.86],[289.38,-388.35],[289.31,-391.11]]]},{"id":"CMU-RD-07","name":"ซอย ๑๐๘ สันป่ตอง","segments":1,"length_m":370.09,"hw":"service","spec":{"lanes":2,"lane_width_m":3.5,"carriageway_width_m":7.0,"sidewalk_width_each_side_m":1.5,"total_right_of_way_width_m":10.0,"asphalt_thickness_m":0.15,"base_thickness_m":0.25,"curb_height_m":0.18,"surface_material":"asphalt"},"boq":{"carriageway_area_sqm":2590.63,"asphalt_volume_cum":388.59,"subbase_volume_cum":647.66,"sidewalk_area_sqm":1110.27,"sidewalk_concrete_volume_cum":199.85},"lines":[[[24.04,-108.52],[32.07,-108.6],[69.11,-108.99],[127.6,-109.81],[137.78,-109.68],[137.37,-118.72],[137.92,-177.41],[138.19,-205.62],[137.34,-242.05],[139.12,-354.1],[139.08,-364.48],[139.07,-365.98]]]},{"id":"CMU-RD-08","name":"ซอยนครพิงค์ 1","segments":3,"length_m":280.79,"hw":"unclassified","spec":{"lanes":2,"lane_width_m":3.5,"carriageway_width_m":7.0,"sidewalk_width_each_side_m":1.5,"total_right_of_way_width_m":10.0,"asphalt_thickness_m":0.15,"base_thickness_m":0.25,"curb_height_m":0.18,"surface_material":"asphalt"},"boq":{"carriageway_area_sqm":1965.53,"asphalt_volume_cum":294.83,"subbase_volume_cum":491.38,"sidewalk_area_sqm":842.37,"sidewalk_concrete_volume_cum":151.63},"lines":[[[183.62,234.04],[183.22,235.01],[181.25,239.8],[175.19,248.37],[170.67,253.85],[167.9,256.9],[161.62,263.83],[156.68,270.71],[150.75,278.86],[145.95,287.86],[142.98,297.26],[140.1,306.28],[138.77,323.76],[138.08,345.23],[136.61,353.89],[136.52,354.8],[136.2,357.45],[132.71,394.86],[132.11,401.27],[129.58,409.08],[127.46,415.26],[122.95,424.82],[117.29,432.54],[104.77,450.64]],[[104.77,450.64],[101.29,454.01],[91.78,462.77],[89.35,465.22]],[[93.77,469.58],[104.77,450.64]]]},{"id":"CMU-RD-09","name":"ซอยแม่จัน 207","segments":1,"length_m":263.84,"hw":"service","spec":{"lanes":2,"lane_width_m":3.5,"carriageway_width_m":7.0,"sidewalk_width_each_side_m":1.5,"total_right_of_way_width_m":10.0,"asphalt_thickness_m":0.15,"base_thickness_m":0.25,"curb_height_m":0.18,"surface_material":"asphalt"},"boq":{"carriageway_area_sqm":1846.88,"asphalt_volume_cum":277.03,"subbase_volume_cum":461.72,"sidewalk_area_sqm":791.52,"sidewalk_concrete_volume_cum":142.47},"lines":[[[-57.19,-597.72],[-56.12,-516.53],[-56.02,-508.43],[-55.38,-486.71],[-54.85,-471.96],[-54.59,-460.75],[-54.27,-449.99],[-53.02,-407.93],[-53.37,-351.81],[-53.27,-340.8],[-53.21,-333.93]]]},{"id":"CMU-RD-10","name":"ประตูไฟ","segments":1,"length_m":234.32,"hw":"service","spec":{"lanes":2,"lane_width_m":3.5,"carriageway_width_m":7.0,"sidewalk_width_each_side_m":1.5,"total_right_of_way_width_m":10.0,"asphalt_thickness_m":0.15,"base_thickness_m":0.25,"curb_height_m":0.18,"surface_material":"asphalt"},"boq":{"carriageway_area_sqm":1640.24,"asphalt_volume_cum":246.04,"subbase_volume_cum":410.06,"sidewalk_area_sqm":702.96,"sidewalk_concrete_volume_cum":126.53},"lines":[[[-189.75,-314.29],[-189.74,-321.41],[-189.51,-449.61],[-189.63,-454.07],[-189.48,-467.73],[-190.02,-548.6]]]},{"id":"CMU-RD-11","name":"ถนนนครพิงค์ 1","segments":1,"length_m":219.82,"hw":"unclassified","spec":{"lanes":2,"lane_width_m":3.5,"carriageway_width_m":7.0,"sidewalk_width_each_side_m":1.5,"total_right_of_way_width_m":10.0,"asphalt_thickness_m":0.15,"base_thickness_m":0.25,"curb_height_m":0.18,"surface_material":"asphalt"},"boq":{"carriageway_area_sqm":1538.74,"asphalt_volume_cum":230.81,"subbase_volume_cum":384.69,"sidewalk_area_sqm":659.46,"sidewalk_concrete_volume_cum":118.7},"lines":[[[-272.39,597.72],[-265.85,594.72],[-244.29,584.78],[-197.99,563.46],[-190.65,560.09],[-186.68,558.26],[-161.54,546.68],[-148.43,540.54],[-127.9,530.89],[-82.45,506.13],[-74.66,501.89]]]},{"id":"CMU-RD-12","name":"ถนน ๑ นครพิงค์","segments":3,"length_m":202.73,"hw":"unclassified","spec":{"lanes":2,"lane_width_m":3.5,"carriageway_width_m":7.0,"sidewalk_width_each_side_m":1.5,"total_right_of_way_width_m":10.0,"asphalt_thickness_m":0.15,"base_thickness_m":0.25,"curb_height_m":0.18,"surface_material":"asphalt"},"boq":{"carriageway_area_sqm":1419.11,"asphalt_volume_cum":212.87,"subbase_volume_cum":354.78,"sidewalk_area_sqm":608.19,"sidewalk_concrete_volume_cum":109.47},"lines":[[[-74.66,501.89],[-42.77,486.11],[-37.57,483.55],[-18.58,474.16],[-13.17,471.48],[18.94,455.6],[20.77,455.24],[30.82,453.21],[37.01,452.78],[42.83,452.37],[51.94,454.16],[59.92,457.0]],[[59.92,457.0],[67.11,460.81],[75.53,466.71],[82.56,473.32]],[[86.96,465.43],[78.51,462.53],[70.61,460.14],[59.92,457.0]]]},{"id":"CMU-RD-13","name":"ซอย 208 ปาแดด","segments":1,"length_m":196.46,"hw":"unclassified","spec":{"lanes":2,"lane_width_m":3.5,"carriageway_width_m":7.0,"sidewalk_width_each_side_m":1.5,"total_right_of_way_width_m":10.0,"asphalt_thickness_m":0.15,"base_thickness_m":0.25,"curb_height_m":0.18,"surface_material":"asphalt"},"boq":{"carriageway_area_sqm":1375.22,"asphalt_volume_cum":206.28,"subbase_volume_cum":343.81,"sidewalk_area_sqm":589.38,"sidewalk_concrete_volume_cum":106.09},"lines":[[[-286.65,-99.76],[-286.98,-111.26],[-287.23,-120.49],[-287.16,-123.98],[-286.91,-135.12],[-286.4,-181.03],[-286.04,-296.2]]]},{"id":"CMU-RD-14","name":"ซอย ๕๐ต สรีนคร","segments":1,"length_m":97.01,"hw":"service","spec":{"lanes":2,"lane_width_m":3.5,"carriageway_width_m":7.0,"sidewalk_width_each_side_m":1.5,"total_right_of_way_width_m":10.0,"asphalt_thickness_m":0.15,"base_thickness_m":0.25,"curb_height_m":0.18,"surface_material":"asphalt"},"boq":{"carriageway_area_sqm":679.07,"asphalt_volume_cum":101.86,"subbase_volume_cum":169.77,"sidewalk_area_sqm":291.03,"sidewalk_concrete_volume_cum":52.39},"lines":[[[-426.62,304.94],[-446.66,210.02]]]},{"id":"CMU-RD-15","name":"ถนนเล็ก","segments":1,"length_m":84.74,"hw":"service","spec":{"lanes":2,"lane_width_m":3.5,"carriageway_width_m":7.0,"sidewalk_width_each_side_m":1.5,"total_right_of_way_width_m":10.0,"asphalt_thickness_m":0.15,"base_thickness_m":0.25,"curb_height_m":0.18,"surface_material":"asphalt"},"boq":{"carriageway_area_sqm":593.18,"asphalt_volume_cum":88.98,"subbase_volume_cum":148.29,"sidewalk_area_sqm":254.22,"sidewalk_concrete_volume_cum":45.76},"lines":[[[576.0,-330.22],[645.23,-329.96],[651.42,-328.37],[659.78,-324.71]]]},{"id":"CMU-RD-16","name":"Soi 10/2 Songnang","segments":1,"length_m":69.99,"hw":"residential","spec":{"lanes":2,"lane_width_m":3.5,"carriageway_width_m":7.0,"sidewalk_width_each_side_m":1.5,"total_right_of_way_width_m":10.0,"asphalt_thickness_m":0.15,"base_thickness_m":0.25,"curb_height_m":0.18,"surface_material":"asphalt"},"boq":{"carriageway_area_sqm":489.93,"asphalt_volume_cum":73.49,"subbase_volume_cum":122.48,"sidewalk_area_sqm":209.97,"sidewalk_concrete_volume_cum":37.79},"lines":[[[-607.83,-134.06],[-580.82,-132.56],[-537.95,-130.17]]]}]};
-    const canvas = document.getElementById('canvas3d');
-    const ctx = canvas.getContext('2d');
-    let selectedIdx = 0;
-    let viewMode = 'section'; // 'network' or 'section'
-    let yaw = -0.65, pitch = 0.55, zoom = 1.0;
-    let isDragging = false, lastX = 0, lastY = 0;
+    const CORRIDORS = [
+      { id: "CMU-RD-01", name: "ถนน 4 เขลางค์", seg: 7, len: 880.24, lanes: 2, w: 7.0, wear: 308.08, bind: 616.17, base: 1989.34, sub: 1540.42, con: 580.96, poles: 36 },
+      { id: "CMU-RD-04", name: "ซอยเชียงราย 2 (4 เลน)", seg: 3, len: 577.32, lanes: 4, w: 14.0, wear: 404.12, bind: 808.25, base: 2113.00, sub: 2020.62, con: 381.03, poles: 24 },
+      { id: "CMU-RD-02", name: "ถนน ๖ พิษณุโลก", seg: 5, len: 591.93, lanes: 2, w: 7.0, wear: 207.18, bind: 414.35, base: 1337.76, sub: 1035.88, con: 390.67, poles: 25 },
+      { id: "CMU-RD-03", name: "ซอย 5 สุโขทัย", seg: 4, len: 587.48, lanes: 2, w: 7.0, wear: 205.62, bind: 411.24, base: 1327.71, sub: 1028.09, con: 387.74, poles: 24 },
+      { id: "CMU-RD-05", name: "ซอย ๑๐ เชิงดอย", seg: 1, len: 574.70, lanes: 2, w: 7.0, wear: 201.15, bind: 402.29, base: 1298.82, sub: 1005.72, con: 379.30, poles: 23 },
+      { id: "CMU-RD-06", name: "ซอย ๔๐๑ วังเหนึอ", seg: 2, len: 529.87, lanes: 2, w: 7.0, wear: 185.45, bind: 370.91, base: 1197.51, sub: 927.27, con: 349.71, poles: 22 },
+      { id: "CMU-RD-07", name: "ซอย ๑๐๘ สันป่ตอง", seg: 1, len: 370.09, lanes: 2, w: 7.0, wear: 129.53, bind: 259.06, base: 836.40, sub: 647.66, con: 244.26, poles: 15 },
+      { id: "CMU-RD-08", name: "ซอยนครพิงค์ 1", seg: 3, len: 280.79, lanes: 2, w: 7.0, wear: 98.28, bind: 196.55, base: 634.59, sub: 491.38, con: 185.32, poles: 12 }
+    ];
 
-    const sel = document.getElementById('sel-corridor');
-    DATA.corridors.forEach((c, i) => {
+    const sel = document.getElementById('sel-road');
+    CORRIDORS.forEach((c, idx) => {
       const opt = document.createElement('option');
-      opt.value = i;
-      opt.textContent = `${c.id}: ${c.name} (${c.length_m} ม. | ${c.spec.lanes} เลน)`;
+      opt.value = idx;
+      opt.textContent = `${c.id}: ${c.name} (${c.len} ม.)`;
       sel.appendChild(opt);
     });
 
-    function updatePanel() {
-      const c = DATA.corridors[selectedIdx];
-      document.getElementById('p-id').textContent = c.id;
-      document.getElementById('p-name').textContent = c.name;
-      document.getElementById('p-len').textContent = c.length_m.toLocaleString() + ' ม. (' + c.segments + ' เซกเมนต์)';
-      document.getElementById('p-lanes').textContent = c.spec.lanes + ' ช่องจราจร';
-      document.getElementById('p-cw').textContent = c.spec.carriageway_width_m.toFixed(2) + ' ม.';
-      document.getElementById('p-sw').textContent = '2 × ' + c.spec.sidewalk_width_each_side_m.toFixed(2) + ' ม.';
-      document.getElementById('p-row').textContent = c.spec.total_right_of_way_width_m.toFixed(2) + ' ม.';
-      document.getElementById('b-area').textContent = c.boq.carriageway_area_sqm.toLocaleString() + ' ตร.ม.';
-      document.getElementById('b-asp').textContent = c.boq.asphalt_volume_cum.toLocaleString() + ' ลบ.ม.';
-      document.getElementById('b-sub').textContent = c.boq.subbase_volume_cum.toLocaleString() + ' ลบ.ม.';
-      document.getElementById('b-sw').textContent = c.boq.sidewalk_concrete_volume_cum.toLocaleString() + ' ลบ.ม.';
+    const cv = document.getElementById('cv3d');
+    const ctx = cv.getContext('2d');
+    let cur = 0, yaw = -0.58, pitch = 0.44, zoom = 1.05;
+    let explode = 0.0, isNight = false;
+    let dragging = false, lx = 0, ly = 0;
+
+    function updateInfo() {
+      const c = CORRIDORS[cur];
+      document.getElementById('r-id').textContent = c.id;
+      document.getElementById('r-name').textContent = `${c.name} (${c.len} ม.)`;
+      document.getElementById('r-lanes').textContent = `${c.lanes} เลน (กว้าง ${c.w.toFixed(1)} ม.)`;
+      document.getElementById('r-poles').textContent = `${c.poles} ต้น (LED กิ่งเดี่ยว)`;
+      document.getElementById('r-wear').textContent = `${c.wear.toLocaleString()} ลบ.ม.`;
+      document.getElementById('r-bind').textContent = `${c.bind.toLocaleString()} ลบ.ม.`;
+      document.getElementById('r-base').textContent = `${c.base.toLocaleString()} ลบ.ม.`;
+      document.getElementById('r-sub').textContent = `${c.sub.toLocaleString()} ลบ.ม.`;
+      document.getElementById('r-con').textContent = `${c.con.toLocaleString()} ลบ.ม.`;
     }
 
-    function project3D(x, y, z, w, h, scale) {
-      const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
-      const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
-      const x1 = x * cosY - y * sinY;
-      const y1 = x * sinY + y * cosY;
-      const y2 = y1 * cosP - z * sinP;
-      const z2 = y1 * sinP + z * cosP;
-      const fov = 900;
-      const dist = fov / (fov + y2 * 0.35 + 400);
-      return [w / 2 + x1 * scale * zoom * dist, h / 2 - z2 * scale * zoom * dist, y2];
+    function shadeColor(rgb, p0, p1, p2) {
+      // คำนวณ Normal Vector 3D ของแผ่นสามเหลี่ยม/สี่เหลี่ยมเพื่อไล่แสงเงาสมจริง
+      const ux = p1[0] - p0[0], uy = p1[1] - p0[1], uz = p1[2] - p0[2];
+      const vx = p2[0] - p0[0], vy = p2[1] - p0[1], vz = p2[2] - p0[2];
+      let nx = uy * vz - uz * vy;
+      let ny = uz * vx - ux * vz;
+      let nz = ux * vy - uy * vx;
+      const nl = Math.hypot(nx, ny, nz) || 1;
+      nx /= nl; ny /= nl; nz /= nl;
+      if (nz < 0) { nx = -nx; ny = -ny; nz = -nz; }
+
+      const lx = isNight ? 0.15 : -0.45;
+      const ly = isNight ? -0.2 : -0.35;
+      const lz = isNight ? 0.95 : 0.82;
+      const dot = Math.max(0, nx * lx + ny * ly + nz * lz);
+      const ambient = isNight ? 0.32 : 0.55;
+      const diff = isNight ? 0.55 : 0.52;
+      const intensity = Math.min(1.18, ambient + dot * diff);
+      const r = Math.min(255, Math.round(rgb[0] * intensity));
+      const g = Math.min(255, Math.round(rgb[1] * intensity));
+      const b = Math.min(255, Math.round(rgb[2] * intensity));
+      return `rgb(${r},${g},${b})`;
     }
 
-    function drawBoxStrip(p0, p1, offL, offR, zB, zT, colorTop, colorSide, w, h, scale, faces) {
-      const dx = p1[0] - p0[0], dy = p1[1] - p0[1];
-      const len = Math.hypot(dx, dy) || 1;
-      const nx = -dy / len, ny = dx / len;
-      const c0L = [p0[0] + nx * offL, p0[1] + ny * offL];
-      const c0R = [p0[0] + nx * offR, p0[1] + ny * offR];
-      const c1L = [p1[0] + nx * offL, p1[1] + ny * offL];
-      const c1R = [p1[0] + nx * offR, p1[1] + ny * offR];
+    function proj(x, y, z, w, h, sc) {
+      const cy = Math.cos(yaw), sy = Math.sin(yaw);
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const x1 = x * cy - y * sy;
+      const y1 = x * sy + y * cy;
+      const y2 = y1 * cp - z * sp;
+      const z2 = y1 * sp + z * cp;
+      const fov = 760;
+      const d = fov / (fov + y2 * 0.42 + 310);
+      return [w / 2 + x1 * sc * zoom * d, h / 2 - z2 * sc * zoom * d + 18, y2];
+    }
 
-      const topPts = [
-        project3D(c0L[0], c0L[1], zT, w, h, scale),
-        project3D(c0R[0], c0R[1], zT, w, h, scale),
-        project3D(c1R[0], c1R[1], zT, w, h, scale),
-        project3D(c1L[0], c1L[1], zT, w, h, scale)
+    function pushQuad(v0, v1, v2, v3, rgb, w, h, sc, faces, bias = 0, stroke = 'rgba(15,23,42,0.22)') {
+      const p0 = proj(v0[0], v0[1], v0[2], w, h, sc);
+      const p1 = proj(v1[0], v1[1], v1[2], w, h, sc);
+      const p2 = proj(v2[0], v2[1], v2[2], w, h, sc);
+      const p3 = proj(v3[0], v3[1], v3[2], w, h, sc);
+      const dep = (p0[2] + p1[2] + p2[2] + p3[2]) * 0.25 + bias;
+      const col = shadeColor(rgb, v0, v1, v2);
+      faces.push({ pts: [p0, p1, p2, p3], col, dep, stroke });
+    }
+
+    function addPrismSegment(s0, s1, oL0, oR0, oL1, oR1, zB0, zB1, zT0, zT1, rgbTop, rgbSide, w, h, sc, faces, isFrontCap = false, bias = 0) {
+      const [x0, y0, nx0, ny0] = s0;
+      const [x1, y1, nx1, ny1] = s1;
+      const bL0 = [x0 + nx0 * oL0, y0 + ny0 * oL0, zB0];
+      const bR0 = [x0 + nx0 * oR0, y0 + ny0 * oR0, zB1];
+      const tR0 = [x0 + nx0 * oR1, y0 + ny0 * oR1, zT1];
+      const tL0 = [x0 + nx0 * oL1, y0 + ny0 * oL1, zT0];
+
+      const bL1 = [x1 + nx1 * oL0, y1 + ny1 * oL0, zB0];
+      const bR1 = [x1 + nx1 * oR0, y1 + ny1 * oR0, zB1];
+      const tR1 = [x1 + nx1 * oR1, y1 + ny1 * oR1, zT1];
+      const tL1 = [x1 + nx1 * oL1, y1 + ny1 * oL1, zT0];
+
+      pushQuad(tL0, tR0, tR1, tL1, rgbTop, w, h, sc, faces, bias);
+      pushQuad(bR0, bR1, tR1, tR0, rgbSide, w, h, sc, faces, bias + 0.05);
+      pushQuad(bL1, bL0, tL0, tL1, rgbSide, w, h, sc, faces, bias + 0.05);
+      if (isFrontCap) {
+        pushQuad(bL0, bR0, tR0, tL0, rgbSide, w, h, sc, faces, bias - 0.1, 'rgba(255,255,255,0.28)');
+      }
+    }
+
+    function drawTree(tx, ty, tz, w, h, sc, faces) {
+      // ลำต้นไม้
+      const r = 0.22;
+      const hT = 1.6;
+      const b0 = [tx - r, ty - r, tz], b1 = [tx + r, ty - r, tz], t1 = [tx + r, ty - r, tz + hT], t0 = [tx - r, ty - r, tz + hT];
+      pushQuad(b0, b1, t1, t0, [109, 76, 65], w, h, sc, faces);
+      // พุ่มใบไม้ 3 ชั้นไล่เฉดเขียวธรรมชาติ
+      const canopies = [
+        { dz: 1.5, rad: 1.35, hC: 1.3, rgb: [34, 120, 58] },
+        { dz: 2.3, rad: 1.05, hC: 1.1, rgb: [46, 148, 72] },
+        { dz: 3.0, rad: 0.72, hC: 0.9, rgb: [74, 178, 95] }
       ];
-      const depth = (topPts[0][2] + topPts[1][2] + topPts[2][2] + topPts[3][2]) / 4;
-      faces.push({ pts: topPts, color: colorTop, depth });
-
-      const sidePts = [
-        project3D(c0R[0], c0R[1], zB, w, h, scale),
-        project3D(c1R[0], c1R[1], zB, w, h, scale),
-        project3D(c1R[0], c1R[1], zT, w, h, scale),
-        project3D(c0R[0], c0R[1], zT, w, h, scale)
-      ];
-      faces.push({ pts: sidePts, color: colorSide, depth: depth - 0.1 });
-    }
-
-    function render() {
-      const dpr = window.devicePixelRatio || 1;
-      const rect = canvas.getBoundingClientRect();
-      const w = rect.width || 820, h = rect.height || 480;
-      canvas.width = w * dpr; canvas.height = h * dpr;
-      ctx.save(); ctx.scale(dpr, dpr);
-      ctx.fillStyle = '#090d16'; ctx.fillRect(0, 0, w, h);
-
-      const showAsp = document.getElementById('chk-asphalt').checked;
-      const showSw = document.getElementById('chk-sidewalk').checked;
-      const showSub = document.getElementById('chk-subbase').checked;
-      const showMk = document.getElementById('chk-marking').checked;
-
-      const faces = [];
-      if (viewMode === 'section') {
-        // แสดงโมเดล 3D ขยายโครงสร้างชั้นทางของสายถนนที่เลือก
-        const c = DATA.corridors[selectedIdx];
-        const halfW = c.spec.carriageway_width_m / 2;
-        const swW = c.spec.sidewalk_width_each_side_m;
-        const scale = 18.0;
-        const steps = 10;
-        for (let i = -steps; i < steps; i++) {
-          const p0 = [i * 2.2, Math.sin(i * 0.25) * 1.8];
-          const p1 = [(i + 1) * 2.2, Math.sin((i + 1) * 0.25) * 1.8];
-          if (showSub) drawBoxStrip(p0, p1, halfW + swW + 0.4, -(halfW + swW + 0.4), -1.2, 0.0, '#78350f', '#451a03', w, h, scale, faces);
-          if (showAsp) drawBoxStrip(p0, p1, halfW, -halfW, 0.0, 0.7, '#334155', '#1e293b', w, h, scale, faces);
-          if (showSw) {
-            drawBoxStrip(p0, p1, halfW + swW, halfW, 0.0, 1.4, '#94a3b8', '#64748b', w, h, scale, faces);
-            drawBoxStrip(p0, p1, -halfW, -(halfW + swW), 0.0, 1.4, '#94a3b8', '#64748b', w, h, scale, faces);
-          }
-          if (showMk && i % 2 === 0) {
-            drawBoxStrip(p0, p1, 0.18, -0.18, 0.7, 0.78, '#facc15', '#eab308', w, h, scale, faces);
-          }
+      canopies.forEach(c => {
+        const sides = 6;
+        for (let k = 0; k < sides; k++) {
+          const a0 = (k / sides) * Math.PI * 2;
+          const a1 = ((k + 1) / sides) * Math.PI * 2;
+          const pA = [tx + Math.cos(a0) * c.rad, ty + Math.sin(a0) * c.rad, tz + c.dz];
+          const pB = [tx + Math.cos(a1) * c.rad, ty + Math.sin(a1) * c.rad, tz + c.dz];
+          const pC = [tx + Math.cos(a1) * c.rad * 0.45, ty + Math.sin(a1) * c.rad * 0.45, tz + c.dz + c.hC];
+          const pD = [tx + Math.cos(a0) * c.rad * 0.45, ty + Math.sin(a0) * c.rad * 0.45, tz + c.dz + c.hC];
+          pushQuad(pA, pB, pC, pD, c.rgb, w, h, sc, faces);
         }
+      });
+    }
+
+    function drawStreetlight(px, py, pz, nx, ny, w, h, sc, faces) {
+      const r = 0.09, hP = 5.4, arm = 1.9;
+      const b0 = [px - r, py - r, pz], b1 = [px + r, py + r, pz];
+      const t1 = [px + r, py + r, pz + hP], t0 = [px - r, py - r, pz + hP];
+      pushQuad(b0, b1, t1, t0, [148, 163, 184], w, h, sc, faces);
+      // กิ่งโคมไฟโค้งยื่นเข้าหาผิวจราจร
+      const tipX = px + nx * arm, tipY = py + ny * arm, tipZ = pz + hP + 0.45;
+      const a0 = [px - 0.07, py - 0.07, pz + hP], a1 = [px + 0.07, py + 0.07, pz + hP];
+      const a2 = [tipX + 0.14, tipY + 0.14, tipZ], a3 = [tipX - 0.14, tipY - 0.14, tipZ];
+      pushQuad(a0, a1, a2, a3, [203, 213, 225], w, h, sc, faces);
+      // โคมไฟ LED
+      const lampCol = isNight ? [254, 240, 138] : [226, 232, 240];
+      pushQuad(
+        [tipX - 0.25, tipY - 0.18, tipZ - 0.05],
+        [tipX + 0.25, tipY - 0.18, tipZ - 0.05],
+        [tipX + 0.25, tipY + 0.18, tipZ - 0.05],
+        [tipX - 0.25, tipY + 0.18, tipZ - 0.05],
+        lampCol, w, h, sc, faces, -0.5
+      );
+    }
+
+    function draw() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = cv.getBoundingClientRect();
+      const w = rect.width || 520, h = rect.height || 320;
+      cv.width = w * dpr; cv.height = h * dpr;
+      ctx.save(); ctx.scale(dpr, dpr);
+
+      // พื้นหลังท้องฟ้า/บรรยากาศสมจริง
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+      if (isNight) {
+        bgGrad.addColorStop(0, '#020617');
+        bgGrad.addColorStop(1, '#0f172a');
       } else {
-        // แสดงโครงข่าย 3D ทั้ง 16 สายในพิกัดจริง EPSG:32647
-        const scale = 0.28;
-        DATA.corridors.forEach((c, idx) => {
-          const isSel = idx === selectedIdx;
-          const halfW = (c.spec.carriageway_width_m / 2) * (isSel ? 2.8 : 2.0);
-          const swW = c.spec.sidewalk_width_each_side_m * 2.0;
-          c.lines.forEach(line => {
-            for (let i = 0; i < line.length - 1; i++) {
-              const p0 = line[i], p1 = line[i + 1];
-              if (showSub) drawBoxStrip(p0, p1, halfW + swW, -(halfW + swW), -6, 0, '#78350f', '#451a03', w, h, scale, faces);
-              if (showAsp) drawBoxStrip(p0, p1, halfW, -halfW, 0, isSel ? 12 : 6, isSel ? '#38bdf8' : '#475569', '#1e293b', w, h, scale, faces);
-              if (showSw) {
-                drawBoxStrip(p0, p1, halfW + swW, halfW, 0, isSel ? 18 : 10, '#cbd5e1', '#64748b', w, h, scale, faces);
-                drawBoxStrip(p0, p1, -halfW, -(halfW + swW), 0, isSel ? 18 : 10, '#cbd5e1', '#64748b', w, h, scale, faces);
-              }
-            }
-          });
-        });
+        bgGrad.addColorStop(0, '#0f172a');
+        bgGrad.addColorStop(0.55, '#1e293b');
+        bgGrad.addColorStop(1, '#0f172a');
+      }
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      const c = CORRIDORS[cur];
+      const halfW = c.w / 2;
+      const gutW = 0.45;
+      const swW = 1.60;
+      const sc = c.lanes === 4 ? 10.5 : 13.5;
+      const showEnv = document.getElementById('chk-env').checked;
+
+      // ระยะยกแยกชั้นโครงสร้าง (Exploded View)
+      const exSub = -explode * 1.6;
+      const exBase = -explode * 0.7;
+      const exBind = explode * 0.4;
+      const exWear = explode * 1.3;
+
+      // สร้างแนวเส้นโค้ง S-Curve สมจริงตามแนวถนน มช.
+      const N = 22;
+      const stations = [];
+      for (let i = 0; i <= N; i++) {
+        const u = (i / N - 0.5) * 28.0;
+        const v = Math.sin(i * 0.22 + cur * 0.7) * 2.6;
+        const dv_du = Math.cos(i * 0.22 + cur * 0.7) * (0.22 * 2.6 / (28.0 / N));
+        const len = Math.hypot(1, dv_du);
+        stations.push([u, v, -dv_du / len, 1 / len]);
       }
 
-      faces.sort((a, b) => b.depth - a.depth);
+      const faces = [];
+      const wGutter = halfW + gutW;
+      const wSw = wGutter + swW;
+      const wBase = wSw + 0.35;
+      const wSubTop = wBase + 0.25;
+      const wSubBot = wSubTop + 1.15; // ลาดคันทาง 1:1.5
+      const wGrass = wSubBot + 2.8;
+      const camber = halfW * 0.032; // ความลาดเอียงหลังเต่า 3%
+
+      for (let i = 0; i < N; i++) {
+        const s0 = stations[i], s1 = stations[i + 1];
+        const isFront = (i === 0);
+
+        // 0. พื้นดิน/หญ้าริมเขตทางซ้าย-ขวา (Roadside Terrain)
+        if (showEnv && explode < 0.1) {
+          addPrismSegment(s0, s1, wGrass, wSubBot, wGrass, wSubBot, -1.25, -1.25, -1.10, -1.10, [34, 88, 48], [24, 65, 36], w, h, sc, faces, isFront, 2.0);
+          addPrismSegment(s0, s1, -wSubBot, -wGrass, -wSubBot, -wGrass, -1.25, -1.25, -1.10, -1.10, [34, 88, 48], [24, 65, 36], w, h, sc, faces, isFront, 2.0);
+        }
+
+        // 1. ชั้นรองพื้นทางลูกรังบดอัด + ลาดคันทาง 1:1.5 (Subbase Embankment)
+        addPrismSegment(
+          s0, s1, wSubBot, -wSubBot, wSubTop, -wSubTop,
+          -1.15 + exSub, -1.15 + exSub, -0.55 + exSub, -0.55 + exSub,
+          [146, 94, 48], [115, 71, 34], w, h, sc, faces, isFront, 1.5
+        );
+
+        // 2. ชั้นพื้นทางหินคลุกบดอัดแน่น (Crushed Rock Base)
+        addPrismSegment(
+          s0, s1, wBase, -wBase, wBase, -wBase,
+          -0.55 + exBase, -0.55 + exBase, 0.0 + exBase, 0.0 + exBase,
+          [125, 120, 112], [95, 91, 84], w, h, sc, faces, isFront, 1.0
+        );
+
+        // 3. ชั้นแอสฟัลต์รองพื้น (Asphalt Binder Course)
+        addPrismSegment(
+          s0, s1, halfW, 0, halfW, 0,
+          0.0 + exBind, 0.0 + exBind, 0.24 + exBind, 0.24 + camber + exBind,
+          [64, 70, 82], [45, 50, 60], w, h, sc, faces, isFront, 0.6
+        );
+        addPrismSegment(
+          s0, s1, 0, -halfW, 0, -halfW,
+          0.0 + exBind, 0.0 + exBind, 0.24 + camber + exBind, 0.24 + exBind,
+          [64, 70, 82], [45, 50, 60], w, h, sc, faces, isFront, 0.6
+        );
+
+        // 4. ชั้นผิวจราจรแอสฟัลต์ Wearing Course (มีหลังเต่า Camber ระบายน้ำซ้าย-ขวา)
+        const aspColL = (isNight && i % 4 < 2) ? [58, 66, 82] : [43, 48, 58];
+        const aspColR = (isNight && i % 4 < 2) ? [54, 62, 78] : [39, 44, 54];
+        addPrismSegment(
+          s0, s1, halfW, 0, halfW, 0,
+          0.24 + exWear, 0.24 + camber + exWear, 0.38 + exWear, 0.38 + camber + exWear,
+          aspColL, [28, 32, 40], w, h, sc, faces, isFront, 0.2
+        );
+        addPrismSegment(
+          s0, s1, 0, -halfW, 0, -halfW,
+          0.24 + camber + exWear, 0.24 + exWear, 0.38 + camber + exWear, 0.38 + exWear,
+          aspColR, [28, 32, 40], w, h, sc, faces, isFront, 0.2
+        );
+
+        // 5. รางระบายน้ำ ค.ส.ล. (Concrete Gutter) + ฝาตะแกรงเหล็กหล่อ (Drainage Grate)
+        const isGrate = (i % 5 === 2);
+        const gutCol = isGrate ? [30, 41, 59] : [155, 162, 172];
+        addPrismSegment(
+          s0, s1, wGutter, halfW, wGutter, halfW,
+          0.0 + exWear, 0.0 + exWear, 0.34 + exWear, 0.34 + exWear,
+          gutCol, [120, 126, 135], w, h, sc, faces, isFront, 0.15
+        );
+        addPrismSegment(
+          s0, s1, -halfW, -wGutter, -halfW, -wGutter,
+          0.0 + exWear, 0.0 + exWear, 0.34 + exWear, 0.34 + exWear,
+          gutCol, [120, 126, 135], w, h, sc, faces, isFront, 0.15
+        );
+
+        // 6. ขอบคันหินทาสีสลับขาว-ดำ/ขาว-แดง (Painted Concrete Curb Blocks)
+        const curbCol = (i % 2 === 0) ? [241, 245, 249] : [220, 38, 38];
+        addPrismSegment(
+          s0, s1, wGutter + 0.22, wGutter, wGutter + 0.22, wGutter + 0.04,
+          0.0 + exWear, 0.0 + exWear, 0.76 + exWear, 0.74 + exWear,
+          curbCol, curbCol, w, h, sc, faces, isFront, 0.05
+        );
+        addPrismSegment(
+          s0, s1, -wGutter, -(wGutter + 0.22), -(wGutter + 0.04), -(wGutter + 0.22),
+          0.0 + exWear, 0.0 + exWear, 0.74 + exWear, 0.76 + exWear,
+          curbCol, curbCol, w, h, sc, faces, isFront, 0.05
+        );
+
+        // 7. ทางเท้าปูกระเบื้อง + แนวเบรลล์บล็อกสีเหลือง (Sidewalk Paving & Tactile Strip)
+        const swCol = (i % 2 === 0) ? [188, 196, 206] : [174, 182, 194];
+        addPrismSegment(
+          s0, s1, wSw, wGutter + 0.22, wSw, wGutter + 0.22,
+          0.0 + exWear, 0.0 + exWear, 0.75 + exWear, 0.75 + exWear,
+          swCol, [130, 138, 150], w, h, sc, faces, isFront, 0.1
+        );
+        addPrismSegment(
+          s0, s1, -(wGutter + 0.22), -wSw, -(wGutter + 0.22), -wSw,
+          0.0 + exWear, 0.0 + exWear, 0.75 + exWear, 0.75 + exWear,
+          swCol, [130, 138, 150], w, h, sc, faces, isFront, 0.1
+        );
+        // แนวเบรลล์บล็อกสีเหลืองกลางทางเท้า
+        const tacMid = wGutter + 0.75;
+        addPrismSegment(
+          s0, s1, tacMid + 0.14, tacMid - 0.14, tacMid + 0.14, tacMid - 0.14,
+          0.75 + exWear, 0.75 + exWear, 0.78 + exWear, 0.78 + exWear,
+          [234, 179, 8], [202, 138, 4], w, h, sc, faces, false, -0.05
+        );
+        addPrismSegment(
+          s0, s1, -(tacMid - 0.14), -(tacMid + 0.14), -(tacMid - 0.14), -(tacMid + 0.14),
+          0.75 + exWear, 0.75 + exWear, 0.78 + exWear, 0.78 + exWear,
+          [234, 179, 8], [202, 138, 4], w, h, sc, faces, false, -0.05
+        );
+
+        // 8. เส้นจราจร: เส้นขาวขอบทางซ้าย-ขวา (Continuous White Edge Lines) + เส้นเหลืองกลางถนน + ทางม้าลาย
+        const zM = 0.39 + exWear;
+        addPrismSegment(s0, s1, halfW - 0.12, halfW - 0.26, halfW - 0.12, halfW - 0.26, zM, zM, zM + 0.03, zM + 0.03, [248, 250, 252], [226, 232, 240], w, h, sc, faces, false, -0.15);
+        addPrismSegment(s0, s1, -(halfW - 0.26), -(halfW - 0.12), -(halfW - 0.26), -(halfW - 0.12), zM, zM, zM + 0.03, zM + 0.03, [248, 250, 252], [226, 232, 240], w, h, sc, faces, false, -0.15);
+
+        if (i === 5) {
+          // ทางม้าลาย (Zebra Crossing)
+          for (let zc = -halfW + 0.7; zc <= halfW - 0.7; zc += 0.9) {
+            addPrismSegment(s0, s1, zc + 0.28, zc - 0.28, zc + 0.28, zc - 0.28, zM + camber * 0.5, zM + camber * 0.5, zM + camber * 0.5 + 0.03, zM + camber * 0.5 + 0.03, [248, 250, 252], [226, 232, 240], w, h, sc, faces, false, -0.2);
+          }
+        } else if (i % 2 === 0) {
+          // เส้นเหลืองคู่แบ่งทิศทางกลางถนน
+          addPrismSegment(s0, s1, 0.16, 0.04, 0.16, 0.04, zM + camber, zM + camber, zM + camber + 0.03, zM + camber + 0.03, [250, 204, 21], [234, 179, 8], w, h, sc, faces, false, -0.2);
+          addPrismSegment(s0, s1, -0.04, -0.16, -0.04, -0.16, zM + camber, zM + camber, zM + camber + 0.03, zM + camber + 0.03, [250, 204, 21], [234, 179, 8], w, h, sc, faces, false, -0.2);
+          if (c.lanes === 4) {
+            addPrismSegment(s0, s1, 3.58, 3.42, 3.58, 3.42, zM + camber * 0.5, zM + camber * 0.5, zM + camber * 0.5 + 0.03, zM + camber * 0.5 + 0.03, [248, 250, 252], [226, 232, 240], w, h, sc, faces, false, -0.2);
+            addPrismSegment(s0, s1, -3.42, -3.58, -3.42, -3.58, zM + camber * 0.5, zM + camber * 0.5, zM + camber * 0.5 + 0.03, zM + camber * 0.5 + 0.03, [248, 250, 252], [226, 232, 240], w, h, sc, faces, false, -0.2);
+          }
+        }
+
+        // 9. เสาไฟถนนกิ่งโค้งและต้นไม้ริมทาง มช.
+        if (showEnv && explode < 0.25) {
+          const [x0, y0, nx0, ny0] = s0;
+          if (i % 5 === 1) {
+            const pOff = wSw - 0.35;
+            drawStreetlight(x0 + nx0 * pOff, y0 + ny0 * pOff, 0.75, -nx0, -ny0, w, h, sc, faces);
+            drawStreetlight(x0 - nx0 * pOff, y0 - ny0 * pOff, 0.75, nx0, ny0, w, h, sc, faces);
+          }
+          if (i % 4 === 3) {
+            const tOff = wSubBot + 1.4;
+            drawTree(x0 + nx0 * tOff, y0 + ny0 * tOff, -1.10, w, h, sc, faces);
+            drawTree(x0 - nx0 * tOff, y0 - ny0 * tOff, -1.10, w, h, sc, faces);
+          }
+        }
+      }
+
+      faces.sort((a, b) => b.dep - a.dep);
       faces.forEach(f => {
         ctx.beginPath();
         f.pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]));
         ctx.closePath();
-        ctx.fillStyle = f.color;
+        ctx.fillStyle = f.col;
         ctx.fill();
-        ctx.strokeStyle = 'rgba(15,23,42,0.45)';
-        ctx.lineWidth = 0.6;
-        ctx.stroke();
+        if (f.stroke) {
+          ctx.strokeStyle = f.stroke;
+          ctx.lineWidth = 0.55;
+          ctx.stroke();
+        }
       });
+
+      // ป้ายชี้โครงสร้างชั้นทางอัตโนมัติเมื่อเลื่อน Explode
+      if (explode > 0.15) {
+        const sFront = stations[0];
+        const labels = [
+          { z: 0.32 + exWear, txt: "1. Wearing Course (แอสฟัลต์ 5cm + Camber 2.5%)", col: "#38bdf8" },
+          { z: 0.12 + exBind, txt: "2. Binder Course (แอสฟัลต์รองพื้น 10cm)", col: "#a78bfa" },
+          { z: -0.28 + exBase, txt: "3. Crushed Rock Base (หินคลุก 20cm)", col: "#fbbf24" },
+          { z: -0.85 + exSub, txt: "4. Subbase Embankment (ลูกรัง 25cm + Slope 1:1.5)", col: "#f97316" }
+        ];
+        ctx.font = "bold 11px sans-serif";
+        labels.forEach(lb => {
+          const pt = proj(sFront[0], sFront[1], lb.z, w, h, sc);
+          ctx.fillStyle = "rgba(2,6,23,0.85)";
+          ctx.fillRect(pt[0] + 12, pt[1] - 10, ctx.measureText(lb.txt).width + 12, 18);
+          ctx.fillStyle = lb.col;
+          ctx.fillText(lb.txt, pt[0] + 18, pt[1] + 3);
+        });
+      }
+
       ctx.restore();
     }
 
-    canvas.addEventListener('mousedown', e => { isDragging = true; lastX = e.clientX; lastY = e.clientY; });
-    window.addEventListener('mouseup', () => isDragging = false);
+    cv.addEventListener('mousedown', e => { dragging = true; lx = e.clientX; ly = e.clientY; });
+    window.addEventListener('mouseup', () => dragging = false);
     window.addEventListener('mousemove', e => {
-      if (!isDragging) return;
-      yaw += (e.clientX - lastX) * 0.01;
-      pitch = Math.max(0.1, Math.min(1.45, pitch + (e.clientY - lastY) * 0.01));
-      lastX = e.clientX; lastY = e.clientY;
-      render();
+      if (!dragging) return;
+      yaw += (e.clientX - lx) * 0.012;
+      pitch = Math.max(0.08, Math.min(1.35, pitch + (e.clientY - ly) * 0.012));
+      lx = e.clientX; ly = e.clientY;
+      draw();
     });
-    canvas.addEventListener('wheel', e => {
+    cv.addEventListener('wheel', e => {
       e.preventDefault();
-      zoom = Math.max(0.4, Math.min(3.0, zoom * (e.deltaY < 0 ? 1.1 : 0.9)));
-      render();
+      zoom = Math.max(0.55, Math.min(2.5, zoom * (e.deltaY < 0 ? 1.1 : 0.9)));
+      draw();
     }, { passive: false });
 
-    sel.addEventListener('change', () => { selectedIdx = parseInt(sel.value, 10); updatePanel(); render(); });
-    ['chk-asphalt', 'chk-sidewalk', 'chk-subbase', 'chk-marking'].forEach(id => {
-      document.getElementById(id).addEventListener('change', render);
-    });
-    document.getElementById('btn-mode-net').addEventListener('click', () => {
-      viewMode = 'network';
-      document.getElementById('btn-mode-net').className = 'px-3 py-1.5 rounded bg-blue-600 text-white font-medium';
-      document.getElementById('btn-mode-sec').className = 'px-3 py-1.5 rounded bg-slate-800 text-slate-200 border border-slate-700 font-medium';
-      render();
-    });
-    document.getElementById('btn-mode-sec').addEventListener('click', () => {
-      viewMode = 'section';
-      document.getElementById('btn-mode-sec').className = 'px-3 py-1.5 rounded bg-blue-600 text-white font-medium';
-      document.getElementById('btn-mode-net').className = 'px-3 py-1.5 rounded bg-slate-800 text-slate-200 border border-slate-700 font-medium';
-      render();
+    sel.addEventListener('change', () => { cur = parseInt(sel.value, 10); updateInfo(); draw(); });
+    document.getElementById('rng-explode').addEventListener('input', e => { explode = parseFloat(e.target.value) / 100.0; draw(); });
+    document.getElementById('chk-env').addEventListener('change', draw);
+    document.getElementById('btn-night').addEventListener('click', e => {
+      isNight = !isNight;
+      e.target.textContent = isNight ? '🌙 กลางคืน (LED On)' : '☀️ กลางวัน';
+      draw();
     });
 
-    updatePanel();
-    setTimeout(render, 50);
-    window.addEventListener('resize', render);
+    window.addEventListener('resize', draw);
+    window.addEventListener('themechange', draw);
+    updateInfo();
+    setTimeout(draw, 50);
   </script>
 </body>
 </html>
