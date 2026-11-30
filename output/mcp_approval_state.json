@@ -1,0 +1,23 @@
+{
+  "status": "COMPLETED_3D_GENERATION",
+  "approval_token": "APPROVE-CMU-8E29DAEB0B",
+  "target_corridors": [
+    "CMU-RD-01",
+    "CMU-RD-02",
+    "CMU-RD-03",
+    "CMU-RD-04",
+    "CMU-RD-05",
+    "CMU-RD-06",
+    "CMU-RD-07",
+    "CMU-RD-08",
+    "CMU-RD-09",
+    "CMU-RD-10",
+    "CMU-RD-11",
+    "CMU-RD-12",
+    "CMU-RD-13",
+    "CMU-RD-14",
+    "CMU-RD-15",
+    "CMU-RD-16"
+  ],
+  "custom_lane_width_m": 3.5
+}

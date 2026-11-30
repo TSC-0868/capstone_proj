@@ -4,6 +4,16 @@
 
 ---
 
+## 2026-11-30 (Update 7 — สร้าง MCP Server `mcp_road_geobim_server.py` และระบบ 3D Real-Route Fly-Through ตามแนวถนนจริง)
+- **สร้าง `mcp_road_geobim_server.py` (Model Context Protocol Server มาตรฐาน JSON-RPC 2.0):**
+  - รองรับ 3 Tools หลัก: `list_cmu_corridors`, `analyze_road_plan` (ออกรหัส `approval_token` และสรุปสเปกถามผู้ใช้), และ `generate_road_3d` (มีระบบล็อก **Human-in-the-Loop Gate** บล็อกการสร้างโมเดลทันทีหาก `user_confirmed=False`)
+- **อัปเกรด 3D GeoBIM Viewer ให้ปั้นโมเดล LOD 350 วิ่งตามแนวเส้นทางพิกัดจริง (`EPSG:32647` Real GIS Alignment):**
+  - เชื่อมเซกเมนต์ถนนทั้ง 16 สายใน มช. ให้เป็นเส้นทางต่อเนื่อง (`linemerge` + `Chaikin Smooth Spline`) และดึงโครงสร้างถนน 3D 7 ชั้นวิ่งไปตามแนวพิกัดจริง (`Sta. 0+000` ถึงปลายทาง เช่น `ถนน 4 เขลางค์` 880.24 ม.)
+  - เพิ่มระบบ **`▶️ วิ่งตามเส้นทางจริง (Auto-Drive Fly-Through)`** พร้อมแผนที่เรดาร์ **2D GIS Route Mini-Map** มุมขวาบน แสดงตำแหน่งกล้องและพิกัด UTM (`East / North`) แบบเรียลไทม์ขณะวิ่งไปตามโค้งถนนจริง
+  - มีปุ่มสลับ **`🎥 มุมมองวิ่งตามถนน (Drive View)`** และ **`🗺️ มุมมองทั้งสายทาง (Full Route 3D Bird's-Eye View)`**
+
+---
+
 ## 2026-11-30 (Update 6 — อัปเกรดโมเดลถนน 3D ความสมจริงสูงระดับวิศวกรรมทาง LOD 350)
 - **อัปเกรด `generate_road_3d.py` และโมเดล 3D (`.ifc`, `.glb`, `.obj`) เป็นความละเอียด LOD 350:**
   - ปรับแนวเส้นถนนด้วย **Chaikin Smooth Spline** ให้โค้งเนียนตามแนวถนนจริง
