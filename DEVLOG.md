@@ -20,11 +20,10 @@
 ---
 
 ## 2026-11-30 (Update 1 — ตั้งค่าโปรเจกต์เริ่มต้น)
-- **ตรวจสอบสิทธิ์ GitHub Repository:**
-  - ทดสอบเชื่อมต่อไปยัง `https://github.com/TSC-0868/Project_capstone.git` พบว่า Remote ตอบกลับ `HTTP 404` (คาดว่าเป็น Private Repo และยังไม่ได้ Sign-in Git Credential ในเครื่องนี้ รวมถึงยังไม่ได้ติดตั้ง `gh` CLI และยังไม่ได้ตั้งค่า `git config user.name / user.email`)
+- **เชื่อมต่อ GitHub Repository สำเร็จ:**
+  - ผูก Remote `origin` เข้ากับ `https://github.com/TSC-0868/capstone_proj.git` และยืนยันตัวตนผ่าน Git Credential Manager เรียบร้อย (สามารถ Auto-commit & Push ความคืบหน้าขึ้น GitHub ได้ทุกครั้ง)
 - **ตั้งค่า Local Workspace:**
   - สร้างไฟล์ `README.md`, `ARCHITECTURE.md`, และ `DEVLOG.md` เพื่อวางโครงโปรเจกต์ Road GeoBIM MCP
-  - เตรียม Local Git repository พร้อมผูก Remote `origin` ไปยัง `https://github.com/TSC-0868/Project_capstone.git`
 - **สิ่งที่รอการตัดสินใจจากผู้ใช้ (Next Steps):**
   1. ยืนยันการ Login GitHub / ตั้งค่า `git user.name` & `user.email` เพื่อ Push โค้ดขึ้น Remote
   2. เลือกรูปแบบไฟล์แบบถนนตั้งต้น (`.dxf`, `.geojson`/`.shp`, `LandXML`, หรือ `PDF`)
