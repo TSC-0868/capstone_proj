@@ -18,6 +18,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import geopandas as gpd
+from pyproj import Transformer
 from shapely.ops import linemerge
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -53,6 +54,47 @@ def build_campus_3d_json() -> dict:
     bounds = gdf_b.total_bounds
     ox = float((bounds[0] + bounds[2]) / 2.0)
     oy = float((bounds[1] + bounds[3]) / 2.0)
+
+    # คำนวณพิกัด Esri World Imagery Satellite Tiles (Zoom 16) แปลงเป็นเมตริก EPSG:32647 แบบเป๊ะทุกพิกเซล
+    to_4326 = Transformer.from_crs("EPSG:32647", "EPSG:4326", always_xy=True)
+    to_32647 = Transformer.from_crs("EPSG:4326", "EPSG:32647", always_xy=True)
+
+    def lonlat_to_tile(lon, lat, z):
+        n = 2 ** z
+        xt = int((lon + 180.0) / 360.0 * n)
+        lat_rad = math.radians(lat)
+        yt = int((1.0 - math.asinh(math.tan(lat_rad)) / math.pi) / 2.0 * n)
+        return xt, yt
+
+    def tile_to_lonlat(xt, yt, z):
+        n = 2 ** z
+        lon = xt / n * 360.0 - 180.0
+        lat_rad = math.atan(math.sinh(math.pi * (1.0 - 2.0 * yt / n)))
+        lat = math.degrees(lat_rad)
+        return lon, lat
+
+    min_lon, min_lat = to_4326.transform(bounds[0] - 250, bounds[1] - 250)
+    max_lon, max_lat = to_4326.transform(bounds[2] + 250, bounds[3] + 250)
+    zoom_lvl = 16
+    tx_min, ty_max = lonlat_to_tile(min_lon, min_lat, zoom_lvl)
+    tx_max, ty_min = lonlat_to_tile(max_lon, max_lat, zoom_lvl)
+
+    satellite_tiles = []
+    for tx in range(tx_min, tx_max + 1):
+        for ty in range(ty_min, ty_max + 1):
+            w_lon, n_lat = tile_to_lonlat(tx, ty, zoom_lvl)
+            e_lon, s_lat = tile_to_lonlat(tx + 1, ty + 1, zoom_lvl)
+            x0, y0 = to_32647.transform(w_lon, s_lat)
+            x1, y1 = to_32647.transform(e_lon, n_lat)
+            satellite_tiles.append(
+                {
+                    "url": f"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{zoom_lvl}/{ty}/{tx}",
+                    "x0": round(x0 - ox, 2),
+                    "y0": round(y0 - oy, 2),
+                    "x1": round(x1 - ox, 2),
+                    "y1": round(y1 - oy, 2),
+                }
+            )
 
     b_coords = list(gdf_b.geometry.iloc[0].exterior.coords)
     boundary_pts = [[round(x - ox, 2), round(y - oy, 2)] for x, y in b_coords]
@@ -131,6 +173,7 @@ def build_campus_3d_json() -> dict:
         "crs": "EPSG:32647 (WGS 84 / UTM zone 47N)",
         "ox": round(ox, 2),
         "oy": round(oy, 2),
+        "satellite_tiles": satellite_tiles,
         "boundary": boundary_pts,
         "bg_roads": bg_roads,
         "corridors": corridors,
