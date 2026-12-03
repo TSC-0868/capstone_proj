@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>วิดีโอเดโมโปรเจกต์จบ — Solar Rooftop GeoBIM + MCP (พร้อมเสียงพากย์)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #080d1a;
+      --card: #111827;
+      --content: #162033;
+      --border: #263449;
+      --card-border: #1e293b;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --link: #38bdf8;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+    body { line-height: 1.65; -webkit-font-smoothing: antialiased; }
+
+    .tint-primary {
+      background: color-mix(in srgb, var(--primary) 14%, var(--card));
+      border-color: color-mix(in srgb, var(--primary) 38%, var(--border));
+    }
+
+    input[type="range"].video-scrubber {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].video-scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid var(--card);
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.7);
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.45), 0 0 40px rgba(16, 185, 129, 0.25); transform: scale(1); }
+      50% { box-shadow: 0 0 32px rgba(59, 130, 246, 0.75), 0 0 60px rgba(16, 185, 129, 0.4); transform: scale(1.03); }
+    }
+    .epic-cta {
+      animation: glowPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes eqBar {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    .eq-1 { animation: eqBar 0.55s ease-in-out infinite; }
+    .eq-2 { animation: eqBar 0.42s ease-in-out infinite 0.1s; }
+    .eq-3 { animation: eqBar 0.62s ease-in-out infinite 0.2s; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] m-0 p-0">
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-4 min-w-0">
+
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="px-2.5 py-0.5 rounded-full border tint-primary text-[var(--link)] font-bold">🔊 เดโมพร้อมเสียงพากย์ &amp; ซาวด์เอฟเฟกต์ (48 วิ)</span>
+          <span class="text-[var(--muted-foreground)] font-medium">Solar Rooftop GeoBIM + MCP • คณะวิศวะ มช.</span>
+        </div>
+        <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">
+          ดูภาพจริงทั้งสายพาน: จากภาพดาวเทียมฟรี → สู่โมเดล Revit 3D + BOQ
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs shrink-0">
+        <a href="slides.html" class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 font-semibold no-underline">
+          📑 ดูสไลด์ 4 ไอเดีย
+        </a>
+        <button id="muteBtn" onclick="toggleMute()" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] font-semibold cursor-pointer">
+          🔊 เสียง: เปิด
+        </button>
+        <button id="speedBtn" onclick="cycleSpeed()" class="px-2.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] font-mono font-bold cursor-pointer">
+          1.0x
+        </button>
+        <button onclick="replayVideo()" class="px-2.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] font-semibold cursor-pointer">
+          ↺
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Cinema Video Player Card -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden shadow-xl">
+      <!-- 16:9 Canvas Stage -->
+      <div class="relative w-full bg-[#070c18] aspect-[16/9] overflow-hidden select-none">
+        <canvas id="videoCanvas" onclick="handleStageClick()" class="w-full h-full block cursor-pointer"></canvas>
+
+        <!-- Top-Left Live Scene Badge -->
+        <div class="absolute top-3 left-3 flex items-center gap-2 px-3 py-1 rounded-full bg-[#0f172a]/85 border border-white/15 text-xs font-bold text-white backdrop-blur-sm pointer-events-none">
+          <span id="recDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="sceneBadge">ฉาก 1/6 • QGIS ดึงภาพดาวเทียมฟรี</span>
+        </div>
+
+        <!-- Top-Right Owner Badge + Live Audio EQ -->
+        <div class="absolute top-3 right-3 flex items-center gap-2 pointer-events-none">
+          <div id="eqIndicator" class="hidden items-end gap-0.5 h-4 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40">
+            <span class="w-0.5 bg-emerald-400 rounded-full eq-1"></span>
+            <span class="w-0.5 bg-emerald-400 rounded-full eq-2"></span>
+            <span class="w-0.5 bg-emerald-400 rounded-full eq-3"></span>
+          </div>
+          <div id="ownerBadge" class="px-3 py-1 rounded-full bg-[#0f172a]/85 border border-sky-400/40 text-xs font-bold text-sky-300 backdrop-blur-sm">
+            เพื่อน 2 (QGIS)
+          </div>
+        </div>
+
+        <!-- Epic Intro Start Overlay (Unlocks Audio on Mobile/LINE!) -->
+        <div id="startOverlay" onclick="startWithSound()" class="absolute inset-0 bg-gradient-to-t from-[#060b16]/95 via-[#060b16]/70 to-[#060b16]/55 flex flex-col items-center justify-center gap-4 p-4 text-center cursor-pointer z-20">
+          <div class="space-y-1.5 max-w-lg">
+            <div class="inline-block px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/40 text-sky-300 text-xs font-bold tracking-wide">
+              CAPSTONE DEMO • BIM + GEOAI + MCP
+            </div>
+            <div class="text-xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Solar Rooftop 3D อัตโนมัติ งบ 0 บาท
+            </div>
+            <div class="text-xs sm:text-sm text-slate-300">
+              เปิดเสียงมือถือแล้วกดปุ่มด้านล่าง เพื่อดูวิดีโอจำลองพร้อมเสียงพากย์และซาวด์เอฟเฟกต์
+            </div>
+          </div>
+          <button class="epic-cta inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-emerald-500 text-white font-extrabold text-sm sm:text-base border border-white/25 cursor-pointer">
+            <span class="text-lg">▶</span>
+            <span>เริ่มเล่นพร้อมเสียงพากย์ 🔊</span>
+          </button>
+        </div>
+
+        <!-- Center Pause Overlay -->
+        <div id="pauseOverlay" onclick="togglePlay()" class="hidden absolute inset-0 bg-black/40 flex items-center justify-center cursor-pointer z-10">
+          <div class="w-16 h-16 rounded-full bg-white/95 text-slate-900 flex items-center justify-center shadow-2xl text-2xl pl-1">
+            ▶
+          </div>
+        </div>
+
+        <!-- Cinema Subtitle Bar -->
+        <div class="absolute bottom-3 inset-x-3 sm:inset-x-6 flex justify-center pointer-events-none">
+          <div id="subtitleBar" class="px-4 py-2 rounded-xl bg-[#070c18]/90 border border-white/15 text-white text-xs sm:text-sm font-medium text-center max-w-3xl shadow-lg backdrop-blur-sm">
+            กดปุ่ม “เริ่มเล่นพร้อมเสียงพากย์” เพื่อรับชมเดโมเต็มรูปแบบ
+          </div>
+        </div>
+      </div>
+
+      <!-- Video Controls & Scrubber -->
+      <div class="p-3.5 sm:p-4 bg-[var(--card)] border-t border-[var(--card-border)] space-y-3">
+        <div class="flex items-center gap-3">
+          <button id="playPauseBtn" onclick="togglePlay()" class="w-10 h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-sm flex items-center justify-center hover:opacity-90 shrink-0 cursor-pointer">
+            ▶
+          </button>
+
+          <div class="flex-1 flex flex-col gap-1 min-w-0">
+            <input id="scrubber" type="range" min="0" max="48" step="0.05" value="0" oninput="onScrub(this.value)" class="w-full video-scrubber" />
+            <div class="flex items-center justify-between text-xs font-mono text-[var(--muted-foreground)]">
+              <span id="timeCurrent">00:00</span>
+              <span id="chapterHint" class="font-sans font-semibold text-[var(--foreground)] truncate px-2">1. ภาพดาวเทียม</span>
+              <span>00:48</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Clickable Chapter Buttons -->
+        <div id="chapterStrip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- Quick 3-Person Role Strip -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+      <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+        <div class="font-bold text-[var(--link)]">1. เพื่อน 2 (QGIS)</div>
+        <div class="text-[var(--muted-foreground)] mt-0.5">ดึงภาพดาวเทียมฟรี + กดดัดมุมฉากเว้นขอบ 1 ม. ไม่ต้องซ่อมถนนใต้ต้นไม้</div>
+      </div>
+      <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+        <div class="font-bold text-[var(--primary)]">2. เรา (AI + MCP + Basic MEP)</div>
+        <div class="text-[var(--muted-foreground)] mt-0.5">AI ระบายสีแยกหลังคา/แอร์ + MCP คำนวณแผง/kW/Inverter แบบไม่หลอน</div>
+      </div>
+      <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+        <div class="font-bold text-[var(--success)]">3. เพื่อน 3 (Revit 3D)</div>
+        <div class="text-[var(--muted-foreground)] mt-0.5">ขึ้นตึก 3D + วางแผง/ตู้ไฟ/รางสายไฟ + จำลองแดด + กดออก BOQ อัตโนมัติ</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const SCENE_LEN = 8; // 8 seconds per scene so neural Thai voiceover breathes cleanly
+    const DURATION = SCENE_LEN * 6; // 48 seconds total
+
+    const CHAPTERS = [
+      {
+        start: 0, end: 8,
+        audio: "audio/scene1.mp3",
+        short: "1. ภาพดาวเทียม",
+        badge: "ฉาก 1/6 • QGIS ดึงภาพดาวเทียมฟรี",
+        owner: "เพื่อน 2 (QGIS)",
+        subtitle: "“ลืมการบินโดรนหลักแสน และการนั่งวาดมือเป็นวันไปได้เลย นี่คือภาพดาวเทียมฟรีคณะวิศวะ มช. เห็นหลังคาชัดเป๊ะ ไม่มีต้นไม้บัง!”"
+      },
+      {
+        start: 8, end: 16,
+        audio: "audio/scene2.mp3",
+        short: "2. AI สแกนแยกของ",
+        badge: "ฉาก 2/6 • AI แยกหลังคา & สิ่งกีดขวาง",
+        owner: "เรา (AI + Human Gate)",
+        subtitle: "“ส่งต่อให้ AI สแกนแยกพื้นที่ว่างสีเขียว และกั้นแอร์กับแทงก์น้ำสีแดงอัตโนมัติ พร้อมด่านคนตรวจความมั่นใจก่อนผ่านทุกครั้ง!”"
+      },
+      {
+        start: 16, end: 24,
+        audio: "audio/scene3.mp3",
+        short: "3. QGIS ดัดเส้น 90°",
+        badge: "ฉาก 3/6 • QGIS ดัดมุมฉาก + เว้นขอบ 1 ม.",
+        owner: "เพื่อน 2 (QGIS)",
+        subtitle: "“QGIS ดัดมุมตึกให้ฉาก 90 องศา หดขอบกันตก 1 เมตร เจาะรูหลบสิ่งกีดขวาง จบงานคลีน ไม่ต้องซ่อมเส้นมือ!”"
+      },
+      {
+        start: 24, end: 32,
+        audio: "audio/scene4.mp3",
+        short: "4. MCP จัดเรียงแผง",
+        badge: "ฉาก 4/6 • MCP + Python คำนวณ & วางแผง",
+        owner: "เรา (MCP + Python)",
+        subtitle: "“ไฮไลต์เด็ด! สั่งงานผ่าน MCP โค้ดคำนวณและจัดเรียงแผงโซลาร์ 48 แผ่นลงช่องว่างให้ทันที แม่นยำ 100% ไม่มีหลอน!”"
+      },
+      {
+        start: 32, end: 40,
+        audio: "audio/scene5.mp3",
+        short: "5. Revit 3D + แดด",
+        badge: "ฉาก 5/6 • Revit 3D + Basic MEP + Sun Path",
+        owner: "เพื่อน 3 (Revit)",
+        subtitle: "“โยนเข้า Revit ดึงตึก 3 มิติ วางแผง ตู้แปลงไฟ เดินรางสายไฟลงตู้หลัก พร้อมจำลองเงาแสงแดดจริงตั้งแต่เช้ายันเย็น!”"
+      },
+      {
+        start: 40, end: 48,
+        audio: "audio/scene6.mp3",
+        short: "6. BOQ & เทียบเวลา",
+        badge: "ฉาก 6/6 • วันสอบจบ: BOQ + เทียบเวลา + SOP",
+        owner: "ทั้ง 3 คน (สรุปผล)",
+        subtitle: "“ปิดจ๊อบวันสอบจบ! กดออกตารางงบอัตโนมัติ ลดเวลาทำงานจากหลายชั่วโมงเหลือไม่กี่นาที งบ 0 บาท โคตรเท่ และใช้งานได้จริง!”"
+      }
+    ];
+
+    const canvas = document.getElementById("videoCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let currentTime = 0;
+    let isPlaying = false;
+    let hasStarted = false;
+    let isMuted = false;
+    let speed = 1.0;
+    let lastTs = null;
+    let lastChapterIdx = -1;
+    let lastPanelTick = 0;
+
+    // ==================== AUDIO ENGINE (NEURAL MP3 + PROCEDURAL CINEMATIC SFX) ====================
+    let audioCtx = null;
+    let bgmGain = null;
+    let bgmStarted = false;
+    const voiceTracks = CHAPTERS.map(ch => {
+      const a = new Audio(ch.audio);
+      a.preload = "auto";
+      return a;
+    });
+
+    function initAudioEngine() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      if (audioCtx && !bgmStarted) {
+        bgmStarted = true;
+        // Subtle, sleek Keynote ambient synth pad (low volume behind voice)
+        bgmGain = audioCtx.createGain();
+        bgmGain.gain.value = isMuted ? 0 : 0.055;
+        bgmGain.connect(audioCtx.destination);
+
+        const freqs = [110, 164.81, 220, 277.18]; // A2 major ambient chord
+        freqs.forEach((f, i) => {
+          const osc = audioCtx.createOscillator();
+          const filter = audioCtx.createBiquadFilter();
+          osc.type = i % 2 === 0 ? "sine" : "triangle";
+          osc.frequency.value = f;
+          filter.type = "lowpass";
+          filter.frequency.value = 420;
+          osc.connect(filter);
+          filter.connect(bgmGain);
+          osc.start();
+        });
+      }
+    }
+
+    function playSFX(type) {
+      if (isMuted || !audioCtx || audioCtx.state !== "running") return;
+      const now = audioCtx.currentTime;
+
+      if (type === "whoosh") {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(160, now);
+        osc.frequency.exponentialRampToValueAtTime(55, now + 0.35);
+        g.gain.setValueAtTime(0.16, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+        osc.connect(g); g.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 0.4);
+      } else if (type === "laser") {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(320, now);
+        osc.frequency.linearRampToValueAtTime(680, now + 0.45);
+        g.gain.setValueAtTime(0.035, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+        osc.connect(g); g.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 0.52);
+      } else if (type === "tick") {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(880, now);
+        osc.frequency.exponentialRampToValueAtTime(440, now + 0.04);
+        g.gain.setValueAtTime(0.05, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        osc.connect(g); g.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 0.06);
+      } else if (type === "chime") {
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          g.gain.setValueAtTime(0.001, now + idx * 0.06);
+          g.gain.linearRampToValueAtTime(0.07, now + idx * 0.06 + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.7);
+          osc.connect(g); g.connect(audioCtx.destination);
+          osc.start(now + idx * 0.06); osc.stop(now + idx * 0.06 + 0.75);
+        });
+      }
+    }
+
+    function stopAllVoices() {
+      voiceTracks.forEach(a => {
+        a.pause();
+        a.currentTime = 0;
+      });
+      document.getElementById("eqIndicator").classList.add("hidden");
+      document.getElementById("eqIndicator").classList.remove("flex");
+    }
+
+    function playVoiceForChapter(chIdx, offsetSec = 0) {
+      stopAllVoices();
+      if (!isPlaying || isMuted || !hasStarted) return;
+      const track = voiceTracks[chIdx];
+      if (!track) return;
+      track.playbackRate = speed;
+      try {
+        track.currentTime = Math.max(0, Math.min(offsetSec, (track.duration || 8) - 0.1));
+      } catch (_) {}
+      track.play().then(() => {
+        document.getElementById("eqIndicator").classList.remove("hidden");
+        document.getElementById("eqIndicator").classList.add("flex");
+      }).catch(() => {});
+      track.onended = () => {
+        document.getElementById("eqIndicator").classList.add("hidden");
+        document.getElementById("eqIndicator").classList.remove("flex");
+      };
+    }
+
+    function startWithSound() {
+      hasStarted = true;
+      document.getElementById("startOverlay").classList.add("hidden");
+      initAudioEngine();
+      isPlaying = true;
+      document.getElementById("playPauseBtn").textContent = "⏸";
+      document.getElementById("pauseOverlay").classList.add("hidden");
+      lastChapterIdx = -1;
+      currentTime = 0;
+      playSFX("whoosh");
+      renderFrame();
+    }
+
+    function handleStageClick() {
+      if (!hasStarted) { startWithSound(); return; }
+      togglePlay();
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      document.getElementById("muteBtn").textContent = isMuted ? "🔇 เสียง: ปิด" : "🔊 เสียง: เปิด";
+      if (bgmGain) bgmGain.gain.value = isMuted ? 0 : 0.055;
+      if (isMuted) {
+        stopAllVoices();
+      } else if (isPlaying && hasStarted) {
+        const chIdx = Math.min(CHAPTERS.length - 1, Math.floor(currentTime / SCENE_LEN));
+        playVoiceForChapter(chIdx, currentTime - chIdx * SCENE_LEN);
+      }
+    }
+
+    // ==================== MATH & DRAWING HELPERS ====================
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t), 3);
+    const easeInOut = (t) => { t = clamp(t); return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
+
+    function fmtTime(sec) {
+      const s = Math.floor(sec);
+      return `00:${String(s).padStart(2, "0")}`;
+    }
+
+    function roundRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.roundRect(x, y, w, h, r);
+    }
+
+    function drawGrid(W, H) {
+      ctx.strokeStyle = "rgba(148,163,184,0.08)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    }
+
+    // ==================== 6 ANIMATED SCENES ====================
+    function drawScene1(W, H, p) {
+      const zoom = lerp(0.72, 1.0, easeOutCubic(p * 1.4));
+      ctx.save();
+      ctx.fillStyle = "#1c3124"; ctx.fillRect(0, 0, W, H);
+      ctx.translate(W / 2, H / 2); ctx.scale(zoom, zoom); ctx.translate(-W / 2, -H / 2);
+      ctx.fillStyle = "#243d2d"; ctx.fillRect(40, 40, W - 80, H - 80);
+      ctx.fillStyle = "#334155"; ctx.fillRect(0, H - 96, W, 56);
+      ctx.strokeStyle = "rgba(226,232,240,0.45)"; ctx.setLineDash([16, 12]); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, H - 68); ctx.lineTo(W, H - 68); ctx.stroke(); ctx.setLineDash([]);
+
+      [[130, 120, 44], [160, 400, 40], [820, 130, 46], [835, 380, 48], [115, 260, 34]].forEach(([tx, ty, tr]) => {
+        ctx.fillStyle = "#14532d"; ctx.beginPath(); ctx.arc(tx, ty, tr, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#166534"; ctx.beginPath(); ctx.arc(tx - 6, ty - 6, tr * 0.72, 0, Math.PI * 2); ctx.fill();
+      });
+
+      const rx = 240, ry = 105, rw = 480, rh = 280;
+      ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.fillRect(rx + 12, ry + 14, rw, rh);
+      ctx.fillStyle = "#94a3b8"; ctx.fillRect(rx, ry, rw, rh);
+      ctx.fillStyle = "#cbd5e1"; ctx.fillRect(rx + 14, ry + 14, rw - 28, rh - 28);
+
+      ctx.fillStyle = "#475569"; ctx.fillRect(rx + 56, ry + 48, 76, 52);
+      ctx.fillStyle = "#ffffff"; ctx.font = "bold 14px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("แอร์", rx + 94, ry + 79);
+
+      ctx.fillStyle = "#334155"; ctx.beginPath(); ctx.arc(rx + 382, ry + 78, 30, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ffffff"; ctx.fillText("แทงก์น้ำ", rx + 382, ry + 83);
+
+      ctx.fillStyle = "#38bdf8"; ctx.fillRect(rx + 195, ry + 178, 108, 56);
+      ctx.fillStyle = "#0f172a"; ctx.fillText("ช่องแสง", rx + 249, ry + 211);
+
+      const rulerAlpha = easeOutCubic((p - 0.25) * 2.5);
+      if (rulerAlpha > 0) {
+        ctx.globalAlpha = rulerAlpha;
+        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(rx, ry - 20); ctx.lineTo(rx + rw, ry - 20); ctx.stroke();
+        ctx.fillStyle = "#0c4a6e"; roundRect(ctx, rx + rw / 2 - 75, ry - 34, 150, 26, 13); ctx.fill();
+        ctx.fillStyle = "#e0f2fe"; ctx.font = "bold 13px sans-serif";
+        ctx.fillText("กว้าง 24.0 เมตรจริง", rx + rw / 2, ry - 17);
+
+        ctx.beginPath(); ctx.moveTo(rx - 22, ry); ctx.lineTo(rx - 22, ry + rh); ctx.stroke();
+        ctx.fillStyle = "#0c4a6e"; roundRect(ctx, rx - 94, ry + rh / 2 - 14, 118, 26, 13); ctx.fill();
+        ctx.fillStyle = "#e0f2fe"; ctx.fillText("ลึก 16.0 ม.", rx - 35, ry + rh / 2 + 4);
+      }
+      ctx.restore();
+    }
+
+    function drawScene2(W, H, p) {
+      ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, W, H); drawGrid(W, H);
+      const rx = 240, ry = 105, rw = 480, rh = 280;
+      const scanP = easeInOut(clamp(p / 0.62));
+      const scanX = rx + rw * scanP;
+
+      ctx.fillStyle = "#64748b"; ctx.fillRect(rx, ry, rw, rh);
+      ctx.fillStyle = "#94a3b8"; ctx.fillRect(rx + 14, ry + 14, rw - 28, rh - 28);
+      ctx.fillStyle = "#475569"; ctx.fillRect(rx + 56, ry + 48, 76, 52);
+      ctx.fillStyle = "#334155"; ctx.beginPath(); ctx.arc(rx + 382, ry + 78, 30, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#0284c7"; ctx.fillRect(rx + 195, ry + 178, 108, 56);
+
+      ctx.save();
+      ctx.beginPath(); ctx.rect(rx - 10, ry - 10, (scanX - rx) + 10, rh + 20); ctx.clip();
+      ctx.fillStyle = "rgba(34,197,94,0.38)"; ctx.strokeStyle = "#4ade80"; ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(rx + 4, ry + 2); ctx.lineTo(rx + rw - 3, ry - 2);
+      ctx.lineTo(rx + rw + 3, ry + rh - 4); ctx.lineTo(rx - 2, ry + rh + 2);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = "rgba(239,68,68,0.75)"; ctx.strokeStyle = "#fca5a5"; ctx.lineWidth = 2.5;
+      ctx.fillRect(rx + 52, ry + 44, 84, 60); ctx.strokeRect(rx + 52, ry + 44, 84, 60);
+      ctx.beginPath(); ctx.arc(rx + 382, ry + 78, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillRect(rx + 191, ry + 174, 116, 64); ctx.strokeRect(rx + 191, ry + 174, 116, 64);
+      ctx.restore();
+
+      if (p < 0.65) {
+        const grad = ctx.createLinearGradient(scanX - 40, 0, scanX + 8, 0);
+        grad.addColorStop(0, "rgba(56,189,248,0)"); grad.addColorStop(1, "rgba(56,189,248,0.8)");
+        ctx.fillStyle = grad; ctx.fillRect(scanX - 40, ry - 16, 48, rh + 32);
+        ctx.strokeStyle = "#7dd3fc"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(scanX, ry - 18); ctx.lineTo(scanX, ry + rh + 18); ctx.stroke();
+      }
+
+      ctx.fillStyle = "#1e293b"; roundRect(ctx, 275, 52, 410, 32, 16); ctx.fill();
+      ctx.font = "bold 13px sans-serif"; ctx.textAlign = "center";
+      ctx.fillStyle = "#86efac"; ctx.fillText("■ สีเขียว = หลังคาว่าง", 390, 73);
+      ctx.fillStyle = "#fca5a5"; ctx.fillText("■ สีแดง = สิ่งกีดขวาง", 575, 73);
+
+      const gateP = easeOutCubic((p - 0.56) * 3);
+      if (gateP > 0) {
+        ctx.save(); ctx.globalAlpha = gateP;
+        const gy = lerp(430, 404, gateP);
+        ctx.fillStyle = "#064e3b"; ctx.strokeStyle = "#34d399"; ctx.lineWidth = 2;
+        roundRect(ctx, 290, gy, 380, 42, 12); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#ecfdf5"; ctx.font = "bold 14px sans-serif";
+        ctx.fillText("✓ Human-in-the-Loop Gate: Confidence 94% (ผ่าน)", 480, gy + 26);
+        ctx.restore();
+      }
+    }
+
+    function drawScene3(W, H, p) {
+      ctx.fillStyle = "#0a101f"; ctx.fillRect(0, 0, W, H); drawGrid(W, H);
+      const rx = 240, ry = 105, rw = 480, rh = 280;
+      const snapP = easeOutCubic(clamp(p / 0.32));
+      const setbackP = easeOutCubic(clamp((p - 0.28) / 0.35));
+      const dxfP = easeOutCubic(clamp((p - 0.68) / 0.25));
+
+      const wob = (1 - snapP) * 6;
+      ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(rx + wob, ry - wob); ctx.lineTo(rx + rw - wob, ry + wob);
+      ctx.lineTo(rx + rw + wob, ry + rh - wob); ctx.lineTo(rx - wob, ry + rh + wob);
+      ctx.closePath(); ctx.stroke();
+
+      if (snapP > 0.7) {
+        ctx.strokeStyle = "#facc15"; ctx.lineWidth = 2;
+        ctx.strokeRect(rx, ry, 14, 14); ctx.strokeRect(rx + rw - 14, ry, 14, 14);
+        ctx.strokeRect(rx, ry + rh - 14, 14, 14); ctx.strokeRect(rx + rw - 14, ry + rh - 14, 14, 14);
+      }
+
+      const pad = 26 * setbackP;
+      ctx.fillStyle = "rgba(14,165,233,0.22)"; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5;
+      ctx.setLineDash([8, 5]);
+      ctx.fillRect(rx + pad, ry + pad, rw - pad * 2, rh - pad * 2);
+      ctx.strokeRect(rx + pad, ry + pad, rw - pad * 2, rh - pad * 2);
+      ctx.setLineDash([]);
+
+      const obsPad = 8 * setbackP;
+      ctx.fillStyle = "#0a101f"; ctx.strokeStyle = "#f87171"; ctx.lineWidth = 2.2;
+      [
+        [rx + 56 - obsPad, ry + 48 - obsPad, 76 + obsPad * 2, 52 + obsPad * 2],
+        [rx + 352 - obsPad, ry + 48 - obsPad, 60 + obsPad * 2, 60 + obsPad * 2],
+        [rx + 195 - obsPad, ry + 178 - obsPad, 108 + obsPad * 2, 56 + obsPad * 2]
+      ].forEach(([ox, oy, ow, oh]) => { ctx.fillRect(ox, oy, ow, oh); ctx.strokeRect(ox, oy, ow, oh); });
+
+      if (setbackP > 0.5) {
+        ctx.fillStyle = "#422006"; ctx.strokeStyle = "#facc15";
+        roundRect(ctx, rx - 98, ry + 120, 90, 28, 14); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#fde047"; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText("เว้นขอบ 1 ม.", rx - 53, ry + 139);
+      }
+
+      if (dxfP > 0) {
+        ctx.save(); ctx.globalAlpha = dxfP;
+        ctx.fillStyle = "#0c4a6e"; ctx.strokeStyle = "#38bdf8";
+        roundRect(ctx, 290, 405, 380, 40, 12); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#e0f2fe"; ctx.font = "bold 14px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText("✓ Export: roof_usable.geojson + site_solar.dxf", 480, 430);
+        ctx.restore();
+      }
+    }
+
+    function drawScene4(W, H, p) {
+      ctx.fillStyle = "#090f1d"; ctx.fillRect(0, 0, W, H); drawGrid(W, H);
+      const lx = 36, ly = 72, lw = 385, lh = 355;
+      ctx.fillStyle = "#111827"; ctx.strokeStyle = "#334155"; ctx.lineWidth = 2;
+      roundRect(ctx, lx, ly, lw, lh, 14); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = "#1e293b"; roundRect(ctx, lx, ly, lw, 34, [14, 14, 0, 0]); ctx.fill();
+      ctx.fillStyle = "#a5b4fc"; ctx.font = "bold 13px monospace"; ctx.textAlign = "left";
+      ctx.fillText("MCP Agent • solar_geobim_server", lx + 16, ly + 22);
+
+      [
+        { t: 0.05, c: "#38bdf8", txt: "> analyze_roof_solar('ENG_BLDG_04')" },
+        { t: 0.16, c: "#94a3b8", txt: "CRS: EPSG:32647 (metric meters)" },
+        { t: 0.28, c: "#86efac", txt: "พื้นที่วางแผงสุทธิ: 268.4 ตร.ม." },
+        { t: 0.42, c: "#fde047", txt: "แผง 550W ที่ลงได้: 48 แผง" },
+        { t: 0.54, c: "#fde047", txt: "กำลังผลิตติดตั้ง: 26.4 kWp" },
+        { t: 0.65, c: "#fdba74", txt: "Inverter แนะนำ: 30 kW (1 เครื่อง)" },
+        { t: 0.76, c: "#c4b5fd", txt: "ระยะรางสายไฟ → MDB: 34.5 ม." }
+      ].forEach((ln, idx) => {
+        if (p >= ln.t) {
+          ctx.font = "bold 13px sans-serif";
+          ctx.fillStyle = ln.c;
+          ctx.fillText(ln.txt, lx + 18, ly + 66 + idx * 32);
+        }
+      });
+
+      if (p > 0.80) {
+        const clicked = p > 0.90;
+        ctx.fillStyle = clicked ? "#059669" : "#2563eb";
+        roundRect(ctx, lx + 18, ly + lh - 56, lw - 36, 38, 10); ctx.fill();
+        ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.font = "bold 14px sans-serif";
+        ctx.fillText(clicked ? "✓ สร้างไฟล์ panel_layout.dxf สำเร็จ!" : "▶ ยืนยันสร้างผังแผง 48 แผ่น (.DXF)", lx + lw / 2, ly + lh - 32);
+      }
+
+      const rx = 455, ry = 100, rw = 465, rh = 290;
+      ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2; ctx.strokeRect(rx, ry, rw, rh);
+      ctx.fillStyle = "rgba(14,165,233,0.14)"; ctx.strokeStyle = "#38bdf8"; ctx.setLineDash([6, 4]);
+      ctx.fillRect(rx + 22, ry + 22, rw - 44, rh - 44); ctx.strokeRect(rx + 22, ry + 22, rw - 44, rh - 44); ctx.setLineDash([]);
+
+      const obsBoxes = [
+        { x: rx + 46, y: ry + 42, w: 80, h: 58 },
+        { x: rx + 335, y: ry + 42, w: 68, h: 64 },
+        { x: rx + 184, y: ry + 170, w: 112, h: 64 }
+      ];
+      obsBoxes.forEach(o => {
+        ctx.fillStyle = "rgba(239,68,68,0.25)"; ctx.strokeStyle = "#f87171";
+        ctx.fillRect(o.x, o.y, o.w, o.h); ctx.strokeRect(o.x, o.y, o.w, o.h);
+      });
+
+      const panels = [];
+      const pw = 36, ph = 22, gx = 6, gy = 10;
+      for (let py = ry + 32; py + ph <= ry + rh - 28; py += ph + gy) {
+        for (let px = rx + 30; px + pw <= rx + rw - 30; px += pw + gx) {
+          const hit = obsBoxes.some(o => !(px + pw < o.x - 4 || px > o.x + o.w + 4 || py + ph < o.y - 4 || py > o.y + o.h + 4));
+          if (!hit) panels.push({ x: px, y: py });
+        }
+      }
+
+      const showCount = Math.floor(easeOutCubic(clamp((p - 0.15) / 0.68)) * panels.length);
+      if (isPlaying && showCount > lastPanelTick && showCount % 4 === 0) {
+        playSFX("tick");
+      }
+      lastPanelTick = showCount;
+
+      for (let i = 0; i < showCount; i++) {
+        const pn = panels[i];
+        ctx.fillStyle = "#1d4ed8"; ctx.strokeStyle = "#93c5fd"; ctx.lineWidth = 1.2;
+        ctx.fillRect(pn.x, pn.y, pw, ph); ctx.strokeRect(pn.x, pn.y, pw, ph);
+      }
+
+      ctx.fillStyle = "#1e3a8a"; ctx.strokeStyle = "#60a5fa";
+      roundRect(ctx, rx + rw - 175, ry - 36, 175, 28, 14); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#dbeafe"; ctx.textAlign = "center"; ctx.font = "bold 13px sans-serif";
+      ctx.fillText(`จัดเรียงแล้ว: ${showCount} แผง`, rx + rw - 87, ry - 17);
+    }
+
+    function drawScene5(W, H, p) {
+      const sunP = clamp((p - 0.46) / 0.52);
+      const grad = ctx.createLinearGradient(0, 0, 0, H);
+      grad.addColorStop(0, "#0b132b"); grad.addColorStop(1, "#1e293b");
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+
+      const extP = easeOutCubic(clamp(p / 0.28));
+      const mepP = easeOutCubic(clamp((p - 0.24) / 0.28));
+
+      const shadowShiftX = lerp(-65, 85, sunP);
+      ctx.fillStyle = "rgba(0,0,0,0.34)";
+      ctx.beginPath();
+      ctx.moveTo(220, 315); ctx.lineTo(480, 415); ctx.lineTo(740, 315);
+      ctx.lineTo(740 + shadowShiftX, 345); ctx.lineTo(480 + shadowShiftX, 455); ctx.lineTo(220 + shadowShiftX, 345);
+      ctx.closePath(); ctx.fill();
+
+      const bh = 115 * extP;
+      const topY = 215 - bh;
+
+      ctx.fillStyle = "#94a3b8"; ctx.strokeStyle = "#475569"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(220, topY + 100); ctx.lineTo(480, topY + 200); ctx.lineTo(480, 415); ctx.lineTo(220, 315); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = "#64748b";
+      ctx.beginPath(); ctx.moveTo(740, topY + 100); ctx.lineTo(480, topY + 200); ctx.lineTo(480, 415); ctx.lineTo(740, 315); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.beginPath(); ctx.moveTo(480, topY); ctx.lineTo(740, topY + 100); ctx.lineTo(480, topY + 200); ctx.lineTo(220, topY + 100); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      if (extP > 0.7) {
+        const drop = (1 - easeOutCubic((p - 0.18) * 4)) * 30;
+        [
+          [[460, topY + 34], [585, topY + 82], [550, topY + 98], [425, topY + 50]],
+          [[410, topY + 58], [535, topY + 106], [500, topY + 122], [375, topY + 74]],
+          [[360, topY + 82], [485, topY + 130], [450, topY + 146], [325, topY + 98]]
+        ].forEach(pts => {
+          ctx.fillStyle = "#1d4ed8"; ctx.strokeStyle = "#93c5fd"; ctx.lineWidth = 1.6;
+          ctx.beginPath(); pts.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y - drop) : ctx.lineTo(x, y - drop));
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+        });
+      }
+
+      if (mepP > 0) {
+        ctx.fillStyle = "#f97316"; ctx.strokeStyle = "#ffedd5"; ctx.lineWidth = 2;
+        roundRect(ctx, 595, topY + 115, 34, 26, 4); ctx.fill(); ctx.stroke();
+
+        ctx.strokeStyle = "#facc15"; ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(540, topY + 112); ctx.lineTo(595, topY + 128);
+        ctx.lineTo(612, topY + 141); ctx.lineTo(612, lerp(topY + 141, 355, mepP));
+        ctx.stroke();
+
+        if (mepP > 0.75) {
+          ctx.fillStyle = "#10b981"; ctx.strokeStyle = "#d1fae5"; ctx.lineWidth = 2;
+          roundRect(ctx, 592, 345, 42, 32, 4); ctx.fill(); ctx.stroke();
+          ctx.font = "bold 13px sans-serif"; ctx.textAlign = "left";
+          ctx.fillStyle = "#fdba74"; ctx.fillText("← ตู้แปลงไฟ (Inverter)", 642, topY + 132);
+          ctx.fillStyle = "#fde047"; ctx.fillText("← รางสายไฟ (Cable Tray)", 642, 295);
+          ctx.fillStyle = "#6ee7b7"; ctx.fillText("← ตู้ไฟหลัก (MDB)", 642, 366);
+        }
+      }
+
+      if (p > 0.44) {
+        ctx.strokeStyle = "rgba(250,204,21,0.35)"; ctx.lineWidth = 2; ctx.setLineDash([6, 6]);
+        ctx.beginPath(); ctx.arc(480, 260, 210, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke(); ctx.setLineDash([]);
+        const ang = lerp(Math.PI * 1.15, Math.PI * 1.85, sunP);
+        const sx = 480 + Math.cos(ang) * 210, sy = 260 + Math.sin(ang) * 210;
+        ctx.fillStyle = "rgba(250,204,21,0.28)"; ctx.beginPath(); ctx.arc(sx, sy, 24, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#fde047"; ctx.beginPath(); ctx.arc(sx, sy, 12, 0, Math.PI * 2); ctx.fill();
+        const hour = Math.round(lerp(9, 16, sunP));
+        ctx.fillStyle = "#0f172a"; ctx.strokeStyle = "#facc15";
+        roundRect(ctx, sx - 44, sy - 42, 88, 24, 12); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#fef08a"; ctx.textAlign = "center"; ctx.font = "bold 12px monospace";
+        ctx.fillText(`☀ ${String(hour).padStart(2, "0")}:00 น.`, sx, sy - 26);
+      }
+    }
+
+    function drawScene6(W, H, p) {
+      ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, W, H); drawGrid(W, H);
+      const nP = easeOutCubic(clamp(p / 0.5));
+      ctx.textAlign = "center"; ctx.fillStyle = "#f8fafc"; ctx.font = "bold 22px sans-serif";
+      ctx.fillText("สรุปผลงานวันสอบจบ • คณะวิศวกรรมศาสตร์ มช. (8–10 ตึก)", W / 2, 88);
+
+      [
+        { x: 64, label: "จำนวนแผงโซลาร์รวม", val: `${Math.round(384 * nP)} แผง`, sub: "ขนาด 550W / แผง", col: "#60a5fa" },
+        { x: 356, label: "กำลังผลิตติดตั้งรวม", val: `${(211.2 * nP).toFixed(1)} kWp`, sub: "พร้อมตาราง BOQ จาก Revit", col: "#34d399" },
+        { x: 648, label: "ต้นทุนภาพถ่าย & เครื่องมือ", val: "0 บาท", sub: "ไม่ใช้โดรน + คู่มือ SOP", col: "#facc15" }
+      ].forEach(k => {
+        ctx.fillStyle = "#111827"; ctx.strokeStyle = "#334155"; ctx.lineWidth = 2;
+        roundRect(ctx, k.x, 114, 248, 110, 16); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#94a3b8"; ctx.font = "bold 13px sans-serif"; ctx.fillText(k.label, k.x + 124, 142);
+        ctx.fillStyle = k.col; ctx.font = "bold 30px sans-serif"; ctx.fillText(k.val, k.x + 124, 184);
+        ctx.fillStyle = "#cbd5e1"; ctx.font = "12px sans-serif"; ctx.fillText(k.sub, k.x + 124, 208);
+      });
+
+      ctx.fillStyle = "#111827"; ctx.strokeStyle = "#334155";
+      roundRect(ctx, 64, 248, 832, 185, 16); ctx.fill(); ctx.stroke();
+      ctx.textAlign = "left"; ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 15px sans-serif";
+      ctx.fillText("เทียบเวลาทำงานจริง (8–10 ตึก): วาดมือแบบเดิม vs สายพาน AI + QGIS + MCP + Revit", 92, 282);
+
+      const barP = easeOutCubic(clamp((p - 0.2) / 0.42));
+      ctx.fillStyle = "#fca5a5"; ctx.font = "bold 13px sans-serif";
+      ctx.fillText("วิธีวาดมือแบบเดิม (~6–8 ชั่วโมง)", 92, 316);
+      ctx.fillStyle = "#1e293b"; roundRect(ctx, 92, 326, 760, 24, 8); ctx.fill();
+      ctx.fillStyle = "#ef4444"; roundRect(ctx, 92, 326, 720 * barP, 24, 8); ctx.fill();
+
+      ctx.fillStyle = "#86efac";
+      ctx.fillText("สายพานของเรา (AI + QGIS + MCP + Revit) (~25 นาที • เร็วขึ้น ~15 เท่า!)", 92, 378);
+      ctx.fillStyle = "#1e293b"; roundRect(ctx, 92, 388, 760, 24, 8); ctx.fill();
+      ctx.fillStyle = "#10b981"; roundRect(ctx, 92, 388, 68 * barP, 24, 8); ctx.fill();
+    }
+
+    // ==================== MAIN RENDER LOOP ====================
+    function renderFrame() {
+      const dpr = window.devicePixelRatio || 1;
+      const W = 960, H = 540;
+      if (canvas.width !== W * dpr || canvas.height !== H * dpr) {
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+      }
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      const chIdx = Math.min(CHAPTERS.length - 1, Math.floor(currentTime / SCENE_LEN));
+      const localP = clamp((currentTime - chIdx * SCENE_LEN) / SCENE_LEN);
+
+      if (chIdx === 0) drawScene1(W, H, localP);
+      else if (chIdx === 1) drawScene2(W, H, localP);
+      else if (chIdx === 2) drawScene3(W, H, localP);
+      else if (chIdx === 3) drawScene4(W, H, localP);
+      else if (chIdx === 4) drawScene5(W, H, localP);
+      else drawScene6(W, H, localP);
+
+      ctx.restore();
+
+      document.getElementById("scrubber").value = currentTime.toFixed(2);
+      document.getElementById("timeCurrent").textContent = fmtTime(currentTime);
+
+      if (chIdx !== lastChapterIdx) {
+        lastChapterIdx = chIdx;
+        lastPanelTick = 0;
+        const ch = CHAPTERS[chIdx];
+        document.getElementById("sceneBadge").textContent = ch.badge;
+        document.getElementById("ownerBadge").textContent = ch.owner;
+        if (hasStarted) {
+          document.getElementById("subtitleBar").textContent = ch.subtitle;
+          if (chIdx === 1) playSFX("laser");
+          else if (chIdx === 5) playSFX("chime");
+          else playSFX("whoosh");
+          playVoiceForChapter(chIdx, currentTime - chIdx * SCENE_LEN);
+        }
+        document.getElementById("chapterHint").textContent = ch.short;
+        renderChapterButtons(chIdx);
+      }
+    }
+
+    function renderChapterButtons(activeIdx) {
+      document.getElementById("chapterStrip").innerHTML = CHAPTERS.map((ch, idx) => `
+        <button onclick="jumpChapter(${idx})" class="p-2 rounded-xl border text-left transition cursor-pointer ${
+          idx === activeIdx
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-bold"
+            : "bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--card-border)] hover:text-[var(--foreground)] hover:border-[var(--primary)] font-medium"
+        }">
+          <div class="truncate">${ch.short}</div>
+        </button>
+      `).join("");
+    }
+
+    function tick(ts) {
+      if (lastTs !== null && isPlaying) {
+        const dt = (ts - lastTs) / 1000;
+        currentTime += dt * speed;
+        if (currentTime >= DURATION) {
+          currentTime = 0;
+          lastChapterIdx = -1;
+        }
+      }
+      lastTs = ts;
+      renderFrame();
+      requestAnimationFrame(tick);
+    }
+
+    function togglePlay() {
+      if (!hasStarted) { startWithSound(); return; }
+      isPlaying = !isPlaying;
+      document.getElementById("playPauseBtn").textContent = isPlaying ? "⏸" : "▶";
+      document.getElementById("pauseOverlay").classList.toggle("hidden", isPlaying);
+      if (isPlaying) {
+        initAudioEngine();
+        const chIdx = Math.min(CHAPTERS.length - 1, Math.floor(currentTime / SCENE_LEN));
+        playVoiceForChapter(chIdx, currentTime - chIdx * SCENE_LEN);
+      } else {
+        stopAllVoices();
+      }
+    }
+
+    function replayVideo() {
+      hasStarted = true;
+      document.getElementById("startOverlay").classList.add("hidden");
+      initAudioEngine();
+      currentTime = 0;
+      isPlaying = true;
+      document.getElementById("playPauseBtn").textContent = "⏸";
+      document.getElementById("pauseOverlay").classList.add("hidden");
+      lastChapterIdx = -1;
+      renderFrame();
+    }
+
+    function onScrub(val) {
+      if (!hasStarted) {
+        hasStarted = true;
+        document.getElementById("startOverlay").classList.add("hidden");
+        initAudioEngine();
+      }
+      currentTime = Number(val);
+      const chIdx = Math.min(CHAPTERS.length - 1, Math.floor(currentTime / SCENE_LEN));
+      lastChapterIdx = chIdx;
+      const ch = CHAPTERS[chIdx];
+      document.getElementById("sceneBadge").textContent = ch.badge;
+      document.getElementById("ownerBadge").textContent = ch.owner;
+      document.getElementById("subtitleBar").textContent = ch.subtitle;
+      document.getElementById("chapterHint").textContent = ch.short;
+      renderChapterButtons(chIdx);
+      if (isPlaying) playVoiceForChapter(chIdx, currentTime - chIdx * SCENE_LEN);
+      renderFrame();
+    }
+
+    function jumpChapter(idx) {
+      if (!hasStarted) {
+        hasStarted = true;
+        document.getElementById("startOverlay").classList.add("hidden");
+        initAudioEngine();
+        isPlaying = true;
+        document.getElementById("playPauseBtn").textContent = "⏸";
+      }
+      currentTime = CHAPTERS[idx].start + 0.02;
+      lastChapterIdx = -1;
+      renderFrame();
+    }
+
+    function cycleSpeed() {
+      const speeds = [1.0, 1.25, 0.85];
+      speed = speeds[(speeds.indexOf(speed) + 1) % speeds.length];
+      document.getElementById("speedBtn").textContent = `${speed}x`;
+      voiceTracks.forEach(a => { a.playbackRate = speed; });
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space") { e.preventDefault(); togglePlay(); }
+      if (e.key === "ArrowRight") onScrub(Math.min(DURATION - 0.1, currentTime + 4));
+      if (e.key === "ArrowLeft") onScrub(Math.max(0, currentTime - 4));
+    });
+
+    renderChapterButtons(0);
+    renderFrame();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
