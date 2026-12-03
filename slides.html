@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ข้อเสนอทางเลือกโปรเจกต์จบ — BIM + GeoAI + Basic MEP + MCP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0b1120;
+      --card: #111827;
+      --content: #162033;
+      --border: #263449;
+      --card-border: #1e293b;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --link: #38bdf8;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body { line-height: 1.66; -webkit-font-smoothing: antialiased; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .slide-enter {
+      animation: fadeUp 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Semantic tinted cards (clean in both Light & Dark modes) */
+    .tint-primary {
+      background: color-mix(in srgb, var(--primary) 10%, var(--card));
+      border-color: color-mix(in srgb, var(--primary) 34%, var(--border));
+    }
+    .tint-link {
+      background: color-mix(in srgb, var(--link) 10%, var(--card));
+      border-color: color-mix(in srgb, var(--link) 32%, var(--border));
+    }
+    .tint-success {
+      background: color-mix(in srgb, var(--success) 10%, var(--card));
+      border-color: color-mix(in srgb, var(--success) 34%, var(--border));
+    }
+    .tint-warning {
+      background: color-mix(in srgb, var(--warning) 10%, var(--card));
+      border-color: color-mix(in srgb, var(--warning) 36%, var(--border));
+    }
+    .tint-error {
+      background: color-mix(in srgb, var(--error) 10%, var(--card));
+      border-color: color-mix(in srgb, var(--error) 34%, var(--border));
+    }
+
+    /* Role pills */
+    .role-1 {
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 34%, transparent);
+    }
+    .role-2 {
+      background: color-mix(in srgb, var(--link) 14%, transparent);
+      color: var(--link);
+      border-color: color-mix(in srgb, var(--link) 34%, transparent);
+    }
+    .role-3 {
+      background: color-mix(in srgb, var(--success) 14%, transparent);
+      color: var(--success);
+      border-color: color-mix(in srgb, var(--success) 34%, transparent);
+    }
+
+    /* Citation placeholder pill */
+    .cite-slot {
+      background: color-mix(in srgb, var(--warning) 16%, transparent);
+      color: var(--warning);
+      border: 1px dashed color-mix(in srgb, var(--warning) 55%, transparent);
+    }
+
+    .hover-card {
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .hover-card:hover {
+      transform: translateY(-1px);
+      border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] m-0 p-0">
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 min-w-0">
+
+    <!-- ==================== HEADER BAR ==================== -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <div class="h-1.5 w-full bg-[var(--content)]">
+        <div id="progressBar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 14.3%"></div>
+      </div>
+      <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="px-2.5 py-1 rounded-lg font-mono font-bold tint-primary text-[var(--primary)] border shrink-0">
+            <span id="slideNum">1</span> / 7
+          </span>
+          <span id="slideTitle" class="font-bold text-sm truncate">ภาพรวมข้อเสนอโปรเจกต์จบ</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <a href="index.html" class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 font-semibold no-underline">🎬 วิดีโอจำลอง 36 วิ</a>
+          <button onclick="goToSlide(5)" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] font-semibold transition cursor-pointer">
+            ตารางเทียบ 4 แบบ
+          </button>
+          <button onclick="toggleOverview()" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:border-[var(--link)] font-semibold transition cursor-pointer">
+            ทุกหน้า
+          </button>
+        </div>
+      </div>
+
+      <!-- Overview Drawer -->
+      <div id="overviewDrawer" class="hidden px-4 pb-4 pt-2 border-t border-[var(--card-border)]">
+        <div id="overviewGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN PRESENTATION STAGE ==================== -->
+    <main class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 min-w-0">
+
+      <!-- ==================== SLIDE 0: COVER & TEAM PROFILE ==================== -->
+      <section id="slide-0" class="slide-pane slide-enter space-y-7">
+        <div class="space-y-3 max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-full border tint-primary text-[var(--primary)] font-bold">ข้อเสนอทางเลือกโปรเจกต์จบ ป.ตรี</span>
+            <span class="px-2.5 py-1 rounded-full bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)] font-medium">วิศวกรรมบูรณาการ (BIM + GeoAI) • มช.</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            เปรียบเทียบ 4 ทางเลือกสายพาน<br/>
+            <span class="text-[var(--link)]">ภาพดาวเทียมฟรี</span> → <span class="text-[var(--primary)]">AI + QGIS + MCP</span> → <span class="text-[var(--success)]">Revit BIM</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+            ข้อจำกัดการทำงานจริง: <strong>ทีม 3 คน</strong> • <strong>เวลาไม่ถึง 4 เดือน (~3.5 เดือน)</strong> • <strong>งบ 0 บาท (ไม่ใช้โดรน)</strong> • พื้นที่นำร่องคณะวิศวกรรมศาสตร์ มช.
+          </p>
+        </div>
+
+        <!-- Recommendation Highlight Banner -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <button onclick="goToSlide(1)" class="hover-card text-left rounded-2xl border tint-success p-4 space-y-1.5 cursor-pointer">
+            <div class="flex items-center justify-between text-xs">
+              <span class="px-2 py-0.5 rounded-full bg-[var(--success)] text-[var(--primary-foreground)] font-bold">ตัวหลักที่แนะนำเสนออาจารย์</span>
+              <span class="font-bold text-[var(--success)]">ดูรายละเอียด →</span>
+            </div>
+            <div class="text-base font-extrabold">ไอเดีย 1: โซลาร์บนหลังคา (8–10 ตึก)</div>
+            <p class="text-xs text-[var(--muted-foreground)]">หลังคาไม่โดนต้นไม้บัง ใช้ครบทั้ง AI + QGIS + Basic MEP + MCP + BOQ โอกาสจบชัวร์สูงสุด</p>
+          </button>
+
+          <button onclick="goToSlide(3)" class="hover-card text-left rounded-2xl border tint-link p-4 space-y-1.5 cursor-pointer">
+            <div class="flex items-center justify-between text-xs">
+              <span class="px-2 py-0.5 rounded-full bg-[var(--link)] text-[var(--primary-foreground)] font-bold">ตัวสำรอง (ต่อยอดของเดิมได้)</span>
+              <span class="font-bold text-[var(--link)]">ดูรายละเอียด →</span>
+            </div>
+            <div class="text-base font-extrabold">ไอเดีย 3: ถนน + ตึก + เสาไฟ (อัปเกรด)</div>
+            <p class="text-xs text-[var(--muted-foreground)]">ใช้เส้นกลางถนน OpenStreetMap แก้ปัญหาต้นไม้บัง ต่อยอดจากโค้ดที่ทำไว้แล้วได้ทันที</p>
+          </button>
+        </div>
+
+        <!-- Real Team Skill Matrix -->
+        <div class="space-y-2.5 pt-2 border-t border-[var(--card-border)]">
+          <div class="text-xs font-bold text-[var(--muted-foreground)] uppercase tracking-wide">โครงสร้างและทักษะจริงของทีม 3 คน</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+              <span class="inline-block px-2 py-0.5 rounded-md border font-bold role-1">สมาชิกคนที่ 1</span>
+              <div class="font-bold text-sm">AI Modelling + MCP + Basic MEP</div>
+              <p class="text-[var(--muted-foreground)]">Revit / AutoCAD / Basic MEP / AI Segmentation / MCP &amp; Python Automation (Human-in-the-Loop)</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+              <span class="inline-block px-2 py-0.5 rounded-md border font-bold role-2">สมาชิกคนที่ 2</span>
+              <div class="font-bold text-sm">GeoAI / QGIS Pipeline</div>
+              <p class="text-[var(--muted-foreground)]">ดึงภาพดาวเทียม จัดการพิกัด CRS ดัดมุมฉาก เว้นระยะขอบ และส่งออกเส้นแปลน <code>.dxf</code></p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+              <span class="inline-block px-2 py-0.5 rounded-md border font-bold role-3">สมาชิกคนที่ 3</span>
+              <div class="font-bold text-sm">Revit 3D Modelling &amp; BOQ</div>
+              <p class="text-[var(--muted-foreground)]">นำไฟล์ <code>.dxf</code> ขึ้นโมเดลอาคาร วางอุปกรณ์ 3 มิติ สรุปตารางปริมาณวัสดุ (BOQ) และคู่มือ SOP</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 1: IDEA 1 — SOLAR ROOFTOP (PRIMARY) ==================== -->
+      <section id="slide-1" class="slide-pane hidden slide-enter space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="px-2.5 py-0.5 rounded-full bg-[var(--success)] text-[var(--primary-foreground)] font-bold">ตัวหลัก (แนะนำ)</span>
+              <span class="px-2.5 py-0.5 rounded-full border tint-primary text-[var(--primary)] font-bold">จบชัวร์: สูง (คุมสโคป 8–10 ตึก)</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">ไอเดีย 1: โซลาร์บนหลังคา (Solar Rooftop GeoBIM)</h2>
+          </div>
+          <div class="text-xs px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] font-semibold">
+            AI: ตัดหลังคา/สิ่งกีดขวาง • MEP+MCP: <span class="text-[var(--success)] font-bold">ครบ</span>
+          </div>
+        </div>
+
+        <!-- Visual Pipeline SVG -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--content)] p-3.5 space-y-2">
+          <div class="text-xs font-bold text-[var(--muted-foreground)]">แนวคิดสายพานการทำงาน (End-to-End Workflow)</div>
+          <svg viewBox="0 0 860 118" class="w-full h-auto rounded-xl border border-[var(--border)]">
+            <rect width="860" height="118" fill="#0f172a"/>
+            <!-- Node 1 -->
+            <rect x="14" y="24" width="104" height="70" rx="8" fill="#1e293b" stroke="#64748b"/>
+            <text x="66" y="54" text-anchor="middle" font-size="12" fill="#e2e8f0" font-weight="bold">ภาพดาวเทียม</text>
+            <text x="66" y="74" text-anchor="middle" font-size="12" fill="#94a3b8">ฟรี (0 บาท)</text>
+            <text x="128" y="64" text-anchor="middle" font-size="14" fill="#64748b">→</text>
+            <!-- Node 2 -->
+            <rect x="138" y="24" width="112" height="70" rx="8" fill="#1e3a8a" stroke="#60a5fa"/>
+            <text x="194" y="54" text-anchor="middle" font-size="12" fill="#dbeafe" font-weight="bold">AI ตัดหลังคา</text>
+            <text x="194" y="74" text-anchor="middle" font-size="12" fill="#93c5fd">&amp; สิ่งกีดขวาง</text>
+            <text x="260" y="64" text-anchor="middle" font-size="14" fill="#64748b">→</text>
+            <!-- Node 3 -->
+            <rect x="270" y="24" width="114" height="70" rx="8" fill="#422006" stroke="#facc15"/>
+            <text x="327" y="54" text-anchor="middle" font-size="12" fill="#fef08a" font-weight="bold">คนตรวจยืนยัน</text>
+            <text x="327" y="74" text-anchor="middle" font-size="12" fill="#fde047">เคสไม่มั่นใจ</text>
+            <text x="394" y="64" text-anchor="middle" font-size="14" fill="#64748b">→</text>
+            <!-- Node 4 -->
+            <rect x="404" y="24" width="96" height="70" rx="8" fill="#0c4a6e" stroke="#38bdf8"/>
+            <text x="452" y="54" text-anchor="middle" font-size="12" fill="#e0f2fe" font-weight="bold">QGIS</text>
+            <text x="452" y="74" text-anchor="middle" font-size="12" fill="#7dd3fc">เว้นขอบ .dxf</text>
+            <text x="510" y="64" text-anchor="middle" font-size="14" fill="#64748b">→</text>
+            <!-- Node 5 -->
+            <rect x="520" y="24" width="116" height="70" rx="8" fill="#312e81" stroke="#a5b4fc"/>
+            <text x="578" y="54" text-anchor="middle" font-size="12" fill="#e0e7ff" font-weight="bold">สคริปต์ / MCP</text>
+            <text x="578" y="74" text-anchor="middle" font-size="12" fill="#c7d2fe">คำนวณแผง &amp; kW</text>
+            <text x="646" y="64" text-anchor="middle" font-size="14" fill="#64748b">→</text>
+            <!-- Node 6 -->
+            <rect x="656" y="24" width="190" height="70" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+            <text x="751" y="52" text-anchor="middle" font-size="12" fill="#d1fae5" font-weight="bold">Revit 3D + BOQ + SOP</text>
+            <text x="751" y="74" text-anchor="middle" font-size="12" fill="#6ee7b7">ตึก+แผง+ตู้แปลงไฟ+รางไฟ</text>
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs sm:text-sm">
+          <!-- Rationale -->
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-2">
+            <div class="font-extrabold text-[var(--link)]">เหตุผลและที่มา</div>
+            <p class="text-[var(--muted-foreground)]">
+              การประเมินพื้นที่ติดตั้งโซลาร์แบบทำมือช้า และผลลัพธ์ต่างกันตามผู้ประเมิน ขณะที่เครื่องมือฟรีทั่วไปยังไม่เชื่อมไปถึงโมเดล BIM และ BOQ
+            </p>
+            <div class="inline-block px-2 py-1 rounded-lg text-xs font-semibold cite-slot">
+              [เติมข้อมูลจริง: อ้างอิงนโยบายพลังงานสะอาด]
+            </div>
+          </div>
+
+          <!-- Selling Points -->
+          <div class="rounded-2xl border tint-success p-4 space-y-2">
+            <div class="font-extrabold text-[var(--success)]">จุดขายสำคัญ</div>
+            <ul class="space-y-1.5 text-[var(--foreground)]">
+              <li>• <strong>หลังคาไม่โดนต้นไม้บัง</strong> ตัดปัญหาเส้นขาดได้ 100%</li>
+              <li>• ดึงทักษะ <strong>AI + QGIS + Basic MEP + MCP</strong> ออกมาครบทุกด้าน</li>
+              <li>• ได้ผลลัพธ์จับต้องได้: โมเดล 3D + ตู้แปลงไฟ/รางสายไฟ + BOQ + คู่มือ SOP</li>
+            </ul>
+          </div>
+
+          <!-- Risk & Scope Control -->
+          <div class="rounded-2xl border tint-warning p-4 space-y-2">
+            <div class="font-extrabold text-[var(--warning)]">ความเสี่ยงหลัก &amp; การคุมสโคป</div>
+            <ul class="space-y-1.5 text-[var(--foreground)]">
+              <li>• <strong>ความเสี่ยง:</strong> ภาพดาวเทียม 2 มิติไม่มีข้อมูลความสูงหลังคา (แก้โดยใช้จำนวนชั้น/ข้อมูลสำรวจจริงประกอบ)</li>
+              <li>• <strong>กลยุทธ์จบชัวร์:</strong> ลดพื้นที่นำร่องเหลือ <strong>8–10 ตึก</strong> ในคณะวิศวะ จะคุมคุณภาพและจบได้ทัน 3.5 เดือนแน่นอน</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 2: IDEA 2 — EV PARKING ==================== -->
+      <section id="slide-2" class="slide-pane hidden slide-enter space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="px-2.5 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] font-bold">ทางเลือกที่ 2</span>
+              <span class="px-2.5 py-0.5 rounded-full border tint-warning text-[var(--warning)] font-bold">จบชัวร์: ปานกลาง</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">ไอเดีย 2: ลานจอดรถ + จุดชาร์จ EV</h2>
+          </div>
+          <div class="text-xs px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] font-semibold">
+            AI: ตัดช่องจอด • MEP+MCP: <span class="text-[var(--link)] font-bold">พอใช้</span>
+          </div>
+        </div>
+
+        <!-- Visual Pipeline SVG -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--content)] p-3.5 space-y-2">
+          <div class="text-xs font-bold text-[var(--muted-foreground)]">แนวคิดสายพานการทำงาน</div>
+          <svg viewBox="0 0 860 118" class="w-full h-auto rounded-xl border border-[var(--border)]">
+            <rect width="860" height="118" fill="#0f172a"/>
+            <rect x="20" y="24" width="165" height="70" rx="8" fill="#1e3a8a" stroke="#60a5fa"/>
+            <text x="102" y="54" text-anchor="middle" font-size="12" fill="#dbeafe" font-weight="bold">AI ตัดช่องจอดจากภาพ</text>
+            <text x="102" y="74" text-anchor="middle" font-size="12" fill="#93c5fd">ประเมินศักยภาพพื้นที่</text>
+            <text x="200" y="64" text-anchor="middle" font-size="14" fill="#64748b">→</text>
+
+            <rect x="216" y="24" width="190" height="70" rx="8" fill="#0c4a6e" stroke="#38bdf8"/>
+            <text x="311" y="54" text-anchor="middle" font-size="12" fill="#e0f2fe" font-weight="bold">QGIS วัดระยะเดินสายไฟ</text>
+            <text x="311" y="74" text-anchor="middle" font-size="12" fill="#7dd3fc">เส้นสั้นสุดจากตึกข้างเคียง</text>
+            <text x="422" y="64" text-anchor="middle" font-size="14" fill="#64748b">→</text>
+
+            <rect x="438" y="24" width="180" height="70" rx="8" fill="#312e81" stroke="#a5b4fc"/>
+            <text x="528" y="54" text-anchor="middle" font-size="12" fill="#e0e7ff" font-weight="bold">MCP / สคริปต์คำนวณ</text>
+            <text x="528" y="74" text-anchor="middle" font-size="12" fill="#c7d2fe">จำนวนตู้ชาร์จ &amp; ขนาดสาย</text>
+            <text x="634" y="64" text-anchor="middle" font-size="14" fill="#64748b">→</text>
+
+            <rect x="650" y="24" width="190" height="70" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+            <text x="745" y="52" text-anchor="middle" font-size="12" fill="#d1fae5" font-weight="bold">Revit 3D EV Station</text>
+            <text x="745" y="74" text-anchor="middle" font-size="12" fill="#6ee7b7">หลังคาโซลาร์+ตู้ชาร์จ+ท่อไฟ</text>
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-2.5">
+            <div class="font-extrabold text-[var(--link)]">เหตุผลและที่มา</div>
+            <p class="text-[var(--muted-foreground)]">
+              การวางจุดชาร์จ EV จำเป็นต้องรู้ทั้งขนาดพื้นที่จอดและระยะเดินสายไฟจากแหล่งจ่ายไฟของอาคารข้างเคียง ซึ่งปัจจุบันมักต้องวัดระยะและวางผังแบบทำมือ
+            </p>
+            <div class="inline-block px-2 py-1 rounded-lg text-xs font-semibold cite-slot">
+              [เติมข้อมูลจริง: อ้างอิงแนวโน้มการใช้ EV ที่ตรวจสอบแล้ว]
+            </div>
+          </div>
+
+          <div class="rounded-2xl border tint-warning p-4 space-y-2.5">
+            <div class="font-extrabold text-[var(--warning)]">ข้อควรระวังที่ต้องระบุชัดในรายงาน</div>
+            <ul class="space-y-2 text-[var(--foreground)]">
+              <li>• <strong>อย่าเคลมว่าบอกความต้องการจริงได้:</strong> การนับรถจากภาพถ่ายเพียงครั้งเดียวบอก Demand จริงไม่ได้ ต้องระบุว่าใช้ภาพเพื่อประเมิน <strong>“ศักยภาพพื้นที่ (Capacity)”</strong> เท่านั้น</li>
+              <li>• <strong>ข้อจำกัดงานใต้ดิน:</strong> การออกแบบแนวท่อไฟใต้ดินจริงจำเป็นต้องมีแบบสาธารณูปโภคใต้ดินของมหาวิทยาลัยประกอบ</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 3: IDEA 3 — UPGRADED ROAD (BACKUP) ==================== -->
+      <section id="slide-3" class="slide-pane hidden slide-enter space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="px-2.5 py-0.5 rounded-full bg-[var(--link)] text-[var(--primary-foreground)] font-bold">ตัวสำรองที่แนะนำ</span>
+              <span class="px-2.5 py-0.5 rounded-full border tint-warning text-[var(--warning)] font-bold">จบชัวร์: ปานกลาง</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">ไอเดีย 3: ถนน + ตึก + เสาไฟ (แผนเดิมอัปเกรด)</h2>
+          </div>
+          <div class="text-xs px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] font-semibold">
+            AI: วัดความกว้าง • MEP+MCP: <span class="text-[var(--warning)] font-bold">น้อย</span>
+          </div>
+        </div>
+
+        <!-- Visual Pipeline SVG -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--content)] p-3.5 space-y-2">
+          <div class="text-xs font-bold text-[var(--muted-foreground)]">แนวคิดสายพานการทำงาน (แก้ปัญหาต้นไม้บังด้วย OpenStreetMap)</div>
+          <svg viewBox="0 0 860 118" class="w-full h-auto rounded-xl border border-[var(--border)]">
+            <rect width="860" height="118" fill="#0f172a"/>
+            <rect x="20" y="24" width="180" height="70" rx="8" fill="#0c4a6e" stroke="#38bdf8"/>
+            <text x="110" y="54" text-anchor="middle" font-size="12" fill="#e0f2fe" font-weight="bold">OSM Centerline</text>
+            <text x="110" y="74" text-anchor="middle" font-size="12" fill="#7dd3fc">ลากนำทางทะลุต้นไม้</text>
+            <text x="216" y="64" text-anchor="middle" font-size="14" fill="#64748b">→</text>
+
+            <rect x="232" y="24" width="175" height="70" rx="8" fill="#1e3a8a" stroke="#60a5fa"/>
+            <text x="319" y="54" text-anchor="middle" font-size="12" fill="#dbeafe" font-weight="bold">AI วัดความกว้างถนน</text>
+            <text x="319" y="74" text-anchor="middle" font-size="12" fill="#93c5fd">เฉพาะช่วงที่โล่งไม่มีไม้บัง</text>
+            <text x="423" y="64" text-anchor="middle" font-size="14" fill="#64748b">→</text>
+
+            <rect x="439" y="24" width="175" height="70" rx="8" fill="#312e81" stroke="#a5b4fc"/>
+            <text x="526" y="54" text-anchor="middle" font-size="12" fill="#e0e7ff" font-weight="bold">QGIS ขยายเส้นอัตโนมัติ</text>
+            <text x="526" y="74" text-anchor="middle" font-size="12" fill="#c7d2fe">ได้ขอบถนนเรียบไม่ต้องซ่อมมือ</text>
+            <text x="630" y="64" text-anchor="middle" font-size="14" fill="#64748b">→</text>
+
+            <rect x="646" y="24" width="194" height="70" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+            <text x="743" y="52" text-anchor="middle" font-size="12" fill="#d1fae5" font-weight="bold">Revit 3D ถนน + ตึก</text>
+            <text x="743" y="74" text-anchor="middle" font-size="12" fill="#6ee7b7">+ ปักเสาไฟ LED ตามระยะ</text>
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="rounded-2xl border tint-link p-4 space-y-2.5">
+            <div class="font-extrabold text-[var(--link)]">เหตุผลที่เก็บไว้เป็นตัวสำรอง</div>
+            <p class="text-[var(--foreground)]">
+              แก้จุดอ่อนเรื่องต้นไม้ใหญ่ใน มช. บังถนนขาดท่อนได้จริงด้วยเส้นกลางถนนจาก OpenStreetMap และ<strong>สามารถต่อยอดจากโค้ดโครงข่ายถนน มช. ที่ทำไว้แล้วได้ทันที</strong>
+            </p>
+          </div>
+
+          <div class="rounded-2xl border tint-warning p-4 space-y-2.5">
+            <div class="font-extrabold text-[var(--warning)]">ข้อควรระวังที่ต้องยอมรับ</div>
+            <ul class="space-y-2 text-[var(--foreground)]">
+              <li>• <strong>บทบาท AI ลดลง:</strong> AI ทำหน้าที่แค่วัดความกว้างถนน ส่วนการปักเสาไฟเป็นการเขียนโค้ดวางตามระยะล้วนๆ</li>
+              <li>• <strong>จุดอ่อนด้านโดเมน:</strong> มาตรฐานถนนโยธาและการคำนวณแสงสว่าง (Lighting) ยังเป็นส่วนที่ทีมไม่ได้เรียนมาโดยตรง</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 4: IDEA 4 — ORIGINAL PLAN (NOT RECOMMENDED) ==================== -->
+      <section id="slide-4" class="slide-pane hidden slide-enter space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="px-2.5 py-0.5 rounded-full bg-[var(--error)] text-[var(--primary-foreground)] font-bold">ไม่แนะนำให้เลือก</span>
+              <span class="px-2.5 py-0.5 rounded-full border tint-error text-[var(--error)] font-bold">จบชัวร์: ต่ำ</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">ไอเดีย 4: ถนน + ตึกเปล่า (แผนเดิมเป๊ะ)</h2>
+          </div>
+          <div class="text-xs px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] font-semibold">
+            AI: ตัดถนน/ตึก • MEP+MCP: <span class="text-[var(--error)] font-bold">แทบไม่มี</span>
+          </div>
+        </div>
+
+        <!-- Visual Pipeline SVG -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--content)] p-3.5 space-y-2">
+          <div class="text-xs font-bold text-[var(--muted-foreground)]">แนวคิดสายพานเดิม</div>
+          <svg viewBox="0 0 860 118" class="w-full h-auto rounded-xl border border-[var(--border)]">
+            <rect width="860" height="118" fill="#0f172a"/>
+            <rect x="20" y="24" width="180" height="70" rx="8" fill="#450a0a" stroke="#f87171"/>
+            <text x="110" y="54" text-anchor="middle" font-size="12" fill="#fecaca" font-weight="bold">AI ตัดถนนและตึก</text>
+            <text x="110" y="74" text-anchor="middle" font-size="12" fill="#fca5a5">⚠ ถนนขาดตรงต้นไม้บัง</text>
+            <text x="216" y="64" text-anchor="middle" font-size="14" fill="#64748b">→</text>
+
+            <rect x="232" y="24" width="180" height="70" rx="8" fill="#422006" stroke="#facc15"/>
+            <text x="322" y="54" text-anchor="middle" font-size="12" fill="#fef08a" font-weight="bold">QGIS แปลงเป็น .dxf</text>
+            <text x="322" y="74" text-anchor="middle" font-size="12" fill="#fde047">ต้องนั่งซ่อมเส้นถนนด้วยมือ</text>
+            <text x="428" y="64" text-anchor="middle" font-size="14" fill="#64748b">→</text>
+
+            <rect x="444" y="24" width="185" height="70" rx="8" fill="#1e293b" stroke="#94a3b8"/>
+            <text x="536" y="54" text-anchor="middle" font-size="12" fill="#e2e8f0" font-weight="bold">Revit ขึ้น 3 มิติพื้นฐาน</text>
+            <text x="536" y="74" text-anchor="middle" font-size="12" fill="#94a3b8">พื้นถนน + กล่องอาคารเปล่า</text>
+            <text x="645" y="64" text-anchor="middle" font-size="14" fill="#64748b">→</text>
+
+            <rect x="661" y="24" width="179" height="70" rx="8" fill="#1e293b" stroke="#64748b"/>
+            <text x="750" y="54" text-anchor="middle" font-size="12" fill="#e2e8f0" font-weight="bold">จับเวลาเทียบวาดมือ</text>
+            <text x="750" y="74" text-anchor="middle" font-size="12" fill="#94a3b8">+ เขียนคู่มือ SOP</text>
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-2">
+            <div class="font-extrabold">เหตุผลตั้งต้น</div>
+            <p class="text-[var(--muted-foreground)]">
+              ต้องการลดเวลาจากการวาดแปลนถนนและอาคารด้วยมือ โดยใช้ภาพถ่ายดาวเทียมร่วมกับ AI แทน แล้วจัดทำคู่มือ SOP ให้ทำตามได้
+            </p>
+          </div>
+
+          <div class="rounded-2xl border tint-error p-4 space-y-2">
+            <div class="font-extrabold text-[var(--error)]">ข้อเท็จจริงที่ต้องยอมรับ (ทำไมจึงไม่แนะนำ)</div>
+            <ul class="space-y-1.5 text-[var(--foreground)]">
+              <li>• <strong>ไม่มีงาน MEP</strong> และแทบไม่ได้ใช้จุดแข็งด้าน <strong>MCP</strong> ของทีม</li>
+              <li>• ผลลัพธ์จบแค่กล่องอาคารเปล่าๆ มูลค่าเชิงวิศวกรรมต่ำกว่าทางเลือกอื่น</li>
+              <li>• เจอปัญหาต้นไม้บังถนนเต็มๆ จนภาระซ่อมเส้นด้วยมือตกหนักที่คนทำ QGIS</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 5: COMPARISON TABLE ==================== -->
+      <section id="slide-5" class="slide-pane hidden slide-enter space-y-5">
+        <div class="space-y-1">
+          <span class="text-xs font-bold text-[var(--primary)] uppercase">เปรียบเทียบตรงไปตรงมา</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold">สรุปเทียบทั้ง 4 ไอเดียในตารางเดียว (กดที่แต่ละแถวเพื่อกลับไปดูรายละเอียด)</h2>
+        </div>
+
+        <div class="overflow-x-auto border border-[var(--border)] rounded-2xl">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[640px]">
+            <thead>
+              <tr class="bg-[var(--content)] border-b border-[var(--border)]">
+                <th class="p-3.5 font-bold">ไอเดีย</th>
+                <th class="p-3.5 font-bold">AI มีบทบาท</th>
+                <th class="p-3.5 font-bold">MEP + MCP</th>
+                <th class="p-3.5 font-bold">ความเสี่ยงหลัก</th>
+                <th class="p-3.5 font-bold">จบชัวร์</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border)]">
+              <tr onclick="goToSlide(1)" class="tint-success cursor-pointer hover:opacity-95 transition">
+                <td class="p-3.5 font-extrabold">
+                  <span class="inline-block px-2 py-0.5 rounded-md bg-[var(--success)] text-[var(--primary-foreground)] text-xs mr-1.5">ตัวหลัก</span>
+                  1. โซลาร์บนหลังคา
+                </td>
+                <td class="p-3.5 font-medium">ตัดหลังคา / สิ่งกีดขวาง</td>
+                <td class="p-3.5 font-extrabold text-[var(--success)]">ครบ</td>
+                <td class="p-3.5 text-[var(--muted-foreground)]">ไม่มีข้อมูลความสูงหลังคา</td>
+                <td class="p-3.5 font-extrabold text-[var(--success)]">สูง (ถ้าลดเหลือ 8–10 ตึก)</td>
+              </tr>
+              <tr onclick="goToSlide(2)" class="cursor-pointer hover:bg-[var(--content)] transition">
+                <td class="p-3.5 font-bold">2. ลานจอดรถ + EV</td>
+                <td class="p-3.5 text-[var(--muted-foreground)]">ตัดช่องจอด</td>
+                <td class="p-3.5 font-semibold text-[var(--link)]">พอใช้</td>
+                <td class="p-3.5 text-[var(--muted-foreground)]">ข้อมูลความต้องการ / ท่อใต้ดิน</td>
+                <td class="p-3.5 font-bold text-[var(--warning)]">ปานกลาง</td>
+              </tr>
+              <tr onclick="goToSlide(3)" class="tint-link cursor-pointer hover:opacity-95 transition">
+                <td class="p-3.5 font-extrabold">
+                  <span class="inline-block px-2 py-0.5 rounded-md bg-[var(--link)] text-[var(--primary-foreground)] text-xs mr-1.5">สำรอง</span>
+                  3. ถนน + ตึก + เสาไฟ
+                </td>
+                <td class="p-3.5 text-[var(--muted-foreground)]">วัดความกว้างถนน</td>
+                <td class="p-3.5 font-semibold text-[var(--warning)]">น้อย</td>
+                <td class="p-3.5 text-[var(--muted-foreground)]">ใช้ความรู้โยธา / ส่องสว่าง</td>
+                <td class="p-3.5 font-bold text-[var(--warning)]">ปานกลาง</td>
+              </tr>
+              <tr onclick="goToSlide(4)" class="cursor-pointer hover:bg-[var(--content)] transition">
+                <td class="p-3.5 font-bold text-[var(--muted-foreground)]">4. แผนเดิมเป๊ะ (ไม่แนะนำ)</td>
+                <td class="p-3.5 text-[var(--muted-foreground)]">ตัดถนน / ตึก</td>
+                <td class="p-3.5 font-bold text-[var(--error)]">แทบไม่มี</td>
+                <td class="p-3.5 text-[var(--error)]">ต้นไม้บัง, งานซ่อมมือหนัก</td>
+                <td class="p-3.5 font-extrabold text-[var(--error)]">ต่ำ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="rounded-2xl border tint-primary p-4 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <strong class="text-[var(--primary)]">ข้อสรุปเชิงกลยุทธ์:</strong> ถือ <strong>ไอเดีย 1 (โซลาร์ 8–10 ตึก)</strong> เป็นตัวหลักเข้าเสนออาจารย์ และเก็บ <strong>ไอเดีย 3 (ถนนอัปเกรด)</strong> เป็นตัวสำรอง เพราะต่อยอดจากงานเดิมได้ทันที
+          </div>
+          <button onclick="goToSlide(6)" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold shrink-0 cursor-pointer">
+            ดูเช็กลิสต์ก่อนยื่น →
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 6: ADVISOR PITCH & NEXT CHECKLIST ==================== -->
+      <section id="slide-6" class="slide-pane hidden slide-enter space-y-6">
+        <div class="space-y-1">
+          <span class="text-xs font-bold text-[var(--success)] uppercase">พร้อมเข้าพบอาจารย์ที่ปรึกษา</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold">สรุปแนวทางเสนอหัวข้อ &amp; สิ่งที่ต้องเติมให้ครบก่อนส่ง</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Pitch Strategy -->
+          <div class="rounded-2xl border tint-success p-5 space-y-3">
+            <div class="text-sm font-extrabold text-[var(--success)]">แนวทางเสนอต่ออาจารย์ที่ปรึกษา</div>
+            <ol class="space-y-2.5 text-xs sm:text-sm list-decimal pl-5">
+              <li><strong>เสนอไอเดีย 1 (โซลาร์บนหลังคา 8–10 ตึก) เป็นตัวหลัก:</strong> เพราะตอบโจทย์สาขา BIM + GeoAI + Basic MEP + MCP ครบที่สุด ไม่มีปัญหาต้นไม้บัง และจบได้จริงใน 3.5 เดือน</li>
+              <li><strong>ถือไอเดีย 3 (ถนน + ตึก + เสาไฟ) เป็นตัวสำรอง:</strong> หากอาจารย์อยากให้ต่อยอดจากโครงข่ายถนน มช. เดิม ก็ปรับใช้ได้ทันทีโดยแก้ปัญหาต้นไม้บังด้วย OSM Centerline</li>
+              <li><strong>ชี้ชัดขอบเขตและข้อจำกัดอย่างตรงไปตรงมา:</strong> ไม่เคลมเกินจริง เช่น ระบุวิธีเก็บความสูงอาคาร และขอบเขตระดับ Preliminary Design + BOQ</li>
+            </ol>
+          </div>
+
+          <!-- Action Checklist before submitting -->
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--content)] p-5 space-y-3">
+            <div class="text-sm font-extrabold">เช็กลิสต์สิ่งที่ต้องเติมจริงก่อนทำเอกสารส่ง</div>
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-[var(--card)] border border-[var(--card-border)] cursor-pointer">
+                <input type="checkbox" class="mt-1 accent-[var(--primary)]" />
+                <span><strong>เติมแหล่งอ้างอิงจริงที่ตรวจสอบแล้ว</strong> ในช่อง <code>[นโยบายพลังงานสะอาด]</code> (หรือ <code>[แนวโน้มการใช้ EV]</code> หากเลือกไอเดีย 2)</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-[var(--card)] border border-[var(--card-border)] cursor-pointer">
+                <input type="checkbox" class="mt-1 accent-[var(--primary)]" />
+                <span><strong>ล็อกรายชื่ออาคารนำร่อง 8–10 ตึก</strong> ในคณะวิศวะ มช. และระบุแหล่งข้อมูลความสูงอาคารที่ใช้</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-[var(--card)] border border-[var(--card-border)] cursor-pointer">
+                <input type="checkbox" class="mt-1 accent-[var(--primary)]" />
+                <span><strong>ยืนยันหน้าที่ทั้ง 3 คน</strong> (AI+MCP+MEP / QGIS / Revit) ให้ตรงกันก่อนเข้าพบอาจารย์</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================== BOTTOM NAVIGATION ==================== -->
+    <nav class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+      <button id="prevBtn" onclick="stepSlide(-1)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] text-xs font-bold transition cursor-pointer">
+        <span>←</span><span>ก่อนหน้า</span>
+      </button>
+
+      <div id="slideDots" class="flex items-center gap-1.5 py-1"></div>
+
+      <button id="nextBtn" onclick="stepSlide(1)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 text-xs font-bold transition cursor-pointer">
+        <span>ถัดไป</span><span>→</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script>
+    const SLIDES = [
+      "ภาพรวม & ทักษะจริงของทีม 3 คน",
+      "ไอเดีย 1: โซลาร์บนหลังคา (ตัวหลัก)",
+      "ไอเดีย 2: ลานจอดรถ + จุดชาร์จ EV",
+      "ไอเดีย 3: ถนน + ตึก + เสาไฟ (ตัวสำรอง)",
+      "ไอเดีย 4: แผนเดิมเป๊ะ (ไม่แนะนำ)",
+      "ตารางเปรียบเทียบทั้ง 4 ไอเดีย",
+      "ข้อสรุปเสนออาจารย์ & เช็กลิสต์"
+    ];
+
+    let cur = 0;
+
+    function toggleOverview() {
+      document.getElementById("overviewDrawer").classList.toggle("hidden");
+    }
+
+    function render() {
+      document.querySelectorAll(".slide-pane").forEach((el, i) => {
+        el.classList.toggle("hidden", i !== cur);
+      });
+      document.getElementById("slideNum").textContent = cur + 1;
+      document.getElementById("slideTitle").textContent = SLIDES[cur];
+      document.getElementById("progressBar").style.width = `${((cur + 1) / SLIDES.length) * 100}%`;
+
+      const prev = document.getElementById("prevBtn");
+      const next = document.getElementById("nextBtn");
+      prev.disabled = cur === 0;
+      next.disabled = cur === SLIDES.length - 1;
+      prev.style.opacity = cur === 0 ? "0.4" : "1";
+      next.style.opacity = cur === SLIDES.length - 1 ? "0.4" : "1";
+
+      document.getElementById("slideDots").innerHTML = SLIDES.map((t, i) => `
+        <button onclick="goToSlide(${i})" title="${i + 1}. ${t}" class="h-2.5 rounded-full transition-all cursor-pointer ${
+          i === cur ? "w-7 bg-[var(--primary)]" : "w-2.5 bg-[var(--border)] hover:bg-[var(--muted-foreground)]"
+        }"></button>
+      `).join("");
+
+      document.getElementById("overviewGrid").innerHTML = SLIDES.map((t, i) => `
+        <button onclick="goToSlide(${i}); toggleOverview();" class="p-2.5 rounded-xl border text-left transition cursor-pointer ${
+          i === cur ? "tint-primary font-bold text-[var(--primary)]" : "bg-[var(--content)] border-[var(--card-border)] hover:border-[var(--primary)]"
+        }">
+          <div class="font-mono text-xs opacity-75">หน้า ${i + 1}</div>
+          <div class="truncate mt-0.5">${t}</div>
+        </button>
+      `).join("");
+    }
+
+    function goToSlide(idx) {
+      cur = Math.max(0, Math.min(SLIDES.length - 1, idx));
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function stepSlide(d) {
+      goToSlide(cur + d);
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") stepSlide(1);
+      if (e.key === "ArrowLeft") stepSlide(-1);
+    });
+
+    render();
+  </script>
+</body>
+</html>
