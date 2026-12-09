@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Workflow Simulation (00:48) — Solar Rooftop GeoBIM + MCP | CMU Engineering</title>
+  <title>Workflow Presentation Video (01:00 · 1080p) — Solar Rooftop GeoBIM + MCP | CMU Engineering</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -130,23 +130,21 @@
             <span class="mx-1.5 text-[var(--rule-strong)]">/</span>
             <span>SOLAR ROOFTOP GEOBIM + MCP</span>
             <span class="hidden md:inline mx-1.5 text-[var(--rule-strong)]">/</span>
-            <span class="hidden md:inline">WORKFLOW SIMULATION</span>
+            <span class="hidden md:inline">1080P PRESENTATION VIDEO</span>
           </div>
         </div>
 
         <div class="flex items-center gap-2 shrink-0 text-xs">
-          <!-- Mode Switcher: Deck vs Simulation -->
           <div class="inline-flex rounded border border-[var(--rule)] bg-[var(--bg-sheet)] p-0.5">
             <a href="slides.html" class="px-2.5 py-1 rounded-sm text-[var(--ink-secondary)] hover:text-[var(--ink)] font-medium text-[11px] tracking-wide no-underline">
               PRESENTATION
             </a>
             <span class="px-2.5 py-1 rounded-sm font-semibold text-[11px] tracking-wide inline-flex items-center gap-1.5" style="color:#fff; background:#1B365D;">
               <svg class="w-3 h-3" viewBox="0 0 16 16" fill="currentColor"><path d="M4 3.2v9.6L12.4 8 4 3.2z"/></svg>
-              <span>SIMULATION (00:48)</span>
+              <span>VIDEO (01:00)</span>
             </span>
           </div>
 
-          <!-- Theme Switch -->
           <button onclick="toggleTheme()" id="themeBtn" title="สลับโหมดสีกระดาษ / โหมดมืด" class="px-2.5 py-1.5 rounded border border-[var(--rule)] bg-[var(--bg-sheet)] hover:border-[var(--rule-strong)] text-[var(--ink-secondary)] hover:text-[var(--ink)] font-mono-tech text-[11px] cursor-pointer inline-flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
               <circle cx="10" cy="10" r="4.2"/>
@@ -158,7 +156,7 @@
       </div>
     </header>
 
-    <!-- ==================== SIMULATION VIEWPORT SHEET ==================== -->
+    <!-- ==================== 1080P SIMULATION VIEWPORT SHEET ==================== -->
     <section class="drawing-sheet rounded-md overflow-hidden">
       <!-- Viewport Sub-header Bar -->
       <div class="px-4 sm:px-5 py-2.5 border-b border-[var(--rule)] flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-sheet)] text-xs">
@@ -166,13 +164,19 @@
           <span class="font-mono-tech text-[11px] font-bold text-[var(--accent-navy)]">FIG 2.0</span>
           <span class="text-[var(--rule-strong)]">|</span>
           <h1 class="font-bold text-xs sm:text-sm truncate m-0">
-            End-to-End GeoBIM Simulation: ภาพดาวเทียมฟรี → AI + QGIS + MCP → Revit 3D &amp; BOQ
+            วิดีโอสาธิตกระบวนการจริง (คณะวิศวกรรมศาสตร์ มช.): ภาพดาวเทียมฟรี → GeoAI &amp; QGIS → MCP → Revit 3D &amp; BOQ
           </h1>
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
+          <a href="CMU_Solar_GeoBIM_Presentation_1080p.mp4" download class="px-2.5 py-1 rounded border border-[var(--accent-navy)] bg-[var(--surface-navy)] text-[var(--accent-navy)] hover:opacity-90 font-mono-tech text-[11px] font-semibold no-underline inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M10 3v9.5M6.5 9.5L10 13l3.5-3.5M4 16h12"/>
+            </svg>
+            <span>MP4 (1080P)</span>
+          </a>
           <button id="muteBtn" onclick="toggleMute()" class="px-2.5 py-1 rounded border border-[var(--rule)] bg-[var(--bg-subtle)] hover:border-[var(--rule-strong)] text-[var(--ink)] font-mono-tech text-[11px] font-medium cursor-pointer inline-flex items-center gap-1.5">
-            <svg id="volIcon" class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
               <path d="M9 5L5.5 8H3v4h2.5L9 15V5z"/><path d="M12.5 7.5a3.5 3.5 0 010 5M14.8 5.2a7 7 0 010 9.6"/>
             </svg>
             <span id="muteLabel">AUDIO ON</span>
@@ -188,44 +192,44 @@
         </div>
       </div>
 
-      <!-- 16:9 Canvas Stage -->
-      <div class="relative w-full bg-[#0D131F] aspect-[16/9] max-h-[560px] mx-auto overflow-hidden select-none">
-        <canvas id="videoCanvas" onclick="handleStageClick()" class="w-full h-full block cursor-pointer"></canvas>
+      <!-- 16:9 Full HD Canvas Stage -->
+      <div class="relative w-full bg-[#0A0E17] aspect-[16/9] max-h-[600px] mx-auto overflow-hidden select-none">
+        <canvas id="videoCanvas" width="1920" height="1080" onclick="handleStageClick()" class="w-full h-full block cursor-pointer"></canvas>
 
         <!-- Top-Left Technical Stage Tag -->
-        <div class="absolute top-3 left-3 flex items-center gap-2 px-2.5 py-1 bg-[#111622]/90 border border-white/15 text-[11px] font-mono-tech text-slate-100 pointer-events-none">
+        <div id="domHudLeft" class="absolute top-3 left-3 flex items-center gap-2 px-2.5 py-1 bg-[#0B101B]/88 border border-white/15 text-[11px] font-mono-tech text-slate-100 pointer-events-none backdrop-blur-sm">
           <span class="w-1.5 h-1.5 bg-teal-400"></span>
-          <span id="sceneBadge">STAGE 01/06 · DATA ACQUISITION</span>
+          <span id="sceneBadge">STAGE 01/06 · SATELLITE ORTHOPHOTO (EPSG:32647)</span>
         </div>
 
         <!-- Top-Right Discipline Tag + Voice EQ -->
-        <div class="absolute top-3 right-3 flex items-center gap-2 pointer-events-none">
+        <div id="domHudRight" class="absolute top-3 right-3 flex items-center gap-2 pointer-events-none">
           <div id="eqIndicator" class="hidden items-end gap-0.5 h-4 px-2 py-0.5 bg-teal-500/15 border border-teal-400/35">
             <span class="w-0.5 bg-teal-300 eq-1"></span>
             <span class="w-0.5 bg-teal-300 eq-2"></span>
             <span class="w-0.5 bg-teal-300 eq-3"></span>
           </div>
-          <div id="ownerBadge" class="px-2.5 py-1 bg-[#111622]/90 border border-white/15 text-[11px] font-mono-tech text-sky-200">
+          <div id="ownerBadge" class="px-2.5 py-1 bg-[#0B101B]/88 border border-white/15 text-[11px] font-mono-tech text-sky-200 backdrop-blur-sm">
             MEMBER 02 · SPATIAL &amp; QGIS
           </div>
         </div>
 
-        <!-- Architectural Intro Poster Overlay (Unlocks WebAudio cleanly on click) -->
-        <div id="startOverlay" onclick="startWithSound()" class="absolute inset-0 bg-[#0D131F]/92 flex flex-col items-center justify-center p-6 text-center cursor-pointer z-20">
-          <div class="max-w-lg space-y-4 border border-white/15 bg-[#131B2B]/95 px-6 py-7">
+        <!-- Architectural Intro Poster Overlay -->
+        <div id="startOverlay" onclick="startWithSound()" class="absolute inset-0 bg-[#0A0E17]/84 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 text-center cursor-pointer z-20">
+          <div class="max-w-xl space-y-4 border border-white/20 bg-[#101725]/95 px-7 py-7 shadow-2xl">
             <div class="text-[11px] font-mono-tech tracking-widest uppercase text-sky-300">
-              CAPSTONE WORKFLOW SIMULATION · 00:48 MIN
+              CMU FACULTY OF ENGINEERING · CAPSTONE VIDEO (01:00 · FULL HD)
             </div>
             <div class="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug">
               Solar Rooftop GeoBIM + MCP
             </div>
             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              จำลองขั้นตอนการทำงานครบทั้ง 6 ระยะ ตั้งแต่การดึงภาพถ่ายดาวเทียมฟรี การคัดกรองด้วย AI และ QGIS การจัดเรียงแผงผ่าน MCP ไปจนถึงโมเดล Revit 3 มิติ และตาราง BOQ พร้อมเสียงบรรยายภาษาไทย
+              สาธิตการทำงานจริงบนภาพถ่ายดาวเทียมคณะวิศวกรรมศาสตร์ มช. ตั้งแต่การคัดกรองหลังคา 10 อาคารนำร่องด้วย GeoAI และ QGIS การจัดเรียงแผงด้วย MCP ไปจนถึงโมเดล 3 มิติใน Revit และตาราง BOQ
             </p>
-            <div class="pt-1">
-              <button class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-sm bg-white text-[#111622] hover:bg-slate-100 font-bold text-xs sm:text-sm tracking-wide cursor-pointer transition">
+            <div class="pt-1 flex flex-wrap items-center justify-center gap-3">
+              <button class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-sm bg-white text-[#0E1420] hover:bg-slate-100 font-bold text-xs sm:text-sm tracking-wide cursor-pointer transition">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M4 3v10l9-5-9-5z"/></svg>
-                <span>เริ่มเล่นแบบจำลองพร้อมเสียงบรรยาย</span>
+                <span>เล่นวิดีโอพร้อมเสียงบรรยาย (01:00)</span>
               </button>
             </div>
           </div>
@@ -233,15 +237,15 @@
 
         <!-- Center Pause Overlay -->
         <div id="pauseOverlay" onclick="togglePlay()" class="hidden absolute inset-0 bg-black/45 flex items-center justify-center cursor-pointer z-10">
-          <div class="w-14 h-14 border border-white/30 bg-[#111622]/90 text-white flex items-center justify-center">
+          <div class="w-14 h-14 border border-white/30 bg-[#0E1420]/90 text-white flex items-center justify-center">
             <svg class="w-6 h-6 ml-0.5" viewBox="0 0 16 16" fill="currentColor"><path d="M4 3v10l9-5-9-5z"/></svg>
           </div>
         </div>
 
         <!-- Clean Subtitle Caption Strip -->
-        <div class="absolute bottom-3 inset-x-3 sm:inset-x-8 flex justify-center pointer-events-none">
-          <div id="subtitleBar" class="px-4 py-2 bg-[#0D131F]/92 border border-white/15 text-slate-100 text-xs sm:text-[13px] font-normal text-center max-w-3xl">
-            คลิกปุ่มด้านบนเพื่อรับชมแบบจำลองการทำงานทั้ง 6 ขั้นตอนพร้อมเสียงบรรยาย
+        <div id="domSubtitleWrap" class="absolute bottom-3 inset-x-3 sm:inset-x-8 flex justify-center pointer-events-none">
+          <div id="subtitleBar" class="px-4 py-2 bg-[#0B101B]/92 border border-white/15 text-slate-100 text-xs sm:text-[13px] font-normal text-center max-w-3xl backdrop-blur-sm">
+            คลิกเพื่อรับชมวิดีโอสาธิตกระบวนการทำงานทั้ง 6 ขั้นตอนพร้อมเสียงบรรยายสำหรับนำเสนออาจารย์
           </div>
         </div>
       </div>
@@ -250,15 +254,15 @@
       <div class="p-3.5 sm:p-4 bg-[var(--bg-sheet)] border-t border-[var(--rule)] space-y-3">
         <div class="flex items-center gap-3">
           <button id="playPauseBtn" onclick="togglePlay()" class="w-9 h-9 rounded-sm bg-[#1B365D] text-white flex items-center justify-center hover:opacity-95 shrink-0 cursor-pointer">
-            <svg id="playIconSvg" class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M4 3v10l9-5-9-5z"/></svg>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M4 3v10l9-5-9-5z"/></svg>
           </button>
 
           <div class="flex-1 flex flex-col gap-1.5 min-w-0">
-            <input id="scrubber" type="range" min="0" max="48" step="0.05" value="0" oninput="onScrub(this.value)" class="w-full video-scrubber" />
+            <input id="scrubber" type="range" min="0" max="60" step="0.04" value="0" oninput="onScrub(this.value)" class="w-full video-scrubber" />
             <div class="flex items-center justify-between text-[11px] font-mono-tech text-[var(--ink-muted)]">
               <span id="timeCurrent">00:00</span>
-              <span id="chapterHint" class="font-semibold text-[var(--ink)] truncate px-2">S01 · ภาพดาวเทียมฟรี (EPSG:32647)</span>
-              <span>00:48</span>
+              <span id="chapterHint" class="font-semibold text-[var(--ink)] truncate px-2">S01 · ภาพดาวเทียมจริง คณะวิศวะ มช.</span>
+              <span>01:00</span>
             </div>
           </div>
         </div>
@@ -272,8 +276,8 @@
     <section class="drawing-sheet rounded-md grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--rule)] text-xs hide-when-embedded">
       <div class="p-4 space-y-1">
         <div class="font-mono-tech text-[10px] font-bold text-[var(--accent-navy)]">DISCIPLINE 01 · SPATIAL &amp; QGIS</div>
-        <div class="font-bold">ภาพดาวเทียมฟรี &amp; การดัดเส้นเรขาคณิต</div>
-        <p class="text-[var(--ink-secondary)]">ดึงภาพพิกัด <code>EPSG:32647</code> ดัดมุมอาคาร 90° และหดระยะขอบปลอดภัย <code>-1.0 m</code> ส่งออกเป็น <code>.geojson</code> และ <code>.dxf</code></p>
+        <div class="font-bold">ภาพดาวเทียมจริง มช. &amp; การดัดเส้นเรขาคณิต</div>
+        <p class="text-[var(--ink-secondary)]">ใช้ภาพถ่ายดาวเทียมพิกัด <code>EPSG:32647</code> ดัดมุมอาคาร 90° และหดระยะขอบปลอดภัย <code>-1.0 m</code> ส่งออกเป็น <code>.geojson</code> และ <code>.dxf</code></p>
       </div>
       <div class="p-4 space-y-1">
         <div class="font-mono-tech text-[10px] font-bold text-[var(--accent-cobalt)]">DISCIPLINE 02 · GEOAI &amp; MCP ENGINE</div>
@@ -289,7 +293,6 @@
   </div>
 
   <script>
-    // Detect embedded mode inside slides.html
     if (new URLSearchParams(window.location.search).get("embed") === "1") {
       document.body.classList.add("is-embedded");
     }
@@ -299,89 +302,103 @@
       const lbl = document.getElementById("themeLabel");
       if (lbl) lbl.textContent = theme === "dark" ? "DARK" : "PAPER";
     }
-
     function initTheme() {
-      const saved = localStorage.getItem("capstone_studio_theme") || "paper";
-      applyTheme(saved);
+      applyTheme(localStorage.getItem("capstone_studio_theme") || "paper");
     }
-
     function toggleTheme() {
       const cur = document.documentElement.getAttribute("data-theme") || "paper";
       const next = cur === "paper" ? "dark" : "paper";
       localStorage.setItem("capstone_studio_theme", next);
       applyTheme(next);
     }
-
     window.addEventListener("message", (e) => {
-      if (e.data && e.data.type === "SET_THEME") {
-        applyTheme(e.data.theme);
-      }
+      if (e.data && e.data.type === "SET_THEME") applyTheme(e.data.theme);
     });
 
-    const SCENE_LEN = 8;
-    const DURATION = SCENE_LEN * 6;
     const CANVAS_FONT = '"Plus Jakarta Sans", "IBM Plex Sans Thai", sans-serif';
     const MONO_FONT = '"IBM Plex Mono", monospace';
+    const DURATION = 60.0;
 
+    // Exact variable scene timings synced with th-TH-NiwatNeural Professor narration
     const CHAPTERS = [
       {
-        start: 0, end: 8,
+        start: 0.0, end: 10.4,
         audio: "audio/scene1.mp3",
         code: "S01",
-        short: "ภาพดาวเทียมฟรี",
-        badge: "STAGE 01/06 · SATELLITE IMAGERY (EPSG:32647)",
+        short: "ภาพดาวเทียม มช.",
+        badge: "STAGE 01/06 · SATELLITE ORTHOPHOTO (EPSG:32647)",
         owner: "MEMBER 02 · SPATIAL & QGIS",
-        subtitle: "ขั้นที่ 1: นำเข้าภาพถ่ายดาวเทียมฟรีคณะวิศวกรรมศาสตร์ มช. บนพิกัดเมตรจริง เห็นขอบเขตหลังคาชัดเจนโดยไม่โดนต้นไม้บัง"
+        subtitle: "เริ่มต้นจากภาพถ่ายดาวเทียมฟรีของคณะวิศวกรรมศาสตร์ มช. บนระบบพิกัดเมตรจริง เห็นขอบเขตหลังคาอาคารนำร่องชัดเจน โดยไม่ถูกแนวต้นไม้บัง"
       },
       {
-        start: 8, end: 16,
+        start: 10.4, end: 19.8,
         audio: "audio/scene2.mp3",
         code: "S02",
-        short: "AI & Human Gate",
-        badge: "STAGE 02/06 · GEOAI SEGMENTATION & GATE",
+        short: "GeoAI & Gate",
+        badge: "STAGE 02/06 · GEOAI SEGMENTATION & HUMAN GATE (τ = 0.80)",
         owner: "MEMBER 01 · GEOAI & GATE",
-        subtitle: "ขั้นที่ 2–3: โมเดล AI แยกพื้นที่หลังคาสีเขียวออกจากสิ่งกีดขวางสีแดง พร้อมด่านตรวจสอบค่าความมั่นใจก่อนส่งต่อ"
+        subtitle: "จากนั้น โมเดล GeoAI จะสกัดพื้นที่หลังคาออกจากสิ่งกีดขวางบนดาดฟ้า พร้อมด่านคัดกรองค่าความมั่นใจ เพื่อให้ผู้ใช้งานตรวจสอบก่อนส่งต่อ"
       },
       {
-        start: 16, end: 24,
+        start: 19.8, end: 30.7,
         audio: "audio/scene3.mp3",
         code: "S03",
         short: "QGIS ดัดเส้น 90°",
-        badge: "STAGE 03/06 · ORTHOGONALIZE & SETBACK (-1.0m)",
+        badge: "STAGE 03/06 · ORTHOGONALIZATION & SAFETY SETBACK (-1.00m)",
         owner: "MEMBER 02 · SPATIAL & QGIS",
-        subtitle: "ขั้นที่ 4: QGIS ดัดมุมอาคารให้ตั้งฉาก 90 องศา หดระยะปลอดภัยจากขอบ 1 เมตร และส่งออกไฟล์ GeoJSON และ DXF"
+        subtitle: "ในขั้นที่สาม QGIS จะดัดเส้นขอบอาคารให้ตั้งฉาก 90 องศา หดระยะปลอดภัยจากขอบดาดฟ้า 1 เมตร และส่งออกเป็นไฟล์ GeoJSON และ DXF"
       },
       {
-        start: 24, end: 32,
+        start: 30.7, end: 39.8,
         audio: "audio/scene4.mp3",
         code: "S04",
         short: "MCP จัดเรียงแผง",
-        badge: "STAGE 04/06 · DETERMINISTIC MCP ENGINE",
+        badge: "STAGE 04/06 · DETERMINISTIC PYTHON + MCP ENGINE",
         owner: "MEMBER 01 · MCP & BASIC MEP",
-        subtitle: "ขั้นที่ 5: MCP Server รันโค้ด Python คำนวณการจัดเรียงแผงโซลาร์ 48 แผง กำลังผลิต kWp และขนาดตู้ Inverter"
+        subtitle: "ต่อมา MCP Server จะรันโค้ด Python เชิงกำหนด เพื่อจัดเรียงแผงโซลาร์ คำนวณกำลังผลิตติดตั้ง ขนาดตู้ Inverter และระยะรางสายไฟอย่างแม่นยำ"
       },
       {
-        start: 32, end: 40,
+        start: 39.8, end: 49.5,
         audio: "audio/scene5.mp3",
         code: "S05",
         short: "Revit 3D & MEP",
-        badge: "STAGE 05/06 · REVIT 3D BIM & SUN PATH",
+        badge: "STAGE 05/06 · AUTODESK REVIT 3D BIM, MEP & SUN PATH",
         owner: "MEMBER 03 · REVIT BIM",
-        subtitle: "ขั้นที่ 6: นำเข้า Revit ขึ้นโมเดลอาคาร 3 มิติ วางแผง ตู้แปลงไฟ รางสายไฟสู่ห้อง MDB และจำลองเงาแสงอาทิตย์"
+        subtitle: "ข้อมูลทั้งหมดถูกนำเข้าสู่โปรแกรม Revit เพื่อขึ้นโมเดลอาคาร 3 มิติ จัดวางแผงโซลาร์ เดินรางสายไฟไปยังห้อง MDB และจำลองเงาแสงอาทิตย์ตามเวลาจริง"
       },
       {
-        start: 40, end: 48,
+        start: 49.5, end: 60.0,
         audio: "audio/scene6.mp3",
         code: "S06",
         short: "BOQ & ประเมินผล",
-        badge: "STAGE 06/06 · AUTOMATED BOQ & BENCHMARK",
+        badge: "STAGE 06/06 · AUTOMATED REVIT BOQ & WORKFLOW BENCHMARK",
         owner: "ALL MEMBERS · EVALUATION",
-        subtitle: "สรุปผลลัพธ์: ถอดตารางวัสดุ BOQ อัตโนมัติ เปรียบเทียบเวลาทำงานกับ Manual Baseline พร้อมคู่มือมาตรฐาน SOP"
+        subtitle: "ผลลัพธ์สุดท้ายจะได้ตารางถอดปริมาณวัสดุ BOQ อัตโนมัติ ช่วยลดเวลาทำงานเทียบกับการวาดมือได้หลายเท่า ภายใต้งบประมาณข้อมูล 0 บาทและทำซ้ำได้จริง"
       }
+    ];
+
+    // Real 10 Pilot Buildings calibrated to pixel coordinates on cmu_eng_ortho_1080p.jpg (1920x1080)
+    const PILOT_BLDGS = [
+      { code: "ENG-01", x: 544, y: 86, w: 152, h: 136, conf: 0.95, kw: "41.8 kWp", obs: [[578, 128, 86, 16]] },
+      { code: "ENG-02", x: 800, y: 226, w: 204, h: 126, conf: 0.93, kw: "48.4 kWp", obs: [[838, 280, 126, 26]] },
+      { code: "ENG-03", x: 816, y: 396, w: 178, h: 106, conf: 0.96, kw: "52.8 kWp", obs: [[890, 404, 24, 18]] },
+      { code: "ENG-04", x: 1078, y: 146, w: 140, h: 140, conf: 0.94, kw: "44.0 kWp", obs: [[1170, 148, 44, 26], [1124, 198, 34, 58]] },
+      { code: "ENG-05", x: 1044, y: 314, w: 174, h: 152, conf: 0.97, kw: "79.2 kWp", obs: [[1058, 328, 34, 26], [1174, 424, 32, 30]] },
+      { code: "ENG-06", x: 1040, y: 550, w: 180, h: 136, conf: 0.95, kw: "66.0 kWp", obs: [[1186, 560, 26, 28]] },
+      { code: "ENG-07", x: 1272, y: 388, w: 198, h: 204, conf: 0.78, kw: "35.2 kWp", obs: [[1382, 412, 72, 74], [1318, 492, 76, 72]] },
+      { code: "ENG-08", x: 622, y: 592, w: 126, h: 104, conf: 0.92, kw: "26.4 kWp", obs: [[634, 666, 24, 20]] },
+      { code: "ENG-09", x: 682, y: 870, w: 216, h: 122, conf: 0.91, kw: "39.6 kWp", obs: [[770, 902, 24, 56]] },
+      { code: "ENG-10", x: 1052, y: 728, w: 162, h: 208, conf: 0.94, kw: "28.6 kWp", obs: [[1126, 742, 16, 178]] }
     ];
 
     const canvas = document.getElementById("videoCanvas");
     const ctx = canvas.getContext("2d");
+
+    // Load real CMU Engineering 1080p Orthophoto
+    const satImg = new Image();
+    let satReady = false;
+    satImg.onload = () => { satReady = true; renderFrame(); };
+    satImg.src = "assets/cmu_eng_ortho_1080p.jpg";
 
     let currentTime = 0;
     let isPlaying = false;
@@ -391,9 +408,18 @@
     let lastTs = null;
     let lastChapterIdx = -1;
     let lastPanelTick = 0;
+    let exportBurnHud = false;
+
+    function getChapterIndex(t) {
+      for (let i = 0; i < CHAPTERS.length; i++) {
+        if (t < CHAPTERS[i].end || i === CHAPTERS.length - 1) return i;
+      }
+      return 0;
+    }
 
     function setPlayButtonIcon(playing) {
       const btn = document.getElementById("playPauseBtn");
+      if (!btn) return;
       if (playing) {
         btn.innerHTML = `<svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="3" width="3" height="10"/><rect x="9.5" y="3" width="3" height="10"/></svg>`;
       } else {
@@ -416,23 +442,19 @@
         const AC = window.AudioContext || window.webkitAudioContext;
         if (AC) audioCtx = new AC();
       }
-      if (audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
       if (audioCtx && !bgmStarted) {
         bgmStarted = true;
         bgmGain = audioCtx.createGain();
-        bgmGain.gain.value = isMuted ? 0 : 0.045;
+        bgmGain.gain.value = isMuted ? 0 : 0.04;
         bgmGain.connect(audioCtx.destination);
-
-        const freqs = [110, 164.81, 220, 277.18];
-        freqs.forEach((f, i) => {
+        [110, 164.81, 220, 277.18].forEach((f, i) => {
           const osc = audioCtx.createOscillator();
           const filter = audioCtx.createBiquadFilter();
           osc.type = i % 2 === 0 ? "sine" : "triangle";
           osc.frequency.value = f;
           filter.type = "lowpass";
-          filter.frequency.value = 380;
+          filter.frequency.value = 360;
           osc.connect(filter);
           filter.connect(bgmGain);
           osc.start();
@@ -443,45 +465,30 @@
     function playSFX(type) {
       if (isMuted || !audioCtx || audioCtx.state !== "running") return;
       const now = audioCtx.currentTime;
-
       if (type === "whoosh") {
-        const osc = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
+        const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
         osc.type = "sine";
-        osc.frequency.setValueAtTime(150, now);
-        osc.frequency.exponentialRampToValueAtTime(55, now + 0.32);
-        g.gain.setValueAtTime(0.12, now);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+        osc.frequency.setValueAtTime(145, now);
+        osc.frequency.exponentialRampToValueAtTime(52, now + 0.3);
+        g.gain.setValueAtTime(0.10, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
         osc.connect(g); g.connect(audioCtx.destination);
-        osc.start(now); osc.stop(now + 0.38);
-      } else if (type === "laser") {
-        const osc = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(300, now);
-        osc.frequency.linearRampToValueAtTime(620, now + 0.42);
-        g.gain.setValueAtTime(0.025, now);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
-        osc.connect(g); g.connect(audioCtx.destination);
-        osc.start(now); osc.stop(now + 0.5);
+        osc.start(now); osc.stop(now + 0.36);
       } else if (type === "tick") {
-        const osc = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
+        const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
         osc.type = "triangle";
-        osc.frequency.setValueAtTime(840, now);
-        osc.frequency.exponentialRampToValueAtTime(420, now + 0.04);
-        g.gain.setValueAtTime(0.04, now);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        osc.frequency.setValueAtTime(820, now);
+        osc.frequency.exponentialRampToValueAtTime(420, now + 0.035);
+        g.gain.setValueAtTime(0.032, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
         osc.connect(g); g.connect(audioCtx.destination);
-        osc.start(now); osc.stop(now + 0.06);
+        osc.start(now); osc.stop(now + 0.05);
       } else if (type === "chime") {
         [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
-          const osc = audioCtx.createOscillator();
-          const g = audioCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.value = freq;
+          const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+          osc.type = "sine"; osc.frequency.value = freq;
           g.gain.setValueAtTime(0.001, now + idx * 0.06);
-          g.gain.linearRampToValueAtTime(0.055, now + idx * 0.06 + 0.03);
+          g.gain.linearRampToValueAtTime(0.048, now + idx * 0.06 + 0.03);
           g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.65);
           osc.connect(g); g.connect(audioCtx.destination);
           osc.start(now + idx * 0.06); osc.stop(now + idx * 0.06 + 0.7);
@@ -490,12 +497,9 @@
     }
 
     function stopAllVoices() {
-      voiceTracks.forEach(a => {
-        a.pause();
-        a.currentTime = 0;
-      });
-      document.getElementById("eqIndicator").classList.add("hidden");
-      document.getElementById("eqIndicator").classList.remove("flex");
+      voiceTracks.forEach(a => { a.pause(); a.currentTime = 0; });
+      const eq = document.getElementById("eqIndicator");
+      if (eq) { eq.classList.add("hidden"); eq.classList.remove("flex"); }
     }
 
     function playVoiceForChapter(chIdx, offsetSec = 0) {
@@ -505,57 +509,28 @@
       if (!track) return;
       track.playbackRate = speed;
       try {
-        track.currentTime = Math.max(0, Math.min(offsetSec, (track.duration || 8) - 0.1));
+        track.currentTime = Math.max(0, Math.min(offsetSec, (track.duration || 9) - 0.1));
       } catch (_) {}
       track.play().then(() => {
-        document.getElementById("eqIndicator").classList.remove("hidden");
-        document.getElementById("eqIndicator").classList.add("flex");
+        const eq = document.getElementById("eqIndicator");
+        if (eq) { eq.classList.remove("hidden"); eq.classList.add("flex"); }
       }).catch(() => {});
       track.onended = () => {
-        document.getElementById("eqIndicator").classList.add("hidden");
-        document.getElementById("eqIndicator").classList.remove("flex");
+        const eq = document.getElementById("eqIndicator");
+        if (eq) { eq.classList.add("hidden"); eq.classList.remove("flex"); }
       };
     }
 
-    function startWithSound() {
-      hasStarted = true;
-      document.getElementById("startOverlay").classList.add("hidden");
-      initAudioEngine();
-      isPlaying = true;
-      setPlayButtonIcon(true);
-      document.getElementById("pauseOverlay").classList.add("hidden");
-      lastChapterIdx = -1;
-      currentTime = 0;
-      playSFX("whoosh");
-      renderFrame();
-    }
-
-    function handleStageClick() {
-      if (!hasStarted) { startWithSound(); return; }
-      togglePlay();
-    }
-
-    function toggleMute() {
-      isMuted = !isMuted;
-      document.getElementById("muteLabel").textContent = isMuted ? "MUTED" : "AUDIO ON";
-      if (bgmGain) bgmGain.gain.value = isMuted ? 0 : 0.045;
-      if (isMuted) {
-        stopAllVoices();
-      } else if (isPlaying && hasStarted) {
-        const chIdx = Math.min(CHAPTERS.length - 1, Math.floor(currentTime / SCENE_LEN));
-        playVoiceForChapter(chIdx, currentTime - chIdx * SCENE_LEN);
-      }
-    }
-
-    // ==================== CANVAS HELPERS & 6 SCENES ====================
+    // ==================== MATH & CAD DRAWING PRIMITIVES ====================
     const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
     const lerp = (a, b, t) => a + (b - a) * t;
     const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t), 3);
-    const easeInOut = (t) => { t = clamp(t); return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
+    const easeInOutCubic = (t) => { t = clamp(t); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
 
     function fmtTime(sec) {
-      const s = Math.floor(sec);
-      return `00:${String(s).padStart(2, "0")}`;
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
     }
 
     function roundRect(c, x, y, w, h, r) {
@@ -563,391 +538,1187 @@
       c.roundRect(x, y, w, h, r);
     }
 
-    function drawGrid(W, H) {
-      ctx.strokeStyle = "rgba(148,163,184,0.07)";
+    function drawTechGrid(W, H, step = 48, alpha = 0.065) {
+      ctx.strokeStyle = `rgba(148, 163, 184, ${alpha})`;
       ctx.lineWidth = 1;
-      for (let x = 0; x < W; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-      for (let y = 0; y < H; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      for (let x = 0; x <= W; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y <= H; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
     }
 
-    function drawScene1(W, H, p) {
-      const zoom = lerp(0.76, 1.0, easeOutCubic(p * 1.4));
-      ctx.save();
-      ctx.fillStyle = "#16241C"; ctx.fillRect(0, 0, W, H);
-      ctx.translate(W / 2, H / 2); ctx.scale(zoom, zoom); ctx.translate(-W / 2, -H / 2);
-      ctx.fillStyle = "#1E3126"; ctx.fillRect(40, 40, W - 80, H - 80);
-      ctx.fillStyle = "#2D3748"; ctx.fillRect(0, H - 96, W, 54);
-      ctx.strokeStyle = "rgba(226,232,240,0.4)"; ctx.setLineDash([14, 10]); ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.moveTo(0, H - 69); ctx.lineTo(W, H - 69); ctx.stroke(); ctx.setLineDash([]);
+    function drawCornerBrackets(x, y, w, h, len, color, lw = 2.5) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lw;
+      ctx.beginPath();
+      ctx.moveTo(x, y + len); ctx.lineTo(x, y); ctx.lineTo(x + len, y);
+      ctx.moveTo(x + w - len, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + len);
+      ctx.moveTo(x, y + h - len); ctx.lineTo(x, y + h); ctx.lineTo(x + len, y + h);
+      ctx.moveTo(x + w - len, y + h); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w, y + h - len);
+      ctx.stroke();
+    }
 
-      [[130, 120, 42], [160, 400, 38], [820, 130, 44], [835, 380, 46], [115, 260, 32]].forEach(([tx, ty, tr]) => {
-        ctx.fillStyle = "#14432A"; ctx.beginPath(); ctx.arc(tx, ty, tr, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#1B5737"; ctx.beginPath(); ctx.arc(tx - 5, ty - 5, tr * 0.72, 0, Math.PI * 2); ctx.fill();
+    function drawDimLine(x1, y1, x2, y2, label, color = "#7DD3FC") {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      const nx = -Math.sin(ang) * 8, ny = Math.cos(ang) * 8;
+      ctx.beginPath();
+      ctx.moveTo(x1 - nx, y1 - ny); ctx.lineTo(x1 + nx, y1 + ny);
+      ctx.moveTo(x2 - nx, y2 - ny); ctx.lineTo(x2 + nx, y2 + ny);
+      ctx.stroke();
+
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      ctx.font = `600 18px ${MONO_FONT}`;
+      const tw = ctx.measureText(label).width + 24;
+      ctx.fillStyle = "#0B111E";
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.4;
+      roundRect(ctx, mx - tw / 2, my - 16, tw, 32, 4);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#F1F5F9";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, mx, my + 1);
+      ctx.restore();
+    }
+
+    function drawPVModule2D(x, y, w, h) {
+      // Metallic silver frame + deep monocrystalline sapphire silicon + cell gridlines
+      ctx.fillStyle = "#0F295C";
+      ctx.fillRect(x, y, w, h);
+      const grad = ctx.createLinearGradient(x, y, x + w, y + h);
+      grad.addColorStop(0, "#1E40AF");
+      grad.addColorStop(0.5, "#172E6E");
+      grad.addColorStop(1, "#0D1F4D");
+      ctx.fillStyle = grad;
+      ctx.fillRect(x + 1.5, y + 1.5, w - 3, h - 3);
+
+      // Subtle busbar cell grid
+      ctx.strokeStyle = "rgba(147, 197, 253, 0.25)";
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.moveTo(x + w / 3, y + 1.5); ctx.lineTo(x + w / 3, y + h - 1.5);
+      ctx.moveTo(x + (2 * w) / 3, y + 1.5); ctx.lineTo(x + (2 * w) / 3, y + h - 1.5);
+      ctx.moveTo(x + 1.5, y + h / 2); ctx.lineTo(x + w - 1.5, y + h / 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = "#CBD5E1";
+      ctx.lineWidth = 1.3;
+      ctx.strokeRect(x, y, w, h);
+    }
+
+    // ==================== SCENE 1: REAL CMU ENGINEERING ORTHOPHOTO (1080P) ====================
+    function drawScene1(W, H, p) {
+      ctx.save();
+      ctx.fillStyle = "#0B121C";
+      ctx.fillRect(0, 0, W, H);
+
+      // Slow cinematic push-in centered on the Engineering building cluster
+      const zoom = lerp(1.0, 1.12, easeInOutCubic(p));
+      const focusX = 1040, focusY = 480;
+      ctx.save();
+      ctx.translate(focusX, focusY);
+      ctx.scale(zoom, zoom);
+      ctx.translate(-focusX, -focusY);
+
+      if (satReady) {
+        ctx.drawImage(satImg, 0, 0, W, H);
+        // Subtle architectural vignette/contrast grade so white/cyan CAD lines read crisply
+        ctx.fillStyle = "rgba(9, 15, 26, 0.24)";
+        ctx.fillRect(0, 0, W, H);
+      } else {
+        drawTechGrid(W, H, 48, 0.12);
+      }
+
+      // Metric UTM Grid Overlay (EPSG:32647)
+      const gridAlpha = easeOutCubic(p * 2.2) * 0.34;
+      ctx.strokeStyle = `rgba(125, 211, 252, ${gridAlpha})`;
+      ctx.lineWidth = 1;
+      for (let gx = 240; gx < W; gx += 240) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+      }
+      for (let gy = 180; gy < H; gy += 180) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+      }
+
+      // Sequential target lock onto 10 real CMU Engineering Pilot Buildings
+      const lockProgress = clamp((p - 0.14) / 0.65) * PILOT_BLDGS.length;
+      PILOT_BLDGS.forEach((b, idx) => {
+        const bp = easeOutCubic(clamp(lockProgress - idx));
+        if (bp <= 0) return;
+        ctx.save();
+        ctx.globalAlpha = bp;
+
+        // Subtle cyan fill + crisp corner brackets on actual building roofs
+        ctx.fillStyle = "rgba(14, 165, 233, 0.18)";
+        ctx.fillRect(b.x, b.y, b.w, b.h);
+        ctx.strokeStyle = "rgba(186, 230, 253, 0.7)";
+        ctx.lineWidth = 1.6;
+        ctx.strokeRect(b.x, b.y, b.w, b.h);
+        drawCornerBrackets(b.x - 4, b.y - 4, b.w + 8, b.h + 8, 14, "#38BDF8", 2.6);
+
+        // Building Code Tag (place at bottom-left for ENG-01 so top HUD never overlaps)
+        const tagY = idx === 0 ? b.y + b.h - 30 : b.y + 6;
+        ctx.fillStyle = "rgba(11, 17, 30, 0.9)";
+        ctx.strokeStyle = "#38BDF8";
+        ctx.lineWidth = 1.2;
+        roundRect(ctx, b.x + 6, tagY, 78, 24, 3);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#E0F2FE";
+        ctx.font = `600 13px ${MONO_FONT}`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(b.code, b.x + 45, tagY + 12);
+        ctx.restore();
       });
 
-      const rx = 240, ry = 105, rw = 480, rh = 280;
-      ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.fillRect(rx + 10, ry + 12, rw, rh);
-      ctx.fillStyle = "#94A3B8"; ctx.fillRect(rx, ry, rw, rh);
-      ctx.fillStyle = "#CBD5E1"; ctx.fillRect(rx + 14, ry + 14, rw - 28, rh - 28);
+      ctx.restore();
 
-      ctx.fillStyle = "#475569"; ctx.fillRect(rx + 56, ry + 48, 76, 52);
-      ctx.fillStyle = "#FFFFFF"; ctx.font = `600 13px ${CANVAS_FONT}`; ctx.textAlign = "center";
-      ctx.fillText("HVAC", rx + 94, ry + 79);
+      // Left Architectural Telemetry Panel
+      const hudP = easeOutCubic(clamp((p - 0.08) / 0.3));
+      ctx.save();
+      ctx.globalAlpha = hudP;
+      const hx = lerp(24, 48, hudP), hy = 112, hw = 430, hh = 290;
+      ctx.fillStyle = "rgba(11, 17, 29, 0.90)";
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+      ctx.lineWidth = 1.5;
+      roundRect(ctx, hx, hy, hw, hh, 6);
+      ctx.fill(); ctx.stroke();
 
-      ctx.fillStyle = "#334155"; ctx.beginPath(); ctx.arc(rx + 382, ry + 78, 30, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#FFFFFF"; ctx.fillText("TANK", rx + 382, ry + 82);
+      ctx.fillStyle = "#38BDF8";
+      ctx.fillRect(hx, hy, 5, hh);
 
-      ctx.fillStyle = "#38BDF8"; ctx.fillRect(rx + 195, ry + 178, 108, 56);
-      ctx.fillStyle = "#0F172A"; ctx.fillText("SKYLIGHT", rx + 249, ry + 210);
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = "#7DD3FC";
+      ctx.font = `600 15px ${MONO_FONT}`;
+      ctx.fillText("CMU FACULTY OF ENGINEERING", hx + 26, hy + 40);
 
-      const rulerAlpha = easeOutCubic((p - 0.25) * 2.5);
-      if (rulerAlpha > 0) {
-        ctx.globalAlpha = rulerAlpha;
-        ctx.strokeStyle = "#7DD3FC"; ctx.lineWidth = 1.8;
-        ctx.beginPath(); ctx.moveTo(rx, ry - 20); ctx.lineTo(rx + rw, ry - 20); ctx.stroke();
-        ctx.fillStyle = "#0F172A"; roundRect(ctx, rx + rw / 2 - 78, ry - 33, 156, 24, 3); ctx.fill();
-        ctx.fillStyle = "#E0F2FE"; ctx.font = `600 12px ${MONO_FONT}`;
-        ctx.fillText("24.00 m (EPSG:32647)", rx + rw / 2, ry - 17);
+      ctx.fillStyle = "#F8FAFC";
+      ctx.font = `700 24px ${CANVAS_FONT}`;
+      ctx.fillText("พื้นที่นำร่อง 10 อาคาร (งบ 0 บาท)", hx + 26, hy + 78);
 
-        ctx.beginPath(); ctx.moveTo(rx - 20, ry); ctx.lineTo(rx - 20, ry + rh); ctx.stroke();
-        ctx.fillStyle = "#0F172A"; roundRect(ctx, rx - 88, ry + rh / 2 - 12, 82, 24, 3); ctx.fill();
-        ctx.fillStyle = "#E0F2FE"; ctx.fillText("16.00 m", rx - 47, ry + rh / 2 + 4);
-      }
+      const lockedCount = Math.min(10, Math.floor(clamp((p - 0.14) / 0.65) * 10.5));
+      const rows = [
+        ["COORDINATE CRS", "EPSG:32647 (UTM 47N)"],
+        ["LOCKED ENVELOPES", `${lockedCount} / 10 BUILDINGS`],
+        ["TREE OCCLUSION", "0.0% (ABOVE CANOPY)"],
+        ["ACQUISITION COST", "0 THB (NO UAV / DRONE)"]
+      ];
+      rows.forEach(([k, v], i) => {
+        const ry = hy + 124 + i * 38;
+        ctx.fillStyle = "#94A3B8";
+        ctx.font = `500 14px ${MONO_FONT}`;
+        ctx.fillText(k, hx + 26, ry);
+        ctx.fillStyle = i === 2 ? "#5EEAD4" : "#F1F5F9";
+        ctx.font = `600 15px ${MONO_FONT}`;
+        ctx.fillText(v, hx + 205, ry);
+      });
+      ctx.restore();
       ctx.restore();
     }
 
+    // ==================== SCENE 2: GEOAI SEGMENTATION & HUMAN GATE ====================
     function drawScene2(W, H, p) {
-      ctx.fillStyle = "#0D131F"; ctx.fillRect(0, 0, W, H); drawGrid(W, H);
-      const rx = 240, ry = 105, rw = 480, rh = 280;
-      const scanP = easeInOut(clamp(p / 0.62));
-      const scanX = rx + rw * scanP;
+      ctx.save();
+      ctx.fillStyle = "#0A0F1A";
+      ctx.fillRect(0, 0, W, H);
 
-      ctx.fillStyle = "#64748B"; ctx.fillRect(rx, ry, rw, rh);
-      ctx.fillStyle = "#94A3B8"; ctx.fillRect(rx + 14, ry + 14, rw - 28, rh - 28);
-      ctx.fillStyle = "#475569"; ctx.fillRect(rx + 56, ry + 48, 76, 52);
-      ctx.fillStyle = "#334155"; ctx.beginPath(); ctx.arc(rx + 382, ry + 78, 30, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#0284C7"; ctx.fillRect(rx + 195, ry + 178, 108, 56);
+      // Zoom right into the central buildings (shifted right of the left inspector card)
+      const camZoom = lerp(1.62, 1.82, easeOutCubic(p));
+      const focusX = 1155, focusY = 420;
+      const scanP = easeInOutCubic(clamp(p / 0.62));
+      const worldScanX = lerp(780, 1520, scanP);
 
       ctx.save();
-      ctx.beginPath(); ctx.rect(rx - 10, ry - 10, (scanX - rx) + 10, rh + 20); ctx.clip();
-      ctx.fillStyle = "rgba(16,185,129,0.34)"; ctx.strokeStyle = "#34D399"; ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.moveTo(rx + 4, ry + 2); ctx.lineTo(rx + rw - 3, ry - 2);
-      ctx.lineTo(rx + rw + 3, ry + rh - 4); ctx.lineTo(rx - 2, ry + rh + 2);
-      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.translate(W * 0.64, H * 0.49);
+      ctx.scale(camZoom, camZoom);
+      ctx.translate(-focusX, -focusY);
 
-      ctx.fillStyle = "rgba(220,38,38,0.75)"; ctx.strokeStyle = "#FCA5A5"; ctx.lineWidth = 2;
-      ctx.fillRect(rx + 52, ry + 44, 84, 60); ctx.strokeRect(rx + 52, ry + 44, 84, 60);
-      ctx.beginPath(); ctx.arc(rx + 382, ry + 78, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillRect(rx + 191, ry + 174, 116, 64); ctx.strokeRect(rx + 191, ry + 174, 116, 64);
+      if (satReady) {
+        ctx.drawImage(satImg, 0, 0, W, H);
+        ctx.fillStyle = "rgba(8, 13, 24, 0.42)";
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      const focusSet = [PILOT_BLDGS[1], PILOT_BLDGS[2], PILOT_BLDGS[3], PILOT_BLDGS[4], PILOT_BLDGS[5], PILOT_BLDGS[6]];
+
+      // Clipped AI Segmentation Reveal behind laser scan line
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(700, 50, worldScanX - 700, 820);
+      ctx.clip();
+
+      focusSet.forEach((b) => {
+        const isReview = b.conf < 0.80;
+        ctx.fillStyle = isReview ? "rgba(245, 158, 11, 0.30)" : "rgba(16, 185, 129, 0.34)";
+        ctx.strokeStyle = isReview ? "#FBBF24" : "#34D399";
+        ctx.lineWidth = 2.2;
+        ctx.fillRect(b.x, b.y, b.w, b.h);
+        ctx.strokeRect(b.x, b.y, b.w, b.h);
+
+        // Obstacles in Crimson
+        b.obs.forEach(([ox, oy, ow, oh]) => {
+          ctx.fillStyle = "rgba(220, 38, 38, 0.72)";
+          ctx.strokeStyle = "#FCA5A5";
+          ctx.lineWidth = 1.6;
+          ctx.fillRect(ox, oy, ow, oh);
+          ctx.strokeRect(ox, oy, ow, oh);
+        });
+
+        // Confidence Tag per roof
+        ctx.fillStyle = "rgba(11, 17, 30, 0.92)";
+        ctx.strokeStyle = isReview ? "#FBBF24" : "#34D399";
+        ctx.lineWidth = 1.2;
+        roundRect(ctx, b.x + 8, b.y + 8, 126, 22, 3);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = isReview ? "#FDE68A" : "#A7F3D0";
+        ctx.font = `600 10.5px ${MONO_FONT}`;
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        const verified = p > 0.76 && isReview;
+        ctx.fillText(
+          verified ? `${b.code} · VERIFIED ✓` : `${b.code} · τ=${b.conf.toFixed(2)}`,
+          b.x + 15,
+          b.y + 19
+        );
+      });
       ctx.restore();
 
-      if (p < 0.65) {
-        const grad = ctx.createLinearGradient(scanX - 36, 0, scanX + 6, 0);
-        grad.addColorStop(0, "rgba(56,189,248,0)"); grad.addColorStop(1, "rgba(56,189,248,0.75)");
-        ctx.fillStyle = grad; ctx.fillRect(scanX - 36, ry - 16, 42, rh + 32);
-        ctx.strokeStyle = "#7DD3FC"; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(scanX, ry - 18); ctx.lineTo(scanX, ry + rh + 18); ctx.stroke();
+      // Active GeoAI Laser Scan Beam
+      if (p < 0.66) {
+        const grad = ctx.createLinearGradient(worldScanX - 50, 0, worldScanX + 6, 0);
+        grad.addColorStop(0, "rgba(56, 189, 248, 0)");
+        grad.addColorStop(1, "rgba(56, 189, 248, 0.65)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(worldScanX - 50, 80, 56, 700);
+        ctx.strokeStyle = "#E0F2FE";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(worldScanX, 80); ctx.lineTo(worldScanX, 780); ctx.stroke();
       }
 
-      ctx.fillStyle = "#161E2E"; ctx.strokeStyle = "#334155"; ctx.lineWidth = 1;
-      roundRect(ctx, 270, 52, 420, 30, 3); ctx.fill(); ctx.stroke();
-      ctx.font = `600 12px ${CANVAS_FONT}`; ctx.textAlign = "center";
-      ctx.fillStyle = "#6EE7B7"; ctx.fillText("■ ROOF ENVELOPE (พื้นที่หลังคา)", 380, 71);
-      ctx.fillStyle = "#FCA5A5"; ctx.fillText("■ OBSTACLE (สิ่งกีดขวาง)", 585, 71);
+      ctx.restore();
 
-      const gateP = easeOutCubic((p - 0.56) * 3);
-      if (gateP > 0) {
-        ctx.save(); ctx.globalAlpha = gateP;
-        const gy = lerp(426, 404, gateP);
-        ctx.fillStyle = "#08332C"; ctx.strokeStyle = "#2DD4BF"; ctx.lineWidth = 1.5;
-        roundRect(ctx, 275, gy, 410, 38, 3); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = "#CCFBF1"; ctx.font = `600 13px ${MONO_FONT}`;
-        ctx.fillText("CONFIDENCE GATE (τ = 0.80) : 0.94 VERIFIED", 480, gy + 24);
-        ctx.restore();
-      }
+      // Left GeoAI Classification & Confidence Gate Inspector Card
+      const cardP = easeOutCubic(clamp((p - 0.06) / 0.25));
+      ctx.save();
+      ctx.globalAlpha = cardP;
+      const cx = 48, cy = 112, cw = 460, ch = 360;
+      ctx.fillStyle = "rgba(11, 17, 29, 0.93)";
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+      ctx.lineWidth = 1.5;
+      roundRect(ctx, cx, cy, cw, ch, 6);
+      ctx.fill(); ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#60A5FA";
+      ctx.font = `600 15px ${MONO_FONT}`;
+      ctx.fillText("GEOAI ROOF & OBSTACLE SEGMENTATION", cx + 26, cy + 40);
+
+      ctx.fillStyle = "#F8FAFC";
+      ctx.font = `700 23px ${CANVAS_FONT}`;
+      ctx.fillText("สกัดขอบเขตหลังคา & ด่านตรวจ τ = 0.80", cx + 26, cy + 76);
+
+      // Legend Swatches
+      ctx.fillStyle = "#10B981"; ctx.fillRect(cx + 26, cy + 106, 18, 18);
+      ctx.fillStyle = "#E2E8F0"; ctx.font = `500 16px ${CANVAS_FONT}`;
+      ctx.fillText("พื้นที่หลังคาใช้งานได้ (Roof Envelope)", cx + 56, cy + 121);
+
+      ctx.fillStyle = "#DC2626"; ctx.fillRect(cx + 26, cy + 140, 18, 18);
+      ctx.fillStyle = "#E2E8F0";
+      ctx.fillText("สิ่งกีดขวาง: แอร์ / แท็งก์น้ำ / โถงลิฟต์", cx + 56, cy + 155);
+
+      // Human-in-the-Loop Gate Box
+      const gateDone = p > 0.74;
+      ctx.fillStyle = gateDone ? "rgba(15, 118, 110, 0.25)" : "rgba(180, 83, 9, 0.22)";
+      ctx.strokeStyle = gateDone ? "#2DD4BF" : "#F59E0B";
+      ctx.lineWidth = 1.6;
+      roundRect(ctx, cx + 24, cy + 188, cw - 48, 144, 5);
+      ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = gateDone ? "#5EEAD4" : "#FCD34D";
+      ctx.font = `600 14px ${MONO_FONT}`;
+      ctx.fillText("HUMAN-IN-THE-LOOP GATE (THRESHOLD τ = 0.80)", cx + 40, cy + 218);
+
+      ctx.fillStyle = "#F1F5F9";
+      ctx.font = `500 15px ${CANVAS_FONT}`;
+      ctx.fillText("• อาคารทั่วไป (9 หลัง): τ = 0.91–0.97 → ผ่านอัตโนมัติ", cx + 40, cy + 252);
+      ctx.fillStyle = gateDone ? "#A7F3D0" : "#FDE68A";
+      ctx.fillText(
+        gateDone
+          ? "• อาคาร 30 ปี (ENG-07, τ = 0.78): ผู้ใช้ยืนยันขอบเขตแล้ว ✓"
+          : "• อาคาร 30 ปี (ENG-07, τ = 0.78): แจ้งเตือนให้คนตรวจสอบ...",
+        cx + 40,
+        cy + 284
+      );
+      ctx.restore();
+      ctx.restore();
     }
 
+    // ==================== SCENE 3: QGIS ORTHOGONALIZE & SAFETY SETBACK ====================
     function drawScene3(W, H, p) {
-      ctx.fillStyle = "#0D131F"; ctx.fillRect(0, 0, W, H); drawGrid(W, H);
-      const rx = 240, ry = 105, rw = 480, rh = 280;
-      const snapP = easeOutCubic(clamp(p / 0.32));
-      const setbackP = easeOutCubic(clamp((p - 0.28) / 0.35));
-      const dxfP = easeOutCubic(clamp((p - 0.68) / 0.25));
+      ctx.save();
+      ctx.fillStyle = "#0B101B";
+      ctx.fillRect(0, 0, W, H);
+      drawTechGrid(W, H, 40, 0.085);
 
-      const wob = (1 - snapP) * 6;
-      ctx.strokeStyle = "#CBD5E1"; ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(rx + wob, ry - wob); ctx.lineTo(rx + rw - wob, ry + wob);
-      ctx.lineTo(rx + rw + wob, ry + rh - wob); ctx.lineTo(rx - wob, ry + rh + wob);
-      ctx.closePath(); ctx.stroke();
+      const snapP = easeOutCubic(clamp(p / 0.30));
+      const setbackP = easeOutCubic(clamp((p - 0.26) / 0.34));
+      const exportP = easeOutCubic(clamp((p - 0.64) / 0.26));
 
-      if (snapP > 0.7) {
-        ctx.strokeStyle = "#FBBF24"; ctx.lineWidth = 1.8;
-        ctx.strokeRect(rx, ry, 12, 12); ctx.strokeRect(rx + rw - 12, ry, 12, 12);
-        ctx.strokeRect(rx, ry + rh - 12, 12, 12); ctx.strokeRect(rx + rw - 12, ry + rh - 12, 12, 12);
+      // Main Architectural CAD Roof Sheet for Pilot Building ENG-05 (46.0m x 38.0m)
+      const rx = 620, ry = 185, rw = 940, rh = 650;
+
+      // Subtle real satellite crop of ENG-05 blended inside the slab at 24% opacity!
+      if (satReady) {
+        ctx.save();
+        ctx.globalAlpha = 0.26;
+        ctx.beginPath(); ctx.rect(rx, ry, rw, rh); ctx.clip();
+        ctx.drawImage(satImg, 1044, 314, 174, 152, rx, ry, rw, rh);
+        ctx.restore();
       }
 
-      const pad = 26 * setbackP;
-      ctx.fillStyle = "rgba(56,189,248,0.16)"; ctx.strokeStyle = "#38BDF8"; ctx.lineWidth = 1.8;
-      ctx.setLineDash([7, 5]);
-      ctx.fillRect(rx + pad, ry + pad, rw - pad * 2, rh - pad * 2);
+      // Raw AI Polygon morphing to 90-deg Orthogonal Slab
+      const j = (1 - snapP) * 16;
+      ctx.strokeStyle = "#E2E8F0";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(rx + j, ry - j * 0.7);
+      ctx.lineTo(rx + rw - j * 0.9, ry + j);
+      ctx.lineTo(rx + rw + j * 0.6, ry + rh - j);
+      ctx.lineTo(rx - j * 0.8, ry + rh + j * 0.6);
+      ctx.closePath();
+      ctx.stroke();
+
+      // 90-degree Orthogonal Right-Angle Corner Symbols & CAD Dimension Lines
+      if (snapP > 0.65) {
+        const ca = clamp((snapP - 0.65) / 0.35);
+        ctx.save();
+        ctx.globalAlpha = ca;
+        ctx.strokeStyle = "#38BDF8";
+        ctx.lineWidth = 2.4;
+        const s = 26;
+        ctx.strokeRect(rx, ry, s, s);
+        ctx.strokeRect(rx + rw - s, ry, s, s);
+        ctx.strokeRect(rx, ry + rh - s, s, s);
+        ctx.strokeRect(rx + rw - s, ry + rh - s, s, s);
+
+        drawDimLine(rx, ry - 44, rx + rw, ry - 44, "46.00 m (ORTHOGONAL 90°)", "#38BDF8");
+        drawDimLine(rx + rw + 48, ry, rx + rw + 48, ry + rh, "38.00 m", "#38BDF8");
+        ctx.restore();
+      }
+
+      // -1.00 m Perimeter Safety Setback Buffer
+      if (setbackP > 0) {
+        const pad = 44 * setbackP;
+        ctx.save();
+        ctx.fillStyle = "rgba(14, 165, 233, 0.14)";
+        ctx.strokeStyle = "#F59E0B";
+        ctx.lineWidth = 2.6;
+        ctx.setLineDash([12, 8]);
+        ctx.fillRect(rx + pad, ry + pad, rw - pad * 2, rh - pad * 2);
+        ctx.strokeRect(rx + pad, ry + pad, rw - pad * 2, rh - pad * 2);
+        ctx.setLineDash([]);
+
+        // Setback Callout Tag
+        if (setbackP > 0.45) {
+          ctx.fillStyle = "#291A06";
+          ctx.strokeStyle = "#F59E0B";
+          ctx.lineWidth = 1.5;
+          roundRect(ctx, rx + pad + 18, ry + pad - 16, 235, 32, 4);
+          ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#FDE68A";
+          ctx.font = `600 14px ${MONO_FONT}`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("SAFETY SETBACK : -1.00 m", rx + pad + 135, ry + pad);
+        }
+        ctx.restore();
+      }
+
+      // Rooftop Obstacles + +0.50m Maintenance Buffer Hatching
+      const obsList = [
+        { x: rx + 96, y: ry + 86, w: 175, h: 125, label: "HVAC CHILLER (+0.5m)" },
+        { x: rx + 655, y: ry + 425, w: 165, h: 135, label: "ELEVATOR CORE (+0.5m)" },
+        { x: rx + 390, y: ry + 260, w: 155, h: 110, label: "ROOF SKYLIGHT (+0.5m)" }
+      ];
+      const opad = 18 * setbackP;
+      obsList.forEach(o => {
+        ctx.fillStyle = "#0B101B";
+        ctx.fillRect(o.x - opad, o.y - opad, o.w + opad * 2, o.h + opad * 2);
+        ctx.fillStyle = "rgba(220, 38, 38, 0.22)";
+        ctx.strokeStyle = "#F87171";
+        ctx.lineWidth = 2;
+        ctx.fillRect(o.x, o.y, o.w, o.h);
+        ctx.strokeRect(o.x, o.y, o.w, o.h);
+
+        if (setbackP > 0.2) {
+          ctx.strokeStyle = "#FCA5A5";
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([6, 5]);
+          ctx.strokeRect(o.x - opad, o.y - opad, o.w + opad * 2, o.h + opad * 2);
+          ctx.setLineDash([]);
+        }
+        ctx.fillStyle = "#FECACA";
+        ctx.font = `600 12.5px ${MONO_FONT}`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(o.label, o.x + o.w / 2, o.y + o.h / 2);
+      });
+
+      // Left QGIS Processing Specification Card
+      const lx = 48, ly = 140, lw = 490, lh = 520;
+      ctx.fillStyle = "rgba(13, 20, 34, 0.94)";
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.32)";
+      ctx.lineWidth = 1.5;
+      roundRect(ctx, lx, ly, lw, lh, 6);
+      ctx.fill(); ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = "#38BDF8";
+      ctx.font = `600 15px ${MONO_FONT}`;
+      ctx.fillText("QGIS GEOMETRIC PROCESSING", lx + 28, ly + 44);
+      ctx.fillStyle = "#F8FAFC";
+      ctx.font = `700 24px ${CANVAS_FONT}`;
+      ctx.fillText("เตรียมแปลนวิศวกรรมสเกล 1:1 เมตร", lx + 28, ly + 82);
+
+      const steps = [
+        { active: snapP > 0.2, code: "01", title: "Polygonize & Orthogonalize (90°)", sub: "ดัดเส้นขอบอาคารให้ตั้งฉาก ลดรอยหยักจากพิกเซลภาพ" },
+        { active: setbackP > 0.3, code: "02", title: "Perimeter Safety Setback (-1.00 m)", sub: "เว้นทางเดินรอบขอบดาดฟ้าตามหลักความปลอดภัย" },
+        { active: setbackP > 0.6, code: "03", title: "Obstacle Buffer Cutout (+0.50 m)", sub: "เจาะช่องเว้นระยะซ่อมบำรุงรอบแอร์และปล่องลิฟต์" },
+        { active: exportP > 0.2, code: "04", title: "Dual CAD / GIS Artifact Export", sub: "ส่งออก roof_usable.geojson และ site_solar.dxf" }
+      ];
+      steps.forEach((s, idx) => {
+        const sy = ly + 122 + idx * 92;
+        ctx.fillStyle = s.active ? "rgba(14, 165, 233, 0.14)" : "rgba(30, 41, 59, 0.4)";
+        ctx.strokeStyle = s.active ? "#38BDF8" : "#334155";
+        ctx.lineWidth = 1.4;
+        roundRect(ctx, lx + 24, sy, lw - 48, 76, 4);
+        ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = s.active ? "#7DD3FC" : "#64748B";
+        ctx.font = `600 14px ${MONO_FONT}`;
+        ctx.fillText(`STEP ${s.code}`, lx + 42, sy + 28);
+        ctx.fillStyle = s.active ? "#F8FAFC" : "#94A3B8";
+        ctx.font = `700 16px ${CANVAS_FONT}`;
+        ctx.fillText(s.title, lx + 122, sy + 28);
+        ctx.fillStyle = "#94A3B8";
+        ctx.font = `400 14px ${CANVAS_FONT}`;
+        ctx.fillText(s.sub, lx + 42, sy + 55);
+      });
+
+      if (exportP > 0) {
+        ctx.save();
+        ctx.globalAlpha = exportP;
+        ctx.fillStyle = "#08332C";
+        ctx.strokeStyle = "#2DD4BF";
+        ctx.lineWidth = 1.8;
+        roundRect(ctx, rx, ry + rh + 26, rw, 52, 4);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#CCFBF1";
+        ctx.font = `600 16px ${MONO_FONT}`;
+        ctx.textAlign = "center";
+        ctx.fillText("NET USABLE AREA : 1,184.0 sq.m.  |  EXPORTED : roof_usable.geojson & site_solar.dxf", rx + rw / 2, ry + rh + 58);
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    // ==================== SCENE 4: DETERMINISTIC MCP PACKING & SIZING ====================
+    function drawScene4(W, H, p) {
+      ctx.save();
+      ctx.fillStyle = "#0A0F1A";
+      ctx.fillRect(0, 0, W, H);
+      drawTechGrid(W, H, 40, 0.075);
+
+      // Left Panel: Deterministic MCP Engineering Console
+      const lx = 48, ly = 112, lw = 650, lh = 790;
+      ctx.fillStyle = "#111827";
+      ctx.strokeStyle = "#2D3A4F";
+      ctx.lineWidth = 1.8;
+      roundRect(ctx, lx, ly, lw, lh, 6);
+      ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = "#1A2436";
+      roundRect(ctx, lx, ly, lw, 54, [6, 6, 0, 0]);
+      ctx.fill();
+
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = "#93C5FD";
+      ctx.font = `600 16px ${MONO_FONT}`;
+      ctx.fillText("MCP SERVER  ·  mcp_solar_geobim_engine.py", lx + 24, ly + 34);
+
+      const logs = [
+        { t: 0.04, col: "#38BDF8", txt: "$ analyze_roof_solar(building='CMU_ENG_05')" },
+        { t: 0.12, col: "#94A3B8", txt: "  CRS             : EPSG:32647 (Metric 1:1)" },
+        { t: 0.20, col: "#94A3B8", txt: "  Net Usable Area : 1,184.00 sq.m." },
+        { t: 0.28, col: "#E2E8F0", txt: "  PV Module Spec  : Tier-1 Mono 550W (2.28×1.13m)" },
+        { t: 0.36, col: "#E2E8F0", txt: "  Row Pitch       : 1.85 m (15° Tilt, Zero Shade)" },
+        { t: 0.46, col: "#6EE7B7", txt: "  Packed Array    : 144 Modules (8 Strings × 18)" },
+        { t: 0.56, col: "#FDE68A", txt: "  DC Capacity     : 79.20 kWp" },
+        { t: 0.65, col: "#FDBA74", txt: "  Inverter Sizing : 2 × 40 kW Grid-Tie String" },
+        { t: 0.73, col: "#C4B5FD", txt: "  Cable Tray Run  : 42.50 m → Ground Floor MDB" }
+      ];
+
+      logs.forEach((ln, idx) => {
+        if (p >= ln.t) {
+          ctx.fillStyle = ln.col;
+          ctx.font = `500 18px ${MONO_FONT}`;
+          ctx.fillText(ln.txt, lx + 24, ly + 106 + idx * 52);
+        }
+      });
+
+      // Deterministic Guarantee & Export Status Box inside Console
+      const approved = p > 0.80;
+      ctx.fillStyle = approved ? "rgba(15, 118, 110, 0.28)" : "rgba(29, 78, 216, 0.22)";
+      ctx.strokeStyle = approved ? "#2DD4BF" : "#60A5FA";
+      ctx.lineWidth = 1.8;
+      roundRect(ctx, lx + 24, ly + lh - 156, lw - 48, 126, 5);
+      ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = approved ? "#5EEAD4" : "#93C5FD";
+      ctx.font = `600 15px ${MONO_FONT}`;
+      ctx.fillText(
+        approved ? "STATUS : APPROVED → generate_solar_layout()" : "STATUS : DETERMINISTIC PYTHON ENGINE (NO LLM MATH)",
+        lx + 44,
+        ly + lh - 116
+      );
+      ctx.fillStyle = "#F8FAFC";
+      ctx.font = `600 18px ${CANVAS_FONT}`;
+      ctx.fillText(
+        approved
+          ? "ส่งออกพิกัดแผง 144 แผ่น → solar_spec.json & panel_array.dxf"
+          : "คำนวณด้วยสมการวิศวกรรม 100% ตรวจสอบย้อนกลับได้ทุกพารามิเตอร์",
+        lx + 44,
+        ly + lh - 72
+      );
+
+      // Right Panel: High-Detail CAD Solar Array Packing Viewport
+      const rx = 748, ry = 140, rw = 1110, rh = 735;
+      ctx.fillStyle = "#0F1726";
+      ctx.strokeStyle = "#475569";
+      ctx.lineWidth = 2.2;
+      ctx.fillRect(rx, ry, rw, rh);
+      ctx.strokeRect(rx, ry, rw, rh);
+
+      const pad = 46;
+      ctx.strokeStyle = "rgba(245, 158, 11, 0.7)";
+      ctx.lineWidth = 1.8;
+      ctx.setLineDash([10, 7]);
       ctx.strokeRect(rx + pad, ry + pad, rw - pad * 2, rh - pad * 2);
       ctx.setLineDash([]);
 
-      const obsPad = 8 * setbackP;
-      ctx.fillStyle = "#0D131F"; ctx.strokeStyle = "#F87171"; ctx.lineWidth = 1.8;
-      [
-        [rx + 56 - obsPad, ry + 48 - obsPad, 76 + obsPad * 2, 52 + obsPad * 2],
-        [rx + 352 - obsPad, ry + 48 - obsPad, 60 + obsPad * 2, 60 + obsPad * 2],
-        [rx + 195 - obsPad, ry + 178 - obsPad, 108 + obsPad * 2, 56 + obsPad * 2]
-      ].forEach(([ox, oy, ow, oh]) => { ctx.fillRect(ox, oy, ow, oh); ctx.strokeRect(ox, oy, ow, oh); });
-
-      if (setbackP > 0.5) {
-        ctx.fillStyle = "#291D09"; ctx.strokeStyle = "#F59E0B"; ctx.lineWidth = 1.2;
-        roundRect(ctx, rx - 118, ry + 124, 108, 26, 3); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = "#FDE68A"; ctx.font = `600 11px ${MONO_FONT}`; ctx.textAlign = "center";
-        ctx.fillText("SETBACK -1.0m", rx - 64, ry + 141);
-      }
-
-      if (dxfP > 0) {
-        ctx.save(); ctx.globalAlpha = dxfP;
-        ctx.fillStyle = "#112236"; ctx.strokeStyle = "#38BDF8"; ctx.lineWidth = 1.4;
-        roundRect(ctx, 275, 405, 410, 36, 3); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = "#E0F2FE"; ctx.font = `600 12.5px ${MONO_FONT}`; ctx.textAlign = "center";
-        ctx.fillText("EXPORTED : roof_usable.geojson + site_solar.dxf", 480, 428);
-        ctx.restore();
-      }
-    }
-
-    function drawScene4(W, H, p) {
-      ctx.fillStyle = "#0D131F"; ctx.fillRect(0, 0, W, H); drawGrid(W, H);
-      const lx = 36, ly = 72, lw = 385, lh = 355;
-      ctx.fillStyle = "#131A29"; ctx.strokeStyle = "#2D3A4F"; ctx.lineWidth = 1.5;
-      roundRect(ctx, lx, ly, lw, lh, 4); ctx.fill(); ctx.stroke();
-
-      ctx.fillStyle = "#1B2538"; roundRect(ctx, lx, ly, lw, 32, [4, 4, 0, 0]); ctx.fill();
-      ctx.fillStyle = "#93C5FD"; ctx.font = `600 12px ${MONO_FONT}`; ctx.textAlign = "left";
-      ctx.fillText("MCP SERVER · solar_geobim_engine.py", lx + 14, ly + 20);
-
-      [
-        { t: 0.05, c: "#7DD3FC", txt: "$ analyze_roof_solar('ENG_BLDG_04')" },
-        { t: 0.16, c: "#94A3B8", txt: "CRS          : EPSG:32647 (UTM 47N)" },
-        { t: 0.28, c: "#6EE7B7", txt: "NET AREA     : 268.40 sq.m." },
-        { t: 0.42, c: "#FDE68A", txt: "PV MODULES   : 48 × 550W" },
-        { t: 0.54, c: "#FDE68A", txt: "CAPACITY     : 26.40 kWp" },
-        { t: 0.65, c: "#FDBA74", txt: "INVERTER     : 30 kW (1 UNIT)" },
-        { t: 0.76, c: "#C4B5FD", txt: "CABLE RUN    : 34.50 m → MDB" }
-      ].forEach((ln, idx) => {
-        if (p >= ln.t) {
-          ctx.font = `500 12.5px ${MONO_FONT}`;
-          ctx.fillStyle = ln.c;
-          ctx.fillText(ln.txt, lx + 16, ly + 64 + idx * 31);
-        }
-      });
-
-      if (p > 0.80) {
-        const clicked = p > 0.90;
-        ctx.fillStyle = clicked ? "#0F766E" : "#1D4ED8";
-        roundRect(ctx, lx + 16, ly + lh - 52, lw - 32, 34, 3); ctx.fill();
-        ctx.fillStyle = "#FFFFFF"; ctx.textAlign = "center"; ctx.font = `600 12.5px ${MONO_FONT}`;
-        ctx.fillText(clicked ? "GENERATED : solar_spec.json + .dxf" : "APPROVE & GENERATE LAYOUT (48 PANELS)", lx + lw / 2, ly + lh - 31);
-      }
-
-      const rx = 455, ry = 100, rw = 465, rh = 290;
-      ctx.strokeStyle = "#94A3B8"; ctx.lineWidth = 1.6; ctx.strokeRect(rx, ry, rw, rh);
-      ctx.fillStyle = "rgba(56,189,248,0.1)"; ctx.strokeStyle = "#38BDF8"; ctx.setLineDash([6, 4]);
-      ctx.fillRect(rx + 22, ry + 22, rw - 44, rh - 44); ctx.strokeRect(rx + 22, ry + 22, rw - 44, rh - 44); ctx.setLineDash([]);
-
       const obsBoxes = [
-        { x: rx + 46, y: ry + 42, w: 80, h: 58 },
-        { x: rx + 335, y: ry + 42, w: 68, h: 64 },
-        { x: rx + 184, y: ry + 170, w: 112, h: 64 }
+        { x: rx + 96, y: ry + 84, w: 205, h: 145, name: "HVAC +0.5m" },
+        { x: rx + 765, y: ry + 485, w: 195, h: 155, name: "ELEVATOR +0.5m" },
+        { x: rx + 445, y: ry + 290, w: 185, h: 130, name: "SKYLIGHT +0.5m" }
       ];
       obsBoxes.forEach(o => {
-        ctx.fillStyle = "rgba(220,38,38,0.22)"; ctx.strokeStyle = "#F87171";
-        ctx.fillRect(o.x, o.y, o.w, o.h); ctx.strokeRect(o.x, o.y, o.w, o.h);
+        ctx.fillStyle = "rgba(220, 38, 38, 0.18)";
+        ctx.strokeStyle = "#F87171";
+        ctx.lineWidth = 1.6;
+        ctx.fillRect(o.x, o.y, o.w, o.h);
+        ctx.strokeRect(o.x, o.y, o.w, o.h);
+        ctx.fillStyle = "#FCA5A5";
+        ctx.font = `600 13px ${MONO_FONT}`;
+        ctx.textAlign = "center";
+        ctx.fillText(o.name, o.x + o.w / 2, o.y + o.h / 2 + 5);
       });
 
+      // Deterministic PV Module Grid with realistic maintenance walkways
       const panels = [];
-      const pw = 36, ph = 22, gx = 6, gy = 10;
-      for (let py = ry + 32; py + ph <= ry + rh - 28; py += ph + gy) {
-        for (let px = rx + 30; px + pw <= rx + rw - 30; px += pw + gx) {
-          const hit = obsBoxes.some(o => !(px + pw < o.x - 4 || px > o.x + o.w + 4 || py + ph < o.y - 4 || py > o.y + o.h + 4));
-          if (!hit) panels.push({ x: px, y: py });
+      const pw = 54, ph = 30, gx = 6, gy = 16;
+      let rowIdx = 0;
+      for (let py = ry + pad + 18; py + ph <= ry + rh - pad - 18; py += ph + gy) {
+        if (rowIdx > 0 && rowIdx % 4 === 0) py += 16; // Maintenance walkway aisle
+        for (let px = rx + pad + 20; px + pw <= rx + rw - pad - 20; px += pw + gx) {
+          const hit = obsBoxes.some(o => !(px + pw < o.x - 10 || px > o.x + o.w + 10 || py + ph < o.y - 10 || py > o.y + o.h + 10));
+          if (!hit && panels.length < 144) panels.push({ x: px, y: py });
         }
+        rowIdx++;
       }
 
-      const showCount = Math.floor(easeOutCubic(clamp((p - 0.15) / 0.68)) * panels.length);
-      if (isPlaying && showCount > lastPanelTick && showCount % 4 === 0) {
-        playSFX("tick");
-      }
+      const showCount = Math.floor(easeOutCubic(clamp((p - 0.10) / 0.65)) * panels.length);
+      if (isPlaying && showCount > lastPanelTick && showCount % 8 === 0) playSFX("tick");
       lastPanelTick = showCount;
 
       for (let i = 0; i < showCount; i++) {
-        const pn = panels[i];
-        ctx.fillStyle = "#1E40AF"; ctx.strokeStyle = "#93C5FD"; ctx.lineWidth = 1;
-        ctx.fillRect(pn.x, pn.y, pw, ph); ctx.strokeRect(pn.x, pn.y, pw, ph);
+        drawPVModule2D(panels[i].x, panels[i].y, pw, ph);
       }
 
-      ctx.fillStyle = "#16243B"; ctx.strokeStyle = "#60A5FA";
-      roundRect(ctx, rx + rw - 175, ry - 34, 175, 24, 3); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#DBEAFE"; ctx.textAlign = "center"; ctx.font = `600 12px ${MONO_FONT}`;
-      ctx.fillText(`PACKED : ${showCount} MODULES`, rx + rw - 87, ry - 18);
-    }
+      // Inverter Junction & Cable Tray Vector Preview once packed
+      if (p > 0.68) {
+        const mp = easeOutCubic((p - 0.68) / 0.25);
+        ctx.save();
+        ctx.globalAlpha = mp;
+        const ix = rx + rw - pad - 10, iy = ry + 325;
+        ctx.fillStyle = "#0F766E";
+        ctx.strokeStyle = "#5EEAD4";
+        ctx.lineWidth = 2;
+        ctx.fillRect(ix, iy, 36, 68);
+        ctx.strokeRect(ix, iy, 36, 68);
 
-    function drawScene5(W, H, p) {
-      const sunP = clamp((p - 0.46) / 0.52);
-      ctx.fillStyle = "#0F1726"; ctx.fillRect(0, 0, W, H); drawGrid(W, H);
-
-      const extP = easeOutCubic(clamp(p / 0.28));
-      const mepP = easeOutCubic(clamp((p - 0.24) / 0.28));
-
-      const shadowShiftX = lerp(-65, 85, sunP);
-      ctx.fillStyle = "rgba(0,0,0,0.38)";
-      ctx.beginPath();
-      ctx.moveTo(220, 315); ctx.lineTo(480, 415); ctx.lineTo(740, 315);
-      ctx.lineTo(740 + shadowShiftX, 345); ctx.lineTo(480 + shadowShiftX, 455); ctx.lineTo(220 + shadowShiftX, 345);
-      ctx.closePath(); ctx.fill();
-
-      const bh = 115 * extP;
-      const topY = 215 - bh;
-
-      ctx.fillStyle = "#94A3B8"; ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.moveTo(220, topY + 100); ctx.lineTo(480, topY + 200); ctx.lineTo(480, 415); ctx.lineTo(220, 315); ctx.closePath(); ctx.fill(); ctx.stroke();
-
-      ctx.fillStyle = "#64748B";
-      ctx.beginPath(); ctx.moveTo(740, topY + 100); ctx.lineTo(480, topY + 200); ctx.lineTo(480, 415); ctx.lineTo(740, 315); ctx.closePath(); ctx.fill(); ctx.stroke();
-
-      ctx.fillStyle = "#E2E8F0";
-      ctx.beginPath(); ctx.moveTo(480, topY); ctx.lineTo(740, topY + 100); ctx.lineTo(480, topY + 200); ctx.lineTo(220, topY + 100); ctx.closePath(); ctx.fill(); ctx.stroke();
-
-      if (extP > 0.7) {
-        const drop = (1 - easeOutCubic((p - 0.18) * 4)) * 28;
-        [
-          [[460, topY + 34], [585, topY + 82], [550, topY + 98], [425, topY + 50]],
-          [[410, topY + 58], [535, topY + 106], [500, topY + 122], [375, topY + 74]],
-          [[360, topY + 82], [485, topY + 130], [450, topY + 146], [325, topY + 98]]
-        ].forEach(pts => {
-          ctx.fillStyle = "#1E40AF"; ctx.strokeStyle = "#93C5FD"; ctx.lineWidth = 1.4;
-          ctx.beginPath(); pts.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y - drop) : ctx.lineTo(x, y - drop));
-          ctx.closePath(); ctx.fill(); ctx.stroke();
-        });
-      }
-
-      if (mepP > 0) {
-        ctx.fillStyle = "#D97706"; ctx.strokeStyle = "#FEF3C7"; ctx.lineWidth = 1.6;
-        roundRect(ctx, 595, topY + 115, 34, 24, 2); ctx.fill(); ctx.stroke();
-
-        ctx.strokeStyle = "#FBBF24"; ctx.lineWidth = 3.5;
+        ctx.strokeStyle = "#FBBF24";
+        ctx.lineWidth = 4;
         ctx.beginPath();
-        ctx.moveTo(540, topY + 112); ctx.lineTo(595, topY + 127);
-        ctx.lineTo(612, topY + 139); ctx.lineTo(612, lerp(topY + 139, 355, mepP));
+        ctx.moveTo(ix + 36, iy + 34);
+        ctx.lineTo(rx + rw + 28, iy + 34);
         ctx.stroke();
 
-        if (mepP > 0.75) {
-          ctx.fillStyle = "#0F766E"; ctx.strokeStyle = "#CCFBF1"; ctx.lineWidth = 1.6;
-          roundRect(ctx, 592, 345, 42, 30, 2); ctx.fill(); ctx.stroke();
-          ctx.font = `600 12px ${MONO_FONT}`; ctx.textAlign = "left";
-          ctx.fillStyle = "#FDE68A"; ctx.fillText("— INVERTER (30 kW)", 642, topY + 131);
-          ctx.fillStyle = "#FCD34D"; ctx.fillText("— CABLE TRAY ROUTE", 642, 295);
-          ctx.fillStyle = "#5EEAD4"; ctx.fillText("— MAIN MDB PANEL", 642, 364);
+        ctx.fillStyle = "#0B111E";
+        ctx.strokeStyle = "#5EEAD4";
+        ctx.lineWidth = 1.4;
+        roundRect(ctx, ix - 168, iy + 78, 204, 30, 4);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#CCFBF1";
+        ctx.font = `600 13px ${MONO_FONT}`;
+        ctx.textAlign = "center";
+        ctx.fillText("2×40kW INV → TO MDB", ix - 66, iy + 98);
+        ctx.restore();
+      }
+
+      // Live Module Counter Pill
+      const scaledModules = Math.round((showCount / Math.max(1, panels.length)) * 144);
+      const scaledKw = (scaledModules * 0.55).toFixed(1);
+      ctx.fillStyle = "#16243B";
+      ctx.strokeStyle = "#60A5FA";
+      ctx.lineWidth = 1.6;
+      roundRect(ctx, rx + rw - 380, ry - 44, 380, 36, 4);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#E0F2FE";
+      ctx.font = `600 15px ${MONO_FONT}`;
+      ctx.textAlign = "center";
+      ctx.fillText(`PACKED : ${scaledModules} MODULES  |  ${scaledKw} kWp`, rx + rw - 190, ry - 21);
+
+      ctx.restore();
+    }
+
+    // ==================== SCENE 5: ISOMETRIC 3D ARCHITECTURAL REVIT BIM & SUN PATH ====================
+    function drawScene5(W, H, p) {
+      ctx.save();
+      // Crisp Revit Architectural Viewport Dark Slate Gradient
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, "#0D1524");
+      bg.addColorStop(1, "#162235");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const extP = easeOutCubic(clamp(p / 0.26));
+      const pvP = easeOutCubic(clamp((p - 0.18) / 0.24));
+      const mepP = easeOutCubic(clamp((p - 0.34) / 0.24));
+      const sunP = clamp((p - 0.45) / 0.50);
+
+      // True Isometric Projection Helper (world meters x, y, z -> 1080p screen coords)
+      const originX = 1020, originY = 790;
+      const scale = 13.5;
+      const cos30 = 0.8660254, sin30 = 0.5;
+      function iso(x, y, z) {
+        return [
+          originX + (x - y) * cos30 * scale,
+          originY + (x + y) * sin30 * scale - z * scale
+        ];
+      }
+      function poly(pts, fill, stroke = null, lw = 1.5) {
+        ctx.beginPath();
+        pts.forEach(([px, py], i) => (i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py)));
+        ctx.closePath();
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+      }
+
+      // 3D Ground Reference Grid & Compass Rose
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.12)";
+      ctx.lineWidth = 1;
+      for (let g = -28; g <= 32; g += 6) {
+        const [x1, y1] = iso(g, -24, 0), [x2, y2] = iso(g, 28, 0);
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        const [x3, y3] = iso(-28, g, 0), [x4, y4] = iso(32, g, 0);
+        ctx.beginPath(); ctx.moveTo(x3, y3); ctx.lineTo(x4, y4); ctx.stroke();
+      }
+
+      // Building dimensions in meters: Bx=28m, By=20m, Bz=16m (4 floors x 4.0m)
+      const Bx = 28, By = 20, Bz = 16 * extP;
+      const x0 = -Bx / 2, x1 = Bx / 2, y0 = -By / 2, y1 = By / 2;
+
+      // Dynamic Solar Shadow Vector on Ground Plane (shifts smoothly from 08:30 morning to 16:30 afternoon)
+      const shDx = lerp(-11, 13, sunP);
+      const shDy = lerp(7, 5, sunP);
+      poly(
+        [iso(x0, y1, 0), iso(x1, y1, 0), iso(x1, y0, 0), iso(x1 + shDx, y0 + shDy, 0), iso(x1 + shDx, y1 + shDy, 0), iso(x0 + shDx, y1 + shDy, 0)],
+        "rgba(4, 8, 16, 0.48)"
+      );
+
+      // Ground Concrete Plinth
+      poly([iso(x0 - 1.5, y1 + 1.5, 0), iso(x1 + 1.5, y1 + 1.5, 0), iso(x1 + 1.5, y0 - 1.5, 0), iso(x0 - 1.5, y0 - 1.5, 0)], "#1E293B", "#475569", 1.5);
+
+      // Left South-West Facade (x0..x1 at y = y1)
+      poly([iso(x0, y1, 0), iso(x1, y1, 0), iso(x1, y1, Bz), iso(x0, y1, Bz)], "#CBD5E1", "#475569", 1.8);
+
+      // Right South-East Facade (x = x1, y1..y0)
+      poly([iso(x1, y1, 0), iso(x1, y0, 0), iso(x1, y0, Bz), iso(x1, y1, Bz)], "#94A3B8", "#475569", 1.8);
+
+      // Architectural Floor Slabs & Curtain-Wall Windows across 4 Floors!
+      if (extP > 0.35) {
+        for (let fl = 0; fl < 4; fl++) {
+          const zBot = (fl * 4.0 + 0.9) * extP;
+          const zTop = (fl * 4.0 + 3.1) * extP;
+          const zSlab = ((fl + 1) * 4.0) * extP;
+
+          // Floor slab horizontal band
+          ctx.strokeStyle = "#64748B";
+          ctx.lineWidth = 1.2;
+          const [s1x, s1y] = iso(x0, y1, zSlab), [s2x, s2y] = iso(x1, y1, zSlab), [s3x, s3y] = iso(x1, y0, zSlab);
+          ctx.beginPath(); ctx.moveTo(s1x, s1y); ctx.lineTo(s2x, s2y); ctx.lineTo(s3x, s3y); ctx.stroke();
+
+          // Front Left Facade Windows (6 bays)
+          for (let bay = 0; bay < 6; bay++) {
+            const wx0 = x0 + 1.4 + bay * 4.3;
+            const wx1 = wx0 + 3.2;
+            poly([iso(wx0, y1, zBot), iso(wx1, y1, zBot), iso(wx1, y1, zTop), iso(wx0, y1, zTop)], "#1E3A5F", "#64748B", 0.9);
+          }
+          // Right Facade Windows (4 bays)
+          for (let bay = 0; bay < 4; bay++) {
+            const wy1 = y1 - 1.4 - bay * 4.4;
+            const wy0 = wy1 - 3.2;
+            poly([iso(x1, wy1, zBot), iso(x1, wy0, zBot), iso(x1, wy0, zTop), iso(x1, wy1, zTop)], "#162A47", "#475569", 0.9);
+          }
         }
       }
 
-      if (p > 0.44) {
-        ctx.strokeStyle = "rgba(251,191,36,0.35)"; ctx.lineWidth = 1.5; ctx.setLineDash([5, 5]);
-        ctx.beginPath(); ctx.arc(480, 260, 210, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke(); ctx.setLineDash([]);
-        const ang = lerp(Math.PI * 1.15, Math.PI * 1.85, sunP);
-        const sx = 480 + Math.cos(ang) * 210, sy = 260 + Math.sin(ang) * 210;
-        ctx.fillStyle = "rgba(251,191,36,0.22)"; ctx.beginPath(); ctx.arc(sx, sy, 20, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#FBBF24"; ctx.beginPath(); ctx.arc(sx, sy, 9, 0, Math.PI * 2); ctx.fill();
-        const hour = Math.round(lerp(9, 16, sunP));
-        ctx.fillStyle = "#111622"; ctx.strokeStyle = "#F59E0B";
-        roundRect(ctx, sx - 46, sy - 38, 92, 22, 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = "#FEF3C7"; ctx.textAlign = "center"; ctx.font = `600 11px ${MONO_FONT}`;
-        ctx.fillText(`SUN ${String(hour).padStart(2, "0")}:00`, sx, sy - 23);
+      // Roof Slab & 1.0m Parapet Wall Rim
+      const pH = 0.9 * extP;
+      poly([iso(x0, y0, Bz), iso(x1, y0, Bz), iso(x1, y1, Bz), iso(x0, y1, Bz)], "#E2E8F0", "#64748B", 1.8);
+      // Inner recessed roof deck + -1.0m setback dashed line
+      poly([iso(x0 + 1, y0 + 1, Bz), iso(x1 - 1, y0 + 1, Bz), iso(x1 - 1, y1 - 1, Bz), iso(x0 + 1, y1 - 1, Bz)], "#CBD5E1", "#94A3B8", 1.2);
+      // Front Parapet Lip
+      poly([iso(x0, y1, Bz), iso(x1, y1, Bz), iso(x1, y1, Bz + pH), iso(x0, y1, Bz + pH)], "#DFDFE4", "#64748B", 1.4);
+      poly([iso(x1, y1, Bz), iso(x1, y0, Bz), iso(x1, y0, Bz + pH), iso(x1, y1, Bz + pH)], "#AEB7C4", "#64748B", 1.4);
+
+      // 3D Rooftop Elevator Penthouse Core (Back-left corner) + Dynamic Roof Shadow!
+      if (extP > 0.6) {
+        const px0 = x0 + 2, px1 = x0 + 7, py0 = y0 + 2, py1 = y0 + 6.5, pz = Bz + 3.2 * extP;
+        const rShX = shDx * 0.22, rShY = shDy * 0.22;
+        poly([iso(px0, py1, Bz), iso(px1, py1, Bz), iso(px1 + rShX, py1 + rShY, Bz), iso(px0 + rShX, py1 + rShY, Bz)], "rgba(15, 23, 42, 0.28)");
+        poly([iso(px0, py1, Bz), iso(px1, py1, Bz), iso(px1, py1, pz), iso(px0, py1, pz)], "#94A3B8", "#475569", 1.3);
+        poly([iso(px1, py1, Bz), iso(px1, py0, Bz), iso(px1, py0, pz), iso(px1, py1, pz)], "#64748B", "#475569", 1.3);
+        poly([iso(px0, py0, pz), iso(px1, py0, pz), iso(px1, py1, pz), iso(px0, py1, pz)], "#E2E8F0", "#475569", 1.3);
       }
-    }
 
-    function drawScene6(W, H, p) {
-      ctx.fillStyle = "#0D131F"; ctx.fillRect(0, 0, W, H); drawGrid(W, H);
-      const nP = easeOutCubic(clamp(p / 0.5));
-      ctx.textAlign = "center"; ctx.fillStyle = "#F8FAFC"; ctx.font = `700 20px ${CANVAS_FONT}`;
-      ctx.fillText("สรุปผลลัพธ์ระดับพื้นที่นำร่อง • คณะวิศวกรรมศาสตร์ มช. (8–10 อาคาร)", W / 2, 86);
+      // 3D Tilted Solar PV Module Arrays on Roof Deck!
+      if (pvP > 0) {
+        ctx.save();
+        ctx.globalAlpha = pvP;
+        const dropZ = (1 - pvP) * 2.5;
+        // 4 Rows x 5 String Tables of tilted PV panels
+        for (let r = 0; r < 4; r++) {
+          const ry0 = y0 + 3.0 + r * 3.8;
+          const ry1 = ry0 + 2.3;
+          for (let c = 0; c < 5; c++) {
+            const cx0 = x0 + 2.4 + c * 4.7;
+            const cx1 = cx0 + 4.1;
+            // Skip penthouse zone at r===0, c===0..1
+            if (r === 0 && c <= 1) continue;
 
-      [
-        { x: 64, label: "TOTAL PV MODULES", val: `${Math.round(384 * nP)} แผง`, sub: "มาตรฐาน 550W / แผง", col: "#93C5FD" },
-        { x: 356, label: "INSTALLED CAPACITY", val: `${(211.2 * nP).toFixed(1)} kWp`, sub: "พร้อมตาราง BOQ จาก Revit", col: "#5EEAD4" },
-        { x: 648, label: "SURVEY DATA COST", val: "0 THB", sub: "ภาพดาวเทียมฟรี + คู่มือ SOP", col: "#FDE68A" }
-      ].forEach(k => {
-        ctx.fillStyle = "#131A29"; ctx.strokeStyle = "#2D3A4F"; ctx.lineWidth = 1.5;
-        roundRect(ctx, k.x, 114, 248, 108, 4); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = "#94A3B8"; ctx.font = `600 11px ${MONO_FONT}`; ctx.fillText(k.label, k.x + 124, 140);
-        ctx.fillStyle = k.col; ctx.font = `700 28px ${CANVAS_FONT}`; ctx.fillText(k.val, k.x + 124, 180);
-        ctx.fillStyle = "#CBD5E1"; ctx.font = `400 12px ${CANVAS_FONT}`; ctx.fillText(k.sub, k.x + 124, 204);
-      });
-
-      ctx.fillStyle = "#131A29"; ctx.strokeStyle = "#2D3A4F";
-      roundRect(ctx, 64, 246, 832, 182, 4); ctx.fill(); ctx.stroke();
-      ctx.textAlign = "left"; ctx.fillStyle = "#E2E8F0"; ctx.font = `600 14px ${CANVAS_FONT}`;
-      ctx.fillText("การเปรียบเทียบเวลาดำเนินการ (8–10 อาคาร): Manual Baseline vs GeoBIM + MCP Workflow", 92, 278);
-
-      const barP = easeOutCubic(clamp((p - 0.2) / 0.42));
-      ctx.fillStyle = "#FCA5A5"; ctx.font = `600 12.5px ${CANVAS_FONT}`;
-      ctx.fillText("Manual CAD-to-Revit Baseline (~6–8 ชั่วโมง)", 92, 312);
-      ctx.fillStyle = "#1E293B"; roundRect(ctx, 92, 322, 760, 20, 2); ctx.fill();
-      ctx.fillStyle = "#DC2626"; roundRect(ctx, 92, 322, 720 * barP, 20, 2); ctx.fill();
-
-      ctx.fillStyle = "#6EE7B7";
-      ctx.fillText("Proposed GeoBIM + MCP Workflow (เป้าหมายลดเวลาดำเนินการ ~10–15 เท่า)", 92, 374);
-      ctx.fillStyle = "#1E293B"; roundRect(ctx, 92, 384, 760, 20, 2); ctx.fill();
-      ctx.fillStyle = "#0D9488"; roundRect(ctx, 92, 384, 68 * barP, 20, 2); ctx.fill();
-    }
-
-    // ==================== MAIN LOOP & CONTROLS ====================
-    function renderFrame() {
-      const dpr = window.devicePixelRatio || 1;
-      const W = 960, H = 540;
-      if (canvas.width !== W * dpr || canvas.height !== H * dpr) {
-        canvas.width = W * dpr;
-        canvas.height = H * dpr;
+            // Panel rack cast shadow on roof slab
+            poly(
+              [iso(cx0 + 0.2, ry0 + 0.2, Bz + 0.05), iso(cx1 + 0.2, ry0 + 0.2, Bz + 0.05), iso(cx1 + 0.2, ry1 + 0.2, Bz + 0.05), iso(cx0 + 0.2, ry1 + 0.2, Bz + 0.05)],
+              "rgba(15, 23, 42, 0.32)"
+            );
+            // Tilted 15-deg PV Table (back edge higher than front edge)
+            const zFront = Bz + 0.35 + dropZ;
+            const zBack = Bz + 0.95 + dropZ;
+            poly(
+              [iso(cx0, ry0, zBack), iso(cx1, ry0, zBack), iso(cx1, ry1, zFront), iso(cx0, ry1, zFront)],
+              "#1E40AF",
+              "#93C5FD",
+              1.3
+            );
+            // Mid cell divider line
+            const [m1x, m1y] = iso((cx0 + cx1) / 2, ry0, zBack);
+            const [m2x, m2y] = iso((cx0 + cx1) / 2, ry1, zFront);
+            ctx.strokeStyle = "rgba(191, 219, 254, 0.45)";
+            ctx.lineWidth = 0.9;
+            ctx.beginPath(); ctx.moveTo(m1x, m1y); ctx.lineTo(m2x, m2y); ctx.stroke();
+          }
+        }
+        ctx.restore();
       }
-      ctx.save();
-      ctx.scale(dpr, dpr);
 
-      const chIdx = Math.min(CHAPTERS.length - 1, Math.floor(currentTime / SCENE_LEN));
-      const localP = clamp((currentTime - chIdx * SCENE_LEN) / SCENE_LEN);
+      // 3D Basic MEP: Rooftop Inverter -> Yellow Cable Tray Riser -> Ground MDB Room
+      if (mepP > 0) {
+        const invPos = iso(x1 - 1.2, 1.5, Bz + 1.1);
+        ctx.fillStyle = "#D97706";
+        ctx.strokeStyle = "#FEF3C7";
+        ctx.lineWidth = 2;
+        roundRect(ctx, invPos[0] - 16, invPos[1] - 22, 32, 36, 3);
+        ctx.fill(); ctx.stroke();
 
-      if (chIdx === 0) drawScene1(W, H, localP);
-      else if (chIdx === 1) drawScene2(W, H, localP);
-      else if (chIdx === 2) drawScene3(W, H, localP);
-      else if (chIdx === 3) drawScene4(W, H, localP);
-      else if (chIdx === 4) drawScene5(W, H, localP);
-      else drawScene6(W, H, localP);
+        // Cable Tray horizontal + vertical shaft drop
+        const pStart = iso(x1 - 3.5, 1.5, Bz + 0.6);
+        const pEdge = iso(x1 + 0.2, 1.5, Bz + 0.9);
+        const zDrop = lerp(Bz + 0.9, 1.8, mepP);
+        const pBot = iso(x1 + 0.2, 1.5, zDrop);
+
+        ctx.strokeStyle = "#FACC15";
+        ctx.lineWidth = 5.5;
+        ctx.beginPath();
+        ctx.moveTo(pStart[0], pStart[1]);
+        ctx.lineTo(pEdge[0], pEdge[1]);
+        ctx.lineTo(pBot[0], pBot[1]);
+        ctx.stroke();
+
+        if (mepP > 0.72) {
+          const mdbPos = iso(x1 + 0.2, 1.5, 1.4);
+          ctx.fillStyle = "#0F766E";
+          ctx.strokeStyle = "#99F6E4";
+          ctx.lineWidth = 2;
+          roundRect(ctx, mdbPos[0] - 20, mdbPos[1] - 20, 42, 46, 3);
+          ctx.fill(); ctx.stroke();
+
+          // Architectural Callout Leaders on Right Side
+          const drawLeader = (pt, lxEnd, lyEnd, title, sub, col) => {
+            ctx.strokeStyle = col; ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.moveTo(pt[0] + 18, pt[1]); ctx.lineTo(lxEnd, lyEnd); ctx.stroke();
+            ctx.fillStyle = "rgba(11, 17, 29, 0.92)";
+            roundRect(ctx, lxEnd, lyEnd - 24, 305, 48, 4);
+            ctx.fill(); ctx.stroke();
+            ctx.textAlign = "left";
+            ctx.fillStyle = col; ctx.font = `600 13px ${MONO_FONT}`;
+            ctx.fillText(title, lxEnd + 14, lyEnd - 5);
+            ctx.fillStyle = "#E2E8F0"; ctx.font = `500 14px ${CANVAS_FONT}`;
+            ctx.fillText(sub, lxEnd + 14, lyEnd + 15);
+          };
+          drawLeader(invPos, 1490, 385, "STRING INVERTER (2×40 kW)", "ตู้แปลงไฟบนดาดฟ้าใกล้จุดรวมสาย", "#FDBA74");
+          drawLeader(iso(x1 + 0.2, 1.5, Bz * 0.5), 1490, 520, "MEP CABLE TRAY (42.5 m)", "รางเดินสายไฟแนวดิ่งลงช่องชาร์ปอาคาร", "#FDE047");
+          drawLeader(mdbPos, 1490, 665, "MAIN DISTRIBUTION BOARD", "เชื่อมต่อตู้ไฟหลัก (MDB) ชั้น 1", "#5EEAD4");
+        }
+      }
+
+      // Dynamic Revit Sun Path Arc & Time Indicator
+      if (p > 0.42) {
+        const arcCx = 980, arcCy = 520, arcR = 410;
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.38)";
+        ctx.lineWidth = 2.2;
+        ctx.setLineDash([10, 8]);
+        ctx.beginPath();
+        ctx.arc(arcCx, arcCy, arcR, Math.PI * 1.14, Math.PI * 1.86);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const ang = lerp(Math.PI * 1.14, Math.PI * 1.86, sunP);
+        const sx = arcCx + Math.cos(ang) * arcR;
+        const sy = arcCy + Math.sin(ang) * arcR;
+
+        const glow = ctx.createRadialGradient(sx, sy, 6, sx, sy, 46);
+        glow.addColorStop(0, "rgba(253, 224, 71, 0.95)");
+        glow.addColorStop(0.45, "rgba(251, 191, 36, 0.35)");
+        glow.addColorStop(1, "rgba(251, 191, 36, 0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath(); ctx.arc(sx, sy, 46, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = "#FEF08A";
+        ctx.beginPath(); ctx.arc(sx, sy, 14, 0, Math.PI * 2); ctx.fill();
+
+        const totalMin = Math.round(lerp(8 * 60 + 30, 16 * 60 + 30, sunP));
+        const hh = String(Math.floor(totalMin / 60)).padStart(2, "0");
+        const mm = String(totalMin % 60).padStart(2, "0");
+        ctx.fillStyle = "#0B111E";
+        ctx.strokeStyle = "#F59E0B";
+        ctx.lineWidth = 1.6;
+        roundRect(ctx, sx - 96, sy - 58, 192, 34, 4);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#FEF3C7";
+        ctx.font = `600 14px ${MONO_FONT}`;
+        ctx.textAlign = "center";
+        ctx.fillText(`SUN PATH  ${hh}:${mm}`, sx, sy - 36);
+      }
+
+      // Left BIM Info Card
+      const bx = 48, by = 112, bw = 420, bh = 250;
+      ctx.fillStyle = "rgba(11, 17, 29, 0.92)";
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+      ctx.lineWidth = 1.5;
+      roundRect(ctx, bx, by, bw, bh, 6);
+      ctx.fill(); ctx.stroke();
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#2DD4BF"; ctx.font = `600 15px ${MONO_FONT}`;
+      ctx.fillText("AUTODESK REVIT 3D BIM", bx + 24, by + 40);
+      ctx.fillStyle = "#F8FAFC"; ctx.font = `700 23px ${CANVAS_FONT}`;
+      ctx.fillText("โมเดล LOD 200–300 & เช็กเงาแดด", bx + 24, by + 76);
+      ctx.fillStyle = "#CBD5E1"; ctx.font = `400 15.5px ${CANVAS_FONT}`;
+      ctx.fillText("• ดึงความสูงอาคารจากจำนวนชั้นสำรวจจริง", bx + 24, by + 118);
+      ctx.fillText("• วาง Family แผงโซลาร์ + Inverter + รางไฟ", bx + 24, by + 152);
+      ctx.fillText("• ตรวจสอบเงาพาด (Shading) ตลอดทั้งวัน", bx + 24, by + 186);
+      ctx.fillStyle = "#5EEAD4"; ctx.font = `600 14px ${MONO_FONT}`;
+      ctx.fillText("SHADING LOSS (09:00–16:00) : 0.0%", bx + 24, by + 224);
 
       ctx.restore();
+    }
 
-      document.getElementById("scrubber").value = currentTime.toFixed(2);
-      document.getElementById("timeCurrent").textContent = fmtTime(currentTime);
+    // ==================== SCENE 6: REVIT BOQ SCHEDULE & WORKFLOW BENCHMARK ====================
+    function drawScene6(W, H, p) {
+      ctx.save();
+      ctx.fillStyle = "#0A0F1A";
+      ctx.fillRect(0, 0, W, H);
+      drawTechGrid(W, H, 40, 0.07);
+
+      const nP = easeOutCubic(clamp(p / 0.45));
+
+      // Header Title
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#38BDF8";
+      ctx.font = `600 15px ${MONO_FONT}`;
+      ctx.fillText("PILOT DELIVERABLE SUMMARY  ·  CMU FACULTY OF ENGINEERING (10 BUILDINGS)", 64, 114);
+      ctx.fillStyle = "#F8FAFC";
+      ctx.font = `700 30px ${CANVAS_FONT}`;
+      ctx.fillText("สรุปผลงานส่งมอบ: ตารางถอดปริมาณวัสดุ (Revit BOQ) และประสิทธิภาพเวลาทำงาน", 64, 156);
+
+      // 4 Executive KPI Cards
+      const kpis = [
+        { label: "PILOT SCOPE", val: `${Math.round(10 * nP)} อาคาร`, sub: "คณะวิศวกรรมศาสตร์ มช. (EPSG:32647)", col: "#7DD3FC" },
+        { label: "TOTAL PV MODULES", val: `${Math.round(840 * nP)} แผง`, sub: "มาตรฐาน Tier-1 Mono 550W", col: "#93C5FD" },
+        { label: "INSTALLED CAPACITY", val: `${(462.0 * nP).toFixed(1)} kWp`, sub: "ประเมินศักยภาพระดับ Preliminary", col: "#5EEAD4" },
+        { label: "SURVEY DATA COST", val: "0 บาท", sub: "ภาพดาวเทียมฟรี + คู่มือมาตรฐาน SOP", col: "#FDE68A" }
+      ];
+      kpis.forEach((k, i) => {
+        const kx = 64 + i * 454, ky = 188, kw = 430, kh = 158;
+        ctx.fillStyle = "#111827";
+        ctx.strokeStyle = "#2D3A4F";
+        ctx.lineWidth = 1.6;
+        roundRect(ctx, kx, ky, kw, kh, 6);
+        ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = "#94A3B8";
+        ctx.font = `600 14px ${MONO_FONT}`;
+        ctx.fillText(k.label, kx + 26, ky + 38);
+
+        ctx.fillStyle = k.col;
+        ctx.font = `700 40px ${CANVAS_FONT}`;
+        ctx.fillText(k.val, kx + 26, ky + 96);
+
+        ctx.fillStyle = "#CBD5E1";
+        ctx.font = `400 15px ${CANVAS_FONT}`;
+        ctx.fillText(k.sub, kx + 26, ky + 132);
+      });
+
+      // Bottom-Left: Automated Revit BOQ Material Schedule Table
+      const tx = 64, ty = 376, tw = 960, th = 510;
+      ctx.fillStyle = "#111827";
+      ctx.strokeStyle = "#2D3A4F";
+      ctx.lineWidth = 1.6;
+      roundRect(ctx, tx, ty, tw, th, 6);
+      ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = "#182234";
+      roundRect(ctx, tx, ty, tw, 54, [6, 6, 0, 0]);
+      ctx.fill();
+      ctx.fillStyle = "#5EEAD4";
+      ctx.font = `600 15px ${MONO_FONT}`;
+      ctx.fillText("AUTODESK REVIT SCHEDULE  ·  PRELIMINARY BILL OF QUANTITIES (BOQ)", tx + 24, ty + 33);
+
+      const boqRows = [
+        ["01", "Monocrystalline Solar PV Module (550W)", "840", "Panels"],
+        ["02", "Anodized Aluminum Mounting Rail & Clamps", "1,920", "Meters"],
+        ["03", "Grid-Tie String Inverter (30 kW – 50 kW)", "14", "Units"],
+        ["04", "Hot-Dip Galvanized MEP Cable Tray → MDB", "385", "Meters"],
+        ["05", "PV1-F DC Solar Cable & AC Feeder Conduit", "2,460", "Meters"],
+        ["06", "DC Combiner Box, Surge & Breaker Protection", "10", "Sets"]
+      ];
+
+      // Table Column Headers
+      ctx.fillStyle = "#94A3B8";
+      ctx.font = `600 13px ${MONO_FONT}`;
+      ctx.fillText("ITEM", tx + 24, ty + 88);
+      ctx.fillText("DESCRIPTION (REVIT FAMILY CATEGORY)", tx + 100, ty + 88);
+      ctx.fillText("QTY", tx + 735, ty + 88);
+      ctx.fillText("UNIT", tx + 850, ty + 88);
+
+      boqRows.forEach((r, idx) => {
+        const rowAppear = clamp((p - (0.14 + idx * 0.06)) * 5);
+        if (rowAppear <= 0) return;
+        const ry = ty + 112 + idx * 62;
+        ctx.save();
+        ctx.globalAlpha = rowAppear;
+        ctx.strokeStyle = "#1F2937";
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(tx + 20, ry - 12); ctx.lineTo(tx + tw - 20, ry - 12); ctx.stroke();
+
+        ctx.fillStyle = "#64748B"; ctx.font = `600 15px ${MONO_FONT}`;
+        ctx.fillText(r[0], tx + 24, ry + 22);
+        ctx.fillStyle = "#F1F5F9"; ctx.font = `500 16.5px ${CANVAS_FONT}`;
+        ctx.fillText(r[1], tx + 100, ry + 22);
+        ctx.fillStyle = "#5EEAD4"; ctx.font = `600 17px ${MONO_FONT}`;
+        ctx.fillText(r[2], tx + 735, ry + 22);
+        ctx.fillStyle = "#94A3B8"; ctx.font = `500 15px ${MONO_FONT}`;
+        ctx.fillText(r[3], tx + 850, ry + 22);
+        ctx.restore();
+      });
+
+      // Bottom-Right: Time Reduction Benchmark & SOP Card
+      const bx = 1054, by = 376, bw = 802, bh = 510;
+      ctx.fillStyle = "#111827";
+      ctx.strokeStyle = "#2D3A4F";
+      ctx.lineWidth = 1.6;
+      roundRect(ctx, bx, by, bw, bh, 6);
+      ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = "#182234";
+      roundRect(ctx, bx, by, bw, 54, [6, 6, 0, 0]);
+      ctx.fill();
+      ctx.fillStyle = "#93C5FD";
+      ctx.font = `600 15px ${MONO_FONT}`;
+      ctx.fillText("WORKFLOW EFFICIENCY BENCHMARK (10 BUILDINGS)", bx + 26, by + 33);
+
+      const barP = easeOutCubic(clamp((p - 0.22) / 0.45));
+
+      // Manual Baseline Bar
+      ctx.fillStyle = "#FCA5A5";
+      ctx.font = `600 18px ${CANVAS_FONT}`;
+      ctx.fillText("1. วิธีดั้งเดิม: วัดและวาดมือใน CAD + Revit (~6–8 ชั่วโมง)", bx + 32, by + 112);
+      ctx.fillStyle = "#1E293B";
+      roundRect(ctx, bx + 32, by + 130, bw - 64, 38, 4); ctx.fill();
+      ctx.fillStyle = "#DC2626";
+      roundRect(ctx, bx + 32, by + 130, (bw - 90) * barP, 38, 4); ctx.fill();
+
+      // GeoBIM + MCP Bar
+      ctx.fillStyle = "#6EE7B7";
+      ctx.font = `600 18px ${CANVAS_FONT}`;
+      ctx.fillText("2. GeoBIM + MCP Workflow (เป้าหมายลดเวลา ~10–15 เท่า)", bx + 32, by + 226);
+      ctx.fillStyle = "#1E293B";
+      roundRect(ctx, bx + 32, by + 244, bw - 64, 38, 4); ctx.fill();
+      ctx.fillStyle = "#0D9488";
+      roundRect(ctx, bx + 32, by + 244, 78 * barP, 38, 4); ctx.fill();
+
+      // Reproducible Deliverables Summary Box
+      ctx.fillStyle = "rgba(30, 58, 138, 0.22)";
+      ctx.strokeStyle = "#3B82F6";
+      ctx.lineWidth = 1.5;
+      roundRect(ctx, bx + 32, by + 326, bw - 64, 148, 5);
+      ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = "#93C5FD";
+      ctx.font = `600 14px ${MONO_FONT}`;
+      ctx.fillText("FINAL CAPSTONE DELIVERABLES (3.5 MONTHS · 3 MEMBERS)", bx + 52, by + 358);
+      ctx.fillStyle = "#F1F5F9";
+      ctx.font = `500 16.5px ${CANVAS_FONT}`;
+      ctx.fillText("• โมเดล Revit 3D (LOD 200–300) + Basic MEP + ตาราง BOQ ครบ 10 อาคาร", bx + 52, by + 394);
+      ctx.fillText("• Python MCP Server + ผลวัดค่าความแม่นยำ IoU, Area Error และเวลาจริง", bx + 52, by + 426);
+      ctx.fillText("• คู่มือปฏิบัติงานมาตรฐาน (SOP) งบ 0 บาท สำหรับขยายผลทั้งมหาวิทยาลัย", bx + 52, by + 458);
+
+      ctx.restore();
+    }
+
+    function drawSceneByIndex(idx, W, H, localP) {
+      if (idx === 0) drawScene1(W, H, localP);
+      else if (idx === 1) drawScene2(W, H, localP);
+      else if (idx === 2) drawScene3(W, H, localP);
+      else if (idx === 3) drawScene4(W, H, localP);
+      else if (idx === 4) drawScene5(W, H, localP);
+      else drawScene6(W, H, localP);
+    }
+
+    // Burned-in HUD & Thai Subtitles when exporting standalone 1080p MP4
+    function drawBurnedMp4Chrome(W, H, ch) {
+      ctx.save();
+      // Top-left stage pill
+      ctx.font = `600 16px ${MONO_FONT}`;
+      const wL = ctx.measureText(ch.badge).width + 48;
+      ctx.fillStyle = "rgba(11, 16, 27, 0.90)";
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.2)";
+      ctx.lineWidth = 1.2;
+      roundRect(ctx, 36, 28, wL, 42, 4); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#2DD4BF"; ctx.fillRect(52, 44, 10, 10);
+      ctx.fillStyle = "#F1F5F9"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText(ch.badge, 72, 49);
+
+      // Top-right discipline pill
+      const wR = ctx.measureText(ch.owner).width + 36;
+      ctx.fillStyle = "rgba(11, 16, 27, 0.90)";
+      roundRect(ctx, W - 36 - wR, 28, wR, 42, 4); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#BAE6FD"; ctx.textAlign = "center";
+      ctx.fillText(ch.owner, W - 36 - wR / 2, 49);
+
+      // Bottom Subtitle Caption Bar
+      ctx.font = `500 22px ${CANVAS_FONT}`;
+      const subW = Math.min(1680, ctx.measureText(ch.subtitle).width + 72);
+      const subX = (W - subW) / 2, subY = H - 88;
+      ctx.fillStyle = "rgba(10, 15, 26, 0.92)";
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
+      roundRect(ctx, subX, subY, subW, 56, 5);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#F8FAFC";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(ch.subtitle, W / 2, subY + 29);
+      ctx.restore();
+    }
+
+    // ==================== MAIN RENDER LOOP ====================
+    function renderFrame() {
+      const W = 1920, H = 1080;
+      if (canvas.width !== W || canvas.height !== H) {
+        canvas.width = W;
+        canvas.height = H;
+      }
+
+      const chIdx = getChapterIndex(currentTime);
+      const ch = CHAPTERS[chIdx];
+      const sceneDur = ch.end - ch.start;
+      const elapsed = currentTime - ch.start;
+      const localP = clamp(elapsed / sceneDur);
+
+      drawSceneByIndex(chIdx, W, H, localP);
+
+      // Smooth 0.35s cross-fade transition from previous scene
+      if (chIdx > 0 && elapsed < 0.35) {
+        const fadeOutPrev = 1 - easeOutCubic(elapsed / 0.35);
+        ctx.save();
+        ctx.globalAlpha = fadeOutPrev;
+        drawSceneByIndex(chIdx - 1, W, H, 1.0);
+        ctx.restore();
+      }
+
+      if (exportBurnHud) {
+        drawBurnedMp4Chrome(W, H, ch);
+      }
+
+      const scrub = document.getElementById("scrubber");
+      if (scrub) scrub.value = currentTime.toFixed(2);
+      const tc = document.getElementById("timeCurrent");
+      if (tc) tc.textContent = fmtTime(currentTime);
 
       if (chIdx !== lastChapterIdx) {
         lastChapterIdx = chIdx;
         lastPanelTick = 0;
-        const ch = CHAPTERS[chIdx];
         document.getElementById("sceneBadge").textContent = ch.badge;
         document.getElementById("ownerBadge").textContent = ch.owner;
         if (hasStarted) {
           document.getElementById("subtitleBar").textContent = ch.subtitle;
-          if (chIdx === 1) playSFX("laser");
-          else if (chIdx === 5) playSFX("chime");
+          if (chIdx === 5) playSFX("chime");
           else playSFX("whoosh");
-          playVoiceForChapter(chIdx, currentTime - chIdx * SCENE_LEN);
+          playVoiceForChapter(chIdx, currentTime - ch.start);
         }
         document.getElementById("chapterHint").textContent = `${ch.code} · ${ch.short}`;
         renderChapterButtons(chIdx);
       }
     }
+
+    // Deterministic frame hook for Playwright -> FFmpeg 1080p MP4 exporter
+    window.renderAtTime = function(sec, burnHud = true) {
+      isPlaying = false;
+      exportBurnHud = burnHud;
+      document.getElementById("startOverlay").classList.add("hidden");
+      document.getElementById("pauseOverlay").classList.add("hidden");
+      document.getElementById("domHudLeft").classList.toggle("hidden", burnHud);
+      document.getElementById("domHudRight").classList.toggle("hidden", burnHud);
+      document.getElementById("domSubtitleWrap").classList.toggle("hidden", burnHud);
+      currentTime = clamp(sec, 0, DURATION - 0.001);
+      renderFrame();
+      return satReady;
+    };
 
     function renderChapterButtons(activeIdx) {
       document.getElementById("chapterStrip").innerHTML = CHAPTERS.map((ch, idx) => {
@@ -975,8 +1746,37 @@
         }
       }
       lastTs = ts;
-      renderFrame();
+      if (!exportBurnHud) renderFrame();
       requestAnimationFrame(tick);
+    }
+
+    function startWithSound() {
+      hasStarted = true;
+      document.getElementById("startOverlay").classList.add("hidden");
+      initAudioEngine();
+      isPlaying = true;
+      setPlayButtonIcon(true);
+      document.getElementById("pauseOverlay").classList.add("hidden");
+      lastChapterIdx = -1;
+      currentTime = 0;
+      playSFX("whoosh");
+      renderFrame();
+    }
+
+    function handleStageClick() {
+      if (!hasStarted) { startWithSound(); return; }
+      togglePlay();
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      document.getElementById("muteLabel").textContent = isMuted ? "MUTED" : "AUDIO ON";
+      if (bgmGain) bgmGain.gain.value = isMuted ? 0 : 0.04;
+      if (isMuted) stopAllVoices();
+      else if (isPlaying && hasStarted) {
+        const chIdx = getChapterIndex(currentTime);
+        playVoiceForChapter(chIdx, currentTime - CHAPTERS[chIdx].start);
+      }
     }
 
     function togglePlay() {
@@ -986,8 +1786,8 @@
       document.getElementById("pauseOverlay").classList.toggle("hidden", isPlaying);
       if (isPlaying) {
         initAudioEngine();
-        const chIdx = Math.min(CHAPTERS.length - 1, Math.floor(currentTime / SCENE_LEN));
-        playVoiceForChapter(chIdx, currentTime - chIdx * SCENE_LEN);
+        const chIdx = getChapterIndex(currentTime);
+        playVoiceForChapter(chIdx, currentTime - CHAPTERS[chIdx].start);
       } else {
         stopAllVoices();
       }
@@ -1012,7 +1812,7 @@
         initAudioEngine();
       }
       currentTime = Number(val);
-      const chIdx = Math.min(CHAPTERS.length - 1, Math.floor(currentTime / SCENE_LEN));
+      const chIdx = getChapterIndex(currentTime);
       lastChapterIdx = chIdx;
       const ch = CHAPTERS[chIdx];
       document.getElementById("sceneBadge").textContent = ch.badge;
@@ -1020,7 +1820,7 @@
       document.getElementById("subtitleBar").textContent = ch.subtitle;
       document.getElementById("chapterHint").textContent = `${ch.code} · ${ch.short}`;
       renderChapterButtons(chIdx);
-      if (isPlaying) playVoiceForChapter(chIdx, currentTime - chIdx * SCENE_LEN);
+      if (isPlaying) playVoiceForChapter(chIdx, currentTime - ch.start);
       renderFrame();
     }
 
