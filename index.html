@@ -79,13 +79,13 @@
           <span class="text-[var(--muted-foreground)] font-medium">Solar Rooftop GeoBIM + MCP • คณะวิศวะ มช.</span>
         </div>
         <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">
-          ดูภาพจริงทั้งสายพาน: จากภาพดาวเทียมฟรี → สู่โมเดล Revit 3D + BOQ
+          เดโม Workflow ครบทุกขั้นตอน: จากภาพดาวเทียมฟรี → สู่โมเดล Revit 3D + BOQ
         </h1>
       </div>
 
       <div class="flex items-center gap-2 text-xs shrink-0">
         <a href="slides.html" class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 font-semibold no-underline">
-          📑 ดูสไลด์ 4 ไอเดีย
+          📑 สไลด์นำเสนออาจารย์
         </a>
         <button id="muteBtn" onclick="toggleMute()" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] font-semibold cursor-pointer">
           🔊 เสียง: เปิด
@@ -756,7 +756,7 @@
       ctx.fillStyle = "#111827"; ctx.strokeStyle = "#334155";
       roundRect(ctx, 64, 248, 832, 185, 16); ctx.fill(); ctx.stroke();
       ctx.textAlign = "left"; ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 15px sans-serif";
-      ctx.fillText("เทียบเวลาทำงานจริง (8–10 ตึก): วาดมือแบบเดิม vs สายพาน AI + QGIS + MCP + Revit", 92, 282);
+      ctx.fillText("เทียบเวลาทำงาน (8–10 ตึก): วาดมือแบบเดิม vs GeoBIM Workflow (AI + QGIS + MCP + Revit)", 92, 282);
 
       const barP = easeOutCubic(clamp((p - 0.2) / 0.42));
       ctx.fillStyle = "#fca5a5"; ctx.font = "bold 13px sans-serif";
@@ -765,7 +765,7 @@
       ctx.fillStyle = "#ef4444"; roundRect(ctx, 92, 326, 720 * barP, 24, 8); ctx.fill();
 
       ctx.fillStyle = "#86efac";
-      ctx.fillText("สายพานของเรา (AI + QGIS + MCP + Revit) (~25 นาที • เร็วขึ้น ~15 เท่า!)", 92, 378);
+      ctx.fillText("GeoBIM Workflow (AI + QGIS + MCP + Revit) (เป้าหมายลดเวลา ~10–15 เท่า)", 92, 378);
       ctx.fillStyle = "#1e293b"; roundRect(ctx, 92, 388, 760, 24, 8); ctx.fill();
       ctx.fillStyle = "#10b981"; roundRect(ctx, 92, 388, 68 * barP, 24, 8); ctx.fill();
     }
